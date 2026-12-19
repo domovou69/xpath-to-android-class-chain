@@ -121,7 +121,7 @@ xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from t
 | 2 | Edge cases and oracle | [211 S cases](audit/spec/cases.js) (155 exact, 18 close, 38 skip; one skip added in stage 3) and 18 chain facts, all confirmed on the device; `spec:check`; [R list](audit/corpus/r-list.json) frozen: 1610 distinct Android XPaths, 1308 exact, 96 close, 206 skip | ≈2 h | ≈24 % | Opus 5.5 medium | done |
 | 3 | Converter core | [lib/converter.js](lib/converter.js): XPath → exact, close with warnings (and whether findElement is right) or skip with a reason; [offline model](audit/model.js) of both engines with a fuzz; [73 forms](audit/spec/forms.js) confirmed on the device. S 94.8, R 96.3 (against the labels), C 87.4; on S 0 wrong, 0 missed; on R 1 missed | ≈3 h | ≈36 % | **Opus 5.5 high** | done |
 | 4 | Scanner and strategy rewrite | [lib/scanner.js](lib/scanner.js) and the [command line](xpath-to-android-class-chain.js): Java, Kotlin, Python, Ruby rewritten; C#, JS/TS, data files reported; preview, `--write`, `--exact`, `--json`. On the [20 corpus projects](audit/corpus/scan.json): 3634 locators, 1101 changed in 191 files (65 close), 1754 reported, 779 skipped, 0 files damaged. No Ruby in the corpus: fixtures only | ≈2 h | ≈24 % | Opus 5.5 medium | done |
-| 5 | Device fuzz and mutants | every converted real-world XPath on random and matrix screens, mutants per S case; 0 wrong | ≈2.5 h | ≈30 % | **Opus 5.5 high** | planned |
+| 5 | Device fuzz and mutants | every converted real-world XPath on random and matrix screens, mutants per S case; 0 wrong | ≈2.5 h | ≈30 % | Opus 5.5 medium, two windows | planned |
 | 6 | Docs, upstream watch, release | reference for users, watch on npm latest, npm 1.0.0 (published by the user), playground | ≈1.5 h | ≈18 % | Opus 5.5 medium | planned |
 | | Total | | ≈12.5 h over 6 sessions | ≈150 % of one window | | |
 
@@ -154,6 +154,7 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-19 | Toasts found by text: the locator converts as exact, the README names the limit, and the scanner (stage 4) adds a hint when the name around the locator contains "toast" | the XPath does not show that a toast is meant; a warning on every text locator would be noise | user |
 | 2026-12-19 | Client calls are checked against the latest releases, not the first ones with the strategy; the first ones are only the minimum versions in the README | users upgrade to the current client | user |
 | 2026-12-19 | Close locators are rewritten with a warning; `--exact` leaves them alone | the preview shows the warning before anything is written | Claude, stage 4 |
+| 2026-12-19 | The remaining stages run on Opus 5.5 medium; stage 5 is split into two windows (fuzz, then mutants) | cost and context use | user |
 
 ## Risks and limits
 

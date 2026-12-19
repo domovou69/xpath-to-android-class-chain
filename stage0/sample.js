@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Draws the pilot sample: 100 XPaths from xpath-to-uiselector audit/llm (input.json + key.json), stratified by group
+// Draws the pilot sample: 100 XPaths from audit/llm/uiselector-key.json (from xpath-to-uiselector), stratified by group
 // (S edge cases, R real-world) and by the UiSelector converter's outcome (exact / close / skip). Skips are drawn more
 // often than their share, since the forms UiSelector cannot express are where class chain may add something.
 // Within a stratum: round-robin over projects (R) after a seeded shuffle, so one project cannot fill it.
@@ -8,7 +8,6 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { UISEL } = require('./paths');
 
 const QUOTA = { 'S|exact': 12, 'S|close': 4, 'S|skip': 10, 'R|exact': 40, 'R|close': 8, 'R|skip': 26 };
 const SEED = 'class-chain-stage0';
@@ -20,7 +19,7 @@ let a = h >>> 0;
 const rnd = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const shuffle = x => { for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
 
-const key = JSON.parse(fs.readFileSync(path.join(UISEL, 'audit/llm/key.json'), 'utf8'));
+const key = JSON.parse(fs.readFileSync(path.join(__dirname, '../audit/llm/uiselector-key.json'), 'utf8'));
 const outcome = v => (v.converter.uiselector ? (v.converter.warning ? 'close' : 'exact') : 'skip');
 const strata = {};
 for (const [id, v] of Object.entries(key)) (strata[`${v.group}|${outcome(v)}`] ||= []).push({ id, ...v });

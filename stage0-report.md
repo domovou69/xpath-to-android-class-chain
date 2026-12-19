@@ -1,8 +1,8 @@
 # Stage 0 — is an XPath → Android class chain converter worth building?
 
 Date: 2026-12-19. Scope: facts for the maintainer's decision; no GitHub repository yet. Scripts and raw data are in
-[stage0/](stage0/); they reuse the device oracle of `xpath-to-uiselector` (LocatorLab, screens, WebDriver client)
-from its local checkout.
+[stage0/](stage0/); they use the device oracle of `xpath-to-uiselector` (LocatorLab, screens, WebDriver client),
+since the kickoff copied into [audit/device/](audit/device/).
 
 **Result in one line:** class chain expresses 77 of the 100 sampled XPaths exactly (UiSelector: 52 exact + 12 close),
 covers axes and logic UiSelector never had, is faster than UiSelector on multi-element lookups, and the Appium

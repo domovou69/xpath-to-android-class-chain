@@ -1,11 +1,8 @@
-// Stage 0 reuses the device oracle of xpath-to-uiselector (LocatorLab, screens, WebDriver client) from its local
-// checkout instead of copying it. Set UISEL to another checkout if needed.
+// Where the stage 0 scripts find the device oracle: the copy in this repository (audit/device).
 'use strict';
 
-const os = require('node:os');
 const path = require('node:path');
 
-const UISEL = process.env.UISEL || path.join(os.homedir(), 'projects/xpath-to-uiselector');
-const CC = '-android class chain';
+const { CC } = require('../audit/device/wd');
 
-module.exports = { UISEL, CC, dev: m => require(path.join(UISEL, 'audit/device', m)) };
+module.exports = { CC, dev: m => require(path.join(__dirname, '../audit/device', m)) };

@@ -51,6 +51,7 @@ source. It also watches the clients that cannot call the strategy yet: .NET rele
 | `spec:check` | every PR | every reference row is cited by at least one S case |
 | Model fuzz (short in `npm test`, longer with `audit/model.js`) | every converter change | XPath and class chain agree on random trees; a model, so a hint and not a proof |
 | Score (`audit/score.js --list`) | every converter change | S, R, C, wrong, missed, and each difference from the R labels |
+| Scanner over the corpus projects (`audit/corpus/fetch.js <folder>`, then `audit/scan-corpus.js <folder> --save`) | every scanner change | how many locators change, and that no file is damaged: it parses as before and a second run changes nothing |
 | Forms (`node audit/device/run.js --forms`) | every new or changed chain form | the chains the converter writes, where they differ from the S cases, are right on the device |
 | S cases (`npm run spec:device`) | after a stack or converter change | XPath and class chain return the same elements in the same order on the trap screens |
 | R fuzz *(stage 5)* | the same run | the same for every converted real-world XPath |
@@ -62,7 +63,7 @@ One review round per change set, in a fresh context.
 
 ## 5. PR and merge
 
-CI runs the unit tests on Node 20, 22, 24 and 26. The maintainer merges.
+CI runs the unit tests on Node 20, 22, 24 and 26, and once with the parsers of the changed languages installed. The maintainer merges.
 
 ## 6. Release
 

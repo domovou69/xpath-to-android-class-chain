@@ -29,5 +29,5 @@ status of each stage are in [PLAN.md](PLAN.md).
 
 ## Commands
 
-- Test: `npm test`.
+- Test: `npm test`. Scanner fixtures after an intended change: `node test/scanner.test.js --update`, then read the diff.
 - Appium: `npm run appium`.

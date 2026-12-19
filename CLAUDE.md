@@ -21,7 +21,8 @@ status of each stage are in [PLAN.md](PLAN.md).
 
 - The device decides. A reference row or a driver doc is a hypothesis until a case has run on the pinned stack.
 - Check a client call against the released client's source, not its `main` branch or its docs.
-- iOS class chain knowledge does not carry over: Android has a parent axis and sibling axes, and `[n]` is global.
+- iOS class chain knowledge does not carry over: Android has a parent axis and sibling axes; `[n]` is global on child and
+  descendant steps, per element on axes. Results are not sorted into document order.
 - `stage0/` is a record. Change it only to keep the scripts running.
 - No script may read a neighbouring checkout.
 - README.md will be the npm page: short; details go to `docs/`.

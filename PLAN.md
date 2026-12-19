@@ -49,19 +49,20 @@ drivers from 10.1.0 have the strategy but are not tested; the README will say so
 
 ## Facts the rules build on
 
-Measured in stage 0 on driver 10.1.0 / server 11.5.0, or read from the sources. Stage 2 repeats the device facts on the
-pinned stack.
+Measured in stage 0 on driver 10.1.0 / server 11.5.0, or read from the sources; each has rows in
+[reference/](reference/README.md). Stage 2 repeats the device facts on the pinned stack.
 
 | Fact | Consequence |
 | --- | --- |
 | A node without a class is `android.view.View` in the page source, but `class == nil` in a class chain | `//android.view.View` → ``**/*[`class == 'android.view.View' OR class == nil`]`` |
 | `text == ''` matches an empty and a missing text | `@text=""` converts directly |
 | A missing `resource-id` is `nil`; `resource-id == ''` matches nothing | the same as XPath `@resource-id=""`: nothing matches |
-| Positions are global: `[n]` counts over all matches of the chain so far, never per parent | `(//A)[n]` is exact; `//A/B[n]` is not expressible. ``//A/*[n]`` can use `index == n-1` |
+| Positions on child and descendant steps are global: `[n]` counts over all matches of the step, never per parent | `(//A)[n]` is exact. `//A/B[n]` with n ≥ 2 goes through the axes: `**/A/B/<B[-1]/>B[n-1]` (corrected in stage 1, device check in stage 2); `[1]` and `[last()]` have no exact form. `index == n-1` for `//A/*[n]` is close: `index` also counts invisible children |
+| Results are not sorted: a child step after nested elements, and axis steps, can leave document order (found in stage 1) | `//A/B` → `**/A/B` finds the same elements, but `findElement` may return another one when an `A` contains an `A`; `(//A/B)[n]` can be wrong |
 | Toasts are not searched | `//android.widget.Toast` is a skip |
 | `MATCHES` takes the whole value, a Java regex, no flags | XPath `matches()` searches a substring and compiles with `UNIX_LINES`: wrap the pattern and set inline flags |
 | Text tests are case-sensitive; `[c]` folds case like Unicode | `contains`, `starts-with`, `ends-with` are exact; `upper-case` with `[c]` also takes the Kelvin sign |
-| Android has axes: `..`, `^`, `>`, `<`, `~` (iOS has no parent axis) | axes convert; the position on an axis is applied to the whole step, XPath applies it per element |
+| Android has axes: `..`, `^`, `>`, `<`, `~` (iOS has no parent axis) | axes convert; the position on an axis counts per element, as in XPath (corrected in stage 1; the driver guide says otherwise) |
 | `snapshotMaxDepth` (70) limits class chain as it limits XPath | no depth difference, unlike `UiSelector` |
 
 ## Rules
@@ -116,8 +117,8 @@ xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from t
 | # | Stage | Output | Wall time | Window | Model / effort | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Feasibility | [stage0-report.md](stage0-report.md) | — (0 left) | — | Opus 5.5 high | done |
-| 1 | Kickoff and reference | this plan, carry-over (done); `reference/` rows for class chain, predicate, attribute reads, XPath, each with file and line at server 11.7.14; what changed since 11.5.0 | ≈1.5 h | ≈18 % | Opus 5.5 medium | kickoff done, reference rows next |
-| 2 | Edge cases and oracle | ≈150 S cases with hand-written class chains (axes, siblings, `class == nil`, case folds, positions), Compose cases, the runner with class chain, `spec:check`, every case proven on the device; the R list frozen | ≈2 h | ≈24 % | Opus 5.5 medium | planned |
+| 1 | Kickoff and reference | this plan, carry-over; [`reference/`](reference/README.md) rows for class chain, predicate, attribute reads, XPath, each with file and line at server 11.7.14; what changed since 11.5.0 | ≈1.5 h | ≈18 % | Opus 5.5 medium | done |
+| 2 | Edge cases and oracle | ≈150 S cases with hand-written class chains (axes, siblings, `class == nil`, case folds, positions), Compose cases, the runner with class chain, `spec:check`, every case proven on the device, **nested-class screens and result order first**; the R list frozen | ≈2 h | ≈24 % | Opus 5.5 medium | planned |
 | 3 | Converter core | AST → class chain: steps, axes, predicates, positions, quoting; close forms with warnings; all S cases pass | ≈3 h | ≈36 % | **Opus 5.5 high** | planned |
 | 4 | Scanner and strategy rewrite | Java, Kotlin, Python, Ruby written; C#, JS/TS reported; CLI, preview, `--write`, `--json` | ≈2 h | ≈24 % | Opus 5.5 medium | planned |
 | 5 | Device fuzz and mutants | every converted real-world XPath on random and matrix screens, mutants per S case; 0 wrong | ≈2.5 h | ≈30 % | **Opus 5.5 high** | planned |
@@ -153,7 +154,11 @@ recorded reason; 6, `npx` works in a clean folder.
 - The strategy is weeks old and the driver ships several times a week: pins stay fixed within a stage and move between
   stages, with the S cases re-run.
 - Stage 0's x194 (``text == ''``: XPath 4 elements, class chain 1, not reproduced) is unexplained; stage 2 settles it.
-- The per-parent position is 11 of the 13 inexpressible XPaths in the sample; a close form is decided after stage 2.
+- Result order (reference CC-16): 203 of the 1784 distinct corpus XPaths that start with `//` have a child step after the
+  first type. Stage 2 measures how often the order differs on nested screens, then decides: exact when the parent cannot
+  nest, otherwise close or a skip.
+- The per-parent position is 11 of the 13 inexpressible XPaths in the sample. Stage 1 found a form for n ≥ 2 (reference
+  CC-11); what to do with `[1]` and `[last()]` is decided after stage 2.
 
 ## Open questions
 

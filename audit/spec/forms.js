@@ -26,7 +26,7 @@ const FORMS = [
   // descendants of child steps: up with ^
   close('W01', '//{F}/{L}//{G}', "**/{G}/^{L}/..[`class == '{F}'`]/{L}/**/{G}", true),
   close('W02', '//{F}/{L}//{G}/{F}', "**/{F}/..[`class == '{G}'`]/^{L}/..[`class == '{F}'`]/{L}/**/{G}/**/{F}/..[`class == '{G}'`]/{F}", true),
-  close('W03', '//{L}/{T}//{T}', "**/{T}/^{T}/..[`class == '{L}'`]/{T}/**/{T}", true),
+  close('W03', '//{L}/{G}//{G}', "**/{G}/^{G}/..[`class == '{L}'`]/{G}/**/{G}", true),
   close('W04', '//{F}/{L}//{G}[2]', "**/{G}/<{G}[-1]/>{G}[1]/^{L}/..[`class == '{F}'`]/{L}/**/{G}/<{G}[-1]/>{G}[1]", true),
   close('W05', '//{LV}/{L}//{T}[@text="Item"]', "**/{T}[`text == 'Item'`]/^{L}/..[`class == '{LV}'`]/{L}/**/{T}[`text == 'Item'`]", true),
   close('W06', '//{L}/{F}//{L}//{G}', "**/{G}/^{L}/^{F}/..[`class == '{L}'`]/{F}/**/{L}/**/{G}", false),
@@ -40,7 +40,7 @@ const FORMS = [
   // a step after a position
   close('W13', '//{L}[2]/{T}', "**/{T}/..[`class == '{L}'`]/<{L}[-1]/>{L}[1]/{T}", true),
   close('W14', '//{L}[3]/{L}', "**/{L}/..[`class == '{L}'`]/<{L}[2]/>{L}[2]/<{L}[-1]/>{L}[2]/{L}", true),
-  close('W15', '//{F}/{L}[2]/{G}', "**/{G}/..[`class == '{L}'`]/<{L}[-1]/..[`class == '{F}'`]/{L}/<{L}[-1]/>{L}[1]/{G}", true),
+  close('W15', '//{LV}/{L}[2]/{T}', "**/{T}/..[`class == '{L}'`]/<{L}[-1]/..[`class == '{LV}'`]/{L}/<{L}[-1]/>{L}[1]/{T}", true),
   exact('W16', '//{L}/{L}[2]/{T}[2]', "**/{T}/<{T}[-1]/..[`class == '{L}'`]/<{L}[-1]/..[`class == '{L}'`]/{L}/<{L}[-1]/>{L}[1]/{T}/<{T}[-1]/>{T}[1]"),
   close('W17', '//{F}/{L}/{G}[2]', "**/{G}/<{G}[-1]/..[`class == '{L}'`]/..[`class == '{F}'`]/{L}/{G}/<{G}[-1]/>{G}[1]", true),
   close('W18', '//{L}/{L}/{L}[2]/{T}', "**/{T}/..[`class == '{L}'`]/<{L}[-1]/..[`class == '{L}'`]/..[`class == '{L}'`]/{L}/{L}/<{L}[-1]/>{L}[1]/{T}", false),
@@ -55,7 +55,7 @@ const FORMS = [
   close('W26', '//{L}/following-sibling::{G}[1]/{F}', "**/{F}/..[`class == '{G}'`]/<{L}[1]/>{G}[1]/{F}", true),
   close('W27', '//{L}/following-sibling::{G}/following-sibling::{G}', '**/{G}/<{G}/<{L}[-1]/>{G}/>{G}', true),
   exact('W28', '//{T}[@text="Name"]/parent::*/following-sibling::*[1]', "**/*/<*/{T}[`text == 'Name'`]/../>*[1]"),
-  close('W29', '//{G}/{F}/following-sibling::{G}', "**/{G}/<{F}[-1]/..[`class == '{G}'`]/{F}/>{G}", true),
+  close('W29', '//{L}/{LV}/following-sibling::{L}', "**/{L}/<{LV}[-1]/..[`class == '{L}'`]/{LV}/>{L}", true),
   close('W30', '//{T}[@text="Name"]/../preceding-sibling::{T}', "**/{T}/>*/{T}[`text == 'Name'`]/../<{T}[-1]", true),
   // one element first
   exact('W31', '(//{L})[2]/{L}/{T}', '**/{L}[2]/{L}/{T}'),

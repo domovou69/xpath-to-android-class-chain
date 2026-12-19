@@ -40,7 +40,8 @@ source. It also watches the clients that cannot call the strategy yet: .NET rele
 
 ## 3. Check
 
-- Cheap checks first: unit tests, `spec:check`, the offline corpus *(stage 3)*. The emulator only when a
+- Cheap checks first: unit tests, `spec:check`, the offline model
+  (`node audit/model.js <seed> <count>`, several seeds at once) and `node audit/score.js --list`. The emulator only when a
   rule may have changed.
 - Only an unexpected verdict is a finding. A close case that differs the way its warning says is expected.
 
@@ -48,6 +49,9 @@ source. It also watches the clients that cannot call the strategy yet: .NET rele
 | --- | --- | --- |
 | `npm test` | every PR | the parser, the literal reader and the screens work without a device |
 | `spec:check` | every PR | every reference row is cited by at least one S case |
+| Model fuzz (short in `npm test`, longer with `audit/model.js`) | every converter change | XPath and class chain agree on random trees; a model, so a hint and not a proof |
+| Score (`audit/score.js --list`) | every converter change | S, R, C, wrong, missed, and each difference from the R labels |
+| Forms (`node audit/device/run.js --forms`) | every new or changed chain form | the chains the converter writes, where they differ from the S cases, are right on the device |
 | S cases (`npm run spec:device`) | after a stack or converter change | XPath and class chain return the same elements in the same order on the trap screens |
 | R fuzz *(stage 5)* | the same run | the same for every converted real-world XPath |
 | Mutants *(stage 5)* | the same run | the screens can tell a wrong class chain from a right one |

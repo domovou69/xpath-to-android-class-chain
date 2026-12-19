@@ -74,6 +74,7 @@ const CASES = [
   exact('A32', '//*[@resource-id]', q('*', 'resource-id != nil'), ['AT-02', 'AT-06']),
   exact('A33', '//*[@content-desc!=""]', q('*', "content-desc != '' AND content-desc != nil"), ['PR-05']),
   exact('A34', '//*[@text!=""]', q('*', "text != ''"), ['AT-04', 'PR-05']),
+  skip('A35', '//*[@text="Total" or @heading="false"]', 'elements', 'the attribute is in the page source, but has no proven rule', ['AT-17']),
 
   // --- B: booleans and numbers ---
   exact('B01', '//*[@checked="true"]', q('*', 'checked == true'), ['PR-04', 'AT-08']),
@@ -159,7 +160,7 @@ const CASES = [
   close('F04', `//${G}//${F}/${L}`, `**/${G}/**/${F}/**/${L}/${up(F)}/${L}`, ['CC-16'], ORDER),
   close('F05', `//${L}/${T}[@text="Item"]`, `**/${T}${pred("text == 'Item'")}/${up(L)}/${T}${pred("text == 'Item'")}`, ['CC-16'], ORDER),
   close('F06', `//${LV}[@resource-id="P:second"]/*`, `**/*/${up(LV, "resource-id == 'P:second'")}/*`, ['CC-16', 'CC-13'], ORDER),
-  close('F07', `//*/${L}`, `**/${L}/../${L}`, ['CC-16'], ORDER),
+  exact('F07', `//*/${L}`, `**/${L}`, ['XP-12', 'CC-14'], '//*/A is //A: every element has a parent, <hierarchy> for the window root'),
   exact('F08', `//${F}[${L}]`, `**/${F}/${L}/..`, ['CC-19']),
   exact('F09', `//${F}[${L} and ${G}]`, `**/${F}/${L}/../${G}/..`, ['CC-19']),
   exact('F10', `//${L}[.//${B}]`, `**/${L}${has(`class == '${B}'`)}`, ['CC-05', 'CC-19']),
@@ -239,7 +240,8 @@ const CASES = [
 
   // --- P: paths from the root, scope ---
   exact('P01', `/hierarchy/${F}/${L}/${F}/${F}/${L}/${L}/${B}`, `${F}/${L}/${F}/${F}/${L}/${L}/${B}`, ['CC-02', 'CC-16'], 'all parents are equally deep, so they cannot be nested'),
-  exact('P02', `/hierarchy/${F}/${L}/${F}/${F}/${L}/${L}[2]/${T}[1]`, `${F}/${L}/${F}/${F}/${L}/${L}[2]/${T}[1]`, ['CC-10'], 'one element in every step before a position'),
+  // not shown: every step before [2] finds one element on these screens, the warning follows from the rows
+  { ...close('P02', `/hierarchy/${F}/${L}/${F}/${F}/${L}/${L}[2]/${T}[1]`, `${F}/${L}/${F}/${F}/${L}/${L}/<${L}[-1]/>${L}[1]/${T}[1]`, ['CC-10', 'CC-12'], ONE), shown: false },
   exact('P03', `/hierarchy/${F}/${L}/${F}/${F}/${L}/${L}/${B}[2]`, `${F}/${L}/${F}/${F}/${L}/${L}/${B}/<${B}[-1]/>${B}[1]`, ['CC-10', 'CC-11']),
   exact('P04', `/hierarchy//${B}`, `**/${B}`, ['CC-02']),
   skip('P05', '//hierarchy', 'nothing', '<hierarchy> is never returned', ['XP-12']),

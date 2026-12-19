@@ -9,9 +9,15 @@ Problems that were found and deliberately not fixed, by priority. A row leaves t
 | Priority | Title | Item | Seen in the corpus | Fix when |
 | --- | --- | --- | --- | --- |
 | P2 | `generate()` in `audit/device/fuzz-screens.js` loops forever on a long absolute path | A 10-step `/hierarchy/...` XPath (`x523` of the LLM inputs) never returns from `generate()`. Audit tool only. xpath-to-uiselector skips such paths, so its fuzz never reached it; a class chain can express absolute paths, so **the stage 5 fuzz would hang**. The stage 0 pilot used a skeleton screen for that id. Fix: an iteration cap, or handle a long absolute path | yes (1 literal of the sample) | Before the stage 5 fuzz |
-| P2 | `lib/xpath.js` does not read `(…)[n]/path` and `last()-1` | `(//A)[2]//B` throws "a path that continues after a filter expression", `(//A)[last()-1]` "unsupported syntax: -". The device accepts both and the class chains are exact (S cases E04, E08, E09, E10, N10) | yes (24 distinct with a step after a filter) | Stage 3, with the parser work |
+| P3 | Toasts found by text | `//*[@text="Saved"]` converts as exact, but when "Saved" is a toast the class chain finds nothing (CC-21, AT-14). The XPath does not show that a toast is meant; tests on the class `Toast` are skipped | 2 toast locators, both by class | README: done. Stage 4: a scanner hint when the name around the locator contains "toast", any case; without such a name nothing is said |
+| P2 | The device score does not check what a close warning covers | `audit/score.js`: a close form whose chain returns an element the XPath does not, or finds something when the XPath finds nothing, still earns 0.5. No stored result has it. `judge()` in `audit/model.js` already checks it | no | Before the stage 5 fuzz |
+| P3 | Attributes of the page source without a rule | `@heading`, `@showing-hint`, `@pane-title`, … (AT-17) are skipped. A class chain reads them, so they can be converted after a device check | no | When users ask |
+| P3 | Several window roots | `//A[2]/..//A` with two windows loses the first window root; `audit/model.js` builds one window root only | no | With a change to `lowest()` |
+| P3 | Runtime values are assumed to hold plain text | `text == '${name}'` breaks when the value at run time holds a quote, a backtick or a backslash; the converter cannot see the value | no value is visible in the corpus | With the scanner's warnings, if users report it |
+| P3 | Upper-case ligatures | `upper-case(@text)` with a value whose upper case has more letters (`ﬀ` → `FF`) matches in XPath, not in the class chain | no | Not planned |
+| P3 | `<hierarchy>` has attributes of its own | `//*[@index="0"]/A` and other attribute tests that `<hierarchy>` could pass are read as tests on real elements, far from the root. The same for a negative test, `(//*[not(@text="x")] \| //A)[2]`, and for `[ancestor::*]` on a window root | no | When a real locator needs it |
 
 ## Possible new conversions
 
 Conversions that a new driver version makes possible and the converter does not do, each with the maintainer's
-decision. Empty until there is a converter.
+decision. Empty: no newer driver than the pinned one was checked.

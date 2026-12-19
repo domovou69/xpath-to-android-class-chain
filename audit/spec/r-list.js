@@ -180,7 +180,9 @@ function steps(list, abs, st, cases) {
   return { out, one, ordered, climb, after: true, last: list.at(-1) };
 }
 
-// (…)[n]/rest: lib/xpath.js does not read it yet, so the filter and the rest are parsed apart
+// (…)[n]/rest: lib/xpath.js could not read it when the list was frozen, so the filter and the rest are parsed apart
+const READ_LATER = 'a path that continues after a filter expression';
+const hasFrom = a => !!a && typeof a === 'object' && ((a.type === 'path' && !!a.from) || Object.values(a).some(hasFrom));
 function split(src) {
   if (!src.startsWith('(')) return null;
   let depth = 0, quote = null, i = 0;
@@ -226,7 +228,10 @@ function classify(xpath) {
   const cases = new Set();
   try {
     let ast;
-    try { ast = parseXPath(xpath); } catch (e) {
+    try {
+      ast = parseXPath(xpath);
+      if (hasFrom(ast)) throw Object.assign(new Error(READ_LATER), { kind: 'unsupported' });
+    } catch (e) {
       if (e.kind === 'invalid') return { best: 'skip', why: 'not valid XPath' };
       let parts = null;
       try { parts = split(xpath); } catch { /* not valid either */ }

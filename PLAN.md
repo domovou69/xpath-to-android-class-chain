@@ -118,8 +118,8 @@ xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from t
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Feasibility | [stage0-report.md](stage0-report.md) | — (0 left) | — | Opus 5.5 high | done |
 | 1 | Kickoff and reference | this plan, carry-over; [`reference/`](reference/README.md) rows for class chain, predicate, attribute reads, XPath, each with file and line at server 11.7.14; what changed since 11.5.0 | ≈1.5 h | ≈18 % | Opus 5.5 medium | done |
-| 2 | Edge cases and oracle | [210 S cases](audit/spec/cases.js) (155 exact, 18 close, 37 skip) and 18 chain facts, all confirmed on the device; `spec:check`; [R list](audit/corpus/r-list.json) frozen: 1610 distinct Android XPaths, 1308 exact, 96 close, 206 skip | ≈2 h | ≈24 % | Opus 5.5 medium | done |
-| 3 | Converter core | AST → class chain: steps, axes, predicates, positions, quoting; close forms with warnings; all S cases pass | ≈3 h | ≈36 % | **Opus 5.5 high** | planned |
+| 2 | Edge cases and oracle | [211 S cases](audit/spec/cases.js) (155 exact, 18 close, 38 skip; one skip added in stage 3) and 18 chain facts, all confirmed on the device; `spec:check`; [R list](audit/corpus/r-list.json) frozen: 1610 distinct Android XPaths, 1308 exact, 96 close, 206 skip | ≈2 h | ≈24 % | Opus 5.5 medium | done |
+| 3 | Converter core | [lib/converter.js](lib/converter.js): XPath → exact, close with warnings (and whether findElement is right) or skip with a reason; [offline model](audit/model.js) of both engines with a fuzz; [73 forms](audit/spec/forms.js) confirmed on the device. S 94.8, R 96.3 (against the labels), C 87.4; on S 0 wrong, 0 missed; on R 1 missed | ≈3 h | ≈36 % | **Opus 5.5 high** | done |
 | 4 | Scanner and strategy rewrite | Java, Kotlin, Python, Ruby written; C#, JS/TS reported; CLI, preview, `--write`, `--json` | ≈2 h | ≈24 % | Opus 5.5 medium | planned |
 | 5 | Device fuzz and mutants | every converted real-world XPath on random and matrix screens, mutants per S case; 0 wrong | ≈2.5 h | ≈30 % | **Opus 5.5 high** | planned |
 | 6 | Docs, upstream watch, release | reference for users, watch on npm latest, npm 1.0.0 (published by the user), playground | ≈1.5 h | ≈18 % | Opus 5.5 medium | planned |
@@ -149,7 +149,9 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-19 | Enable `locator-converter`, `mobile-test-runs` and `publishing` for this project (`.claude/settings.json`) | stages 1–6 use their skills and hooks | user |
 | 2026-12-19 | No WebdriverIO PR until the converter is finished and published on npm; then a separate task, outside the stages | the converter comes first | user |
 | 2026-12-19 | `//A/B` and a final `//A/B[1]`: exact for findElement, close with a warning for findElements or an unknown call; `//A/B[n]`, n ≥ 2: exact; `//A/B[last()]` and a `[1]` with a step after it: skip, unless the parent is one element | order probe on the device: the first element is never wrong in these forms | user |
-| 2026-12-19 | `ancestor::A[1]`, `preceding-sibling::A[1]`, `following-sibling::A[n]`: close with a warning that the first element can differ when several elements match before the axis. S and R compare whole lists, so every close form counts 0.5 | the usual locator starts from one element, where they are right | Claude, stage 2; to be confirmed by the user |
+| 2026-12-19 | `ancestor::A[1]`, `preceding-sibling::A[1]`, `following-sibling::A[n]`: close with a warning that the first element can differ when several elements match before the axis. S and R compare whole lists, so every close form counts 0.5 | the usual locator starts from one element, where they are right | Claude, stage 2; confirmed by the user, stage 3 |
+| 2026-12-19 | The expected outcome of two S cases follows the converter: F07 `//*/A` is exact (it is `//A`), P02 `/hierarchy/A/…/C[2]/D[1]` is close (a step before the position can match several elements on another screen) | F07: the hand-written chain lost the window root (form W46); P02: rows CC-10, CC-12 | user |
+| 2026-12-19 | Toasts found by text: the locator converts as exact, the README names the limit, and the scanner (stage 4) adds a hint when the name around the locator contains "toast" | the XPath does not show that a toast is meant; a warning on every text locator would be noise | user |
 
 ## Risks and limits
 
@@ -158,7 +160,9 @@ recorded reason; 6, `npx` works in a clean folder.
 - The order and first-element forms are long (`//A/B` goes up and down again). Their speed was not measured; check it in
   stage 5 on a large screen.
 - The R labels come from [r-list.js](audit/spec/r-list.js), which reads the reference rows, not from the device. Stage 5
-  runs every converted one; a label the device refutes is reported, the list stays as frozen.
+  runs every converted one; a label the device refutes is reported, the list stays as frozen. The converter already differs from 10 labels (`node audit/score.js --list`).
+- 22 of the 29 close forms and the S case P02 never differed from the XPath on the test screens (`shown: false` in
+  `audit/device/results/forms.json`): their warning follows from the reference rows, not from a seen difference.
 
 ## Open questions
 

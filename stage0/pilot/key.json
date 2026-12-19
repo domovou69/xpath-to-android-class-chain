@@ -1,0 +1,802 @@
+{
+ "x008": {
+  "group": "R",
+  "ref": "A0398",
+  "project": "ldi-github/shirates-core",
+  "outcome": "exact",
+  "xpath": "//android.widget.FrameLayout[@resource-id='jp.co.app.android:id/tujOjajInuwulah']",
+  "uiselector": "new UiSelector().className(\"android.widget.FrameLayout\").resourceId(\"jp.co.app.android:id/tujOjajInuwulah\")"
+ },
+ "x009": {
+  "group": "S",
+  "ref": "C09",
+  "project": null,
+  "outcome": "close",
+  "xpath": "//*[contains(@text,\"1.5\")]",
+  "uiselector": "new UiSelector().textMatches(\"(?s).*1\\.5.*\")"
+ },
+ "x014": {
+  "group": "R",
+  "ref": "A1843",
+  "project": "kerolos-mohsen/yapper-android-testing",
+  "outcome": "close",
+  "xpath": "//android.widget.ScrollView[@content-desc=\"dofo_popon_wepejazuk_zeru\"]//*[@content-desc=\"popon_dofiwa_wokup\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.ScrollView\").description(\"dofo_popon_wepejazuk_zeru\").childSelector(new UiSelector().description(\"popon_dofiwa_wokup\"))"
+ },
+ "x023": {
+  "group": "R",
+  "ref": "A1798",
+  "project": "kerolos-mohsen/yapper-android-testing",
+  "outcome": "skip",
+  "xpath": "(//android.view.ViewGroup[@content-desc=\"popon_wepejazuk_zeru\"])[3]//*[@resource-id=\"com.example.app:id/item_7\"]",
+  "uiselector": null
+ },
+ "x034": {
+  "group": "R",
+  "ref": "A0095",
+  "project": "session-foundation/session-appium",
+  "outcome": "exact",
+  "xpath": "//*[@resource-id='cigolug.huso.refugocog:id/mejoLamic' and contains(@text, ':')]",
+  "uiselector": "new UiSelector().resourceId(\"cigolug.huso.refugocog:id/mejoLamic\").textMatches(\"(?s).*:.*\")"
+ },
+ "x045": {
+  "group": "R",
+  "ref": "A0792",
+  "project": "dimagi/dimagi-qa",
+  "outcome": "exact",
+  "xpath": "//*[@text='fubi']",
+  "uiselector": "new UiSelector().text(\"fubi\")"
+ },
+ "x048": {
+  "group": "R",
+  "ref": "A0393",
+  "project": "ldi-github/shirates-core",
+  "outcome": "skip",
+  "xpath": "//*[@value='Jubajev']",
+  "uiselector": null
+ },
+ "x050": {
+  "group": "R",
+  "ref": "A0159",
+  "project": "bbc/bbcnewsandroid-automation-kotlin",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text='यरोशअन हतथश']",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"यरोशअन हतथश\")"
+ },
+ "x052": {
+  "group": "S",
+  "ref": "C06",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//*[contains(@class,\"Button\")]",
+  "uiselector": null
+ },
+ "x059": {
+  "group": "R",
+  "ref": "A0128",
+  "project": "a-ghorbani/pocketpal-ai",
+  "outcome": "close",
+  "xpath": "//*[starts-with(@resource-id, \"com.example.app:id/item_7\")]//*[@resource-id=\"com.example.app:id/item_7\"]",
+  "uiselector": "new UiSelector().resourceIdMatches(\"(?s)com\\.example\\.app:id/item_7.*\").childSelector(new UiSelector().resourceId(\"com.example.app:id/item_7\"))"
+ },
+ "x062": {
+  "group": "R",
+  "ref": "A0063",
+  "project": "MetaMask/metamask-sdk",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text=\"Gurizi\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"Gurizi\")"
+ },
+ "x072": {
+  "group": "R",
+  "ref": "A0610",
+  "project": "NayabAkhtar12/Funny-Prank-sounds-Automation",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@resource-id=\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\" and @text=\"Rosoci Tibo 1\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").resourceId(\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\").text(\"Rosoci Tibo 1\")"
+ },
+ "x076": {
+  "group": "R",
+  "ref": "A1619",
+  "project": "PerfectoCode/Community-Samples",
+  "outcome": "exact",
+  "xpath": "//*[@content-desc='Zoci Teseru']",
+  "uiselector": "new UiSelector().description(\"Zoci Teseru\")"
+ },
+ "x082": {
+  "group": "R",
+  "ref": "A1505",
+  "project": "PerfectoCode/Community-Samples",
+  "outcome": "skip",
+  "xpath": "//*[@label=\"bofefeb1\"]",
+  "uiselector": null
+ },
+ "x084": {
+  "group": "R",
+  "ref": "A1748",
+  "project": "phoungphoung33/uabpay",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text=\"Vumi as jirisifaw bofefeb\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"Vumi as jirisifaw bofefeb\")"
+ },
+ "x086": {
+  "group": "S",
+  "ref": "V02",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[@text=\"OK\" or @text=\"Yes\"][@enabled=\"true\"]",
+  "uiselector": "new UiSelector().textMatches(\"OK|Yes\").enabled(true)"
+ },
+ "x089": {
+  "group": "R",
+  "ref": "A1603",
+  "project": "PerfectoCode/Community-Samples",
+  "outcome": "skip",
+  "xpath": "//*[@resource-id=\"nimepiho.wawilomode.com.SakOmore:id/sidiFeca\"]/android.widget.FrameLayout[1]/android.widget.RelativeLayout[1]/android.widget.CheckBox[1]",
+  "uiselector": null
+ },
+ "x091": {
+  "group": "R",
+  "ref": "A1680",
+  "project": "phoungphoung33/uabpay",
+  "outcome": "close",
+  "xpath": "//android.view.View",
+  "uiselector": "new UiSelector().className(\"android.view.View\")"
+ },
+ "x105": {
+  "group": "R",
+  "ref": "A0121",
+  "project": "a-ghorbani/pocketpal-ai",
+  "outcome": "exact",
+  "xpath": "//*[contains(@resource-id, \"com.example.app:id/item_7\")]",
+  "uiselector": "new UiSelector().resourceIdMatches(\"(?s).*com\\.example\\.app:id/item_7.*\")"
+ },
+ "x107": {
+  "group": "R",
+  "ref": "A0136",
+  "project": "a-ghorbani/pocketpal-ai",
+  "outcome": "exact",
+  "xpath": "//android.widget.Button[@text=\"Grüße\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.Button\").text(\"Grüße\")"
+ },
+ "x111": {
+  "group": "S",
+  "ref": "E01",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "(//android.widget.Button)[2]",
+  "uiselector": "new UiSelector().className(\"android.widget.Button\").instance(1)"
+ },
+ "x115": {
+  "group": "S",
+  "ref": "B09",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[@scrollable=\"true\"]",
+  "uiselector": "new UiSelector().scrollable(true)"
+ },
+ "x137": {
+  "group": "R",
+  "ref": "A0163",
+  "project": "bbc/bbcnewsandroid-automation-kotlin",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text='च़जषटपऐ यदअीरब']",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"च़जषटपऐ यदअीरब\")"
+ },
+ "x156": {
+  "group": "R",
+  "ref": "A0070",
+  "project": "session-foundation/session-appium",
+  "outcome": "skip",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.ScrollView/android.widget.TabHost/android.widget.LinearLayout/android.widget.FrameLayout/androidx.viewpager.widget.ViewPager/android.widget.RelativeLayout/android.widget.GridView/android.widget.LinearLayout/android.widget.LinearLayout[2]",
+  "uiselector": null
+ },
+ "x189": {
+  "group": "S",
+  "ref": "H12",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[matches(@text,\"Line 1.Line 2\",\"s\")]",
+  "uiselector": "new UiSelector().textMatches(\"(?d)(?s:.*)(?s:Line 1.Line 2)(?s:.*)\")"
+ },
+ "x194": {
+  "group": "R",
+  "ref": "A0414",
+  "project": "spidey143/MobileTesting",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@resource-id=\"HAP__COFA__Busapuloj\" and @text=\"\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").resourceId(\"HAP__COFA__Busapuloj\").text(\"\")"
+ },
+ "x196": {
+  "group": "R",
+  "ref": "A0353",
+  "project": "sora-xor/sora2-passport-appium-tests",
+  "outcome": "skip",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.view.ViewGroup/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.FrameLayout/androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View[2]/android.widget.Button",
+  "uiselector": null
+ },
+ "x198": {
+  "group": "R",
+  "ref": "A0863",
+  "project": "NetherlandsForensicInstitute/puma",
+  "outcome": "exact",
+  "xpath": "//android.widget.ImageButton[@resource-id=\"com.rusezu.android.VatewuZekoba:id/nenovi_daheci_dofiwa\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.ImageButton\").resourceId(\"com.rusezu.android.VatewuZekoba:id/nenovi_daheci_dofiwa\")"
+ },
+ "x208": {
+  "group": "R",
+  "ref": "A0438",
+  "project": "NayabAkhtar12/Funny-Prank-sounds-Automation",
+  "outcome": "skip",
+  "xpath": "//android.widget.TextView[(@content-desc='gotaz' or @text='×')] | //android.widget.Button",
+  "uiselector": null
+ },
+ "x210": {
+  "group": "S",
+  "ref": "X02",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//android.widget.Button | //android.widget.ImageButton",
+  "uiselector": null
+ },
+ "x211": {
+  "group": "S",
+  "ref": "C08",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[contains(@text,\"\")]",
+  "uiselector": "new UiSelector()"
+ },
+ "x219": {
+  "group": "R",
+  "ref": "A1319",
+  "project": "TypeLife/appium-unittest",
+  "outcome": "close",
+  "xpath": "//*[@resource-id=\"com.lazevikema.wid:id/jemo_misafa\"]//android.widget.EditText",
+  "uiselector": "new UiSelector().resourceId(\"com.lazevikema.wid:id/jemo_misafa\").childSelector(new UiSelector().className(\"android.widget.EditText\"))"
+ },
+ "x226": {
+  "group": "S",
+  "ref": "C13",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//*[text()=\"Total\"]",
+  "uiselector": null
+ },
+ "x239": {
+  "group": "R",
+  "ref": "A1613",
+  "project": "PerfectoCode/Community-Samples",
+  "outcome": "exact",
+  "xpath": "//*[@resource-id=\"nimepiho.wawilomode.com.SakOmore:id/neno_hipepu\"]",
+  "uiselector": "new UiSelector().resourceId(\"nimepiho.wawilomode.com.SakOmore:id/neno_hipepu\")"
+ },
+ "x241": {
+  "group": "R",
+  "ref": "A1765",
+  "project": "PharmaLedger-IMI/epi-mobileapp-test-automation",
+  "outcome": "skip",
+  "xpath": "(//android.app.Dialog/descendant::android.view.View)[5]/child::android.view.View",
+  "uiselector": null
+ },
+ "x242": {
+  "group": "R",
+  "ref": "A1293",
+  "project": "TypeLife/appium-unittest",
+  "outcome": "skip",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[2]",
+  "uiselector": null
+ },
+ "x248": {
+  "group": "S",
+  "ref": "A21",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[@content-desc]",
+  "uiselector": "new UiSelector().descriptionMatches(\"(?s).*\")"
+ },
+ "x253": {
+  "group": "R",
+  "ref": "A0988",
+  "project": "NetherlandsForensicInstitute/puma",
+  "outcome": "exact",
+  "xpath": "//android.widget.ImageButton[@content-desc=\"Gaku\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.ImageButton\").description(\"Gaku\")"
+ },
+ "x280": {
+  "group": "R",
+  "ref": "A1735",
+  "project": "phoungphoung33/uabpay",
+  "outcome": "skip",
+  "xpath": "//android.widget.ScrollView/android.view.ViewGroup/android.view.ViewGroup[2]/android.view.ViewGroup[2]",
+  "uiselector": null
+ },
+ "x299": {
+  "group": "R",
+  "ref": "A0786",
+  "project": "dimagi/dimagi-qa",
+  "outcome": "skip",
+  "xpath": "//tbody/tr[1]",
+  "uiselector": null
+ },
+ "x300": {
+  "group": "R",
+  "ref": "A0688",
+  "project": "h080294/appium_python_android",
+  "outcome": "skip",
+  "xpath": "//android.support.v7.widget.RecyclerView/android.widget.RelativeLayout[7]",
+  "uiselector": null
+ },
+ "x305": {
+  "group": "S",
+  "ref": "A19",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//*[@resourceId=\"com.example.app:id/login\"]",
+  "uiselector": null
+ },
+ "x313": {
+  "group": "R",
+  "ref": "A0083",
+  "project": "session-foundation/session-appium",
+  "outcome": "skip",
+  "xpath": "//android.widget.TextView[@text=\"Mabetim\"]/parent::android.view.View",
+  "uiselector": null
+ },
+ "x315": {
+  "group": "R",
+  "ref": "A0302",
+  "project": "sora-xor/sora2-passport-appium-tests",
+  "outcome": "exact",
+  "xpath": "//*[@text='Wasihu cebudufuw']",
+  "uiselector": "new UiSelector().text(\"Wasihu cebudufuw\")"
+ },
+ "x318": {
+  "group": "S",
+  "ref": "F03",
+  "project": null,
+  "outcome": "close",
+  "xpath": "//*[@resource-id=\"com.example.app:id/list\"]//*[@text=\"Item\"]",
+  "uiselector": "new UiSelector().resourceId(\"com.example.app:id/list\").childSelector(new UiSelector().text(\"Item\"))"
+ },
+ "x320": {
+  "group": "R",
+  "ref": "A0558",
+  "project": "NayabAkhtar12/Funny-Prank-sounds-Automation",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@resource-id=\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\" and @text=\"Vehi Disuvud 2\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").resourceId(\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\").text(\"Vehi Disuvud 2\")"
+ },
+ "x323": {
+  "group": "R",
+  "ref": "A1654",
+  "project": "haticedagli/Hepsiburada-Android-Automation-Testing",
+  "outcome": "skip",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.widget.FrameLayout/android.view.ViewGroup/android.widget.LinearLayout/android.widget.LinearLayout/androidx.recyclerview.widget.RecyclerView/android.view.ViewGroup[1]/android.widget.TextView[1]",
+  "uiselector": null
+ },
+ "x339": {
+  "group": "R",
+  "ref": "A0130",
+  "project": "a-ghorbani/pocketpal-ai",
+  "outcome": "exact",
+  "xpath": "//*[contains(@resource-id, \"jihos-nana-kafu\")]",
+  "uiselector": "new UiSelector().resourceIdMatches(\"(?s).*jihos-nana-kafu.*\")"
+ },
+ "x345": {
+  "group": "R",
+  "ref": "A1215",
+  "project": "TypeLife/appium-unittest",
+  "outcome": "exact",
+  "xpath": "//*[contains(@text, 'Next')]",
+  "uiselector": "new UiSelector().textMatches(\"(?s).*Next.*\")"
+ },
+ "x352": {
+  "group": "R",
+  "ref": "A1250",
+  "project": "TypeLife/appium-unittest",
+  "outcome": "exact",
+  "xpath": "//*[@text=\"添怎公扫成\"]",
+  "uiselector": "new UiSelector().text(\"添怎公扫成\")"
+ },
+ "x355": {
+  "group": "R",
+  "ref": "A1788",
+  "project": "PharmaLedger-IMI/epi-mobileapp-test-automation",
+  "outcome": "exact",
+  "xpath": "//android.widget.Button[@text='Votinane']",
+  "uiselector": "new UiSelector().className(\"android.widget.Button\").text(\"Votinane\")"
+ },
+ "x362": {
+  "group": "S",
+  "ref": "G08",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[@text=\"Line 1\nLine 2\"]",
+  "uiselector": "new UiSelector().text(\"Line 1\nLine 2\")"
+ },
+ "x373": {
+  "group": "S",
+  "ref": "C03",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[ends-with(@text,\"USD\")]",
+  "uiselector": "new UiSelector().textMatches(\"(?s).*USD\")"
+ },
+ "x394": {
+  "group": "R",
+  "ref": "A0401",
+  "project": "spidey143/MobileTesting",
+  "outcome": "skip",
+  "xpath": "//android.widget.TextView[contains(@text, 'Вы лучузул')]/..//android.view.ViewGroup[@resource-id=\"HAP_DOFIWA_TESIWIZ\"]//android.widget.Button",
+  "uiselector": null
+ },
+ "x396": {
+  "group": "R",
+  "ref": "A0910",
+  "project": "NetherlandsForensicInstitute/puma",
+  "outcome": "skip",
+  "xpath": "//android.support.v7.widget.RecyclerView[@resource-id=\"com.rusezu.android.vowu.nola:id/detiweku_view\"]/android.widget.LinearLayout[1]",
+  "uiselector": null
+ },
+ "x400": {
+  "group": "R",
+  "ref": "A1469",
+  "project": "TypeLife/appium-unittest",
+  "outcome": "exact",
+  "xpath": "//*[@text=\"话音退知作电指容\"]",
+  "uiselector": "new UiSelector().text(\"话音退知作电指容\")"
+ },
+ "x405": {
+  "group": "R",
+  "ref": "A0611",
+  "project": "NayabAkhtar12/Funny-Prank-sounds-Automation",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@resource-id=\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\" and @text=\"Rosoci Tibo 2\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").resourceId(\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\").text(\"Rosoci Tibo 2\")"
+ },
+ "x409": {
+  "group": "R",
+  "ref": "A1615",
+  "project": "PerfectoCode/Community-Samples",
+  "outcome": "close",
+  "xpath": "//*[@resource-id=\"nimepiho.wawilomode.com.SakOmore:id/hewevat\"]//*[@class=\"android.widget.ImageButton\"]",
+  "uiselector": "new UiSelector().resourceId(\"nimepiho.wawilomode.com.SakOmore:id/hewevat\").childSelector(new UiSelector().className(\"android.widget.ImageButton\"))"
+ },
+ "x422": {
+  "group": "R",
+  "ref": "A0654",
+  "project": "spritz-group/QRFuzz",
+  "outcome": "exact",
+  "xpath": "//android.widget.ImageButton[@content-desc=\"Kaki Migitic\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.ImageButton\").description(\"Kaki Migitic\")"
+ },
+ "x430": {
+  "group": "R",
+  "ref": "A0702",
+  "project": "dimagi/dimagi-qa",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text='Rufe nudo Povuce']",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"Rufe nudo Povuce\")"
+ },
+ "x436": {
+  "group": "R",
+  "ref": "A0295",
+  "project": "sora-xor/sora2-passport-appium-tests",
+  "outcome": "exact",
+  "xpath": "//*[@text='Bocic relirelitafu rucamopa']",
+  "uiselector": "new UiSelector().text(\"Bocic relirelitafu rucamopa\")"
+ },
+ "x439": {
+  "group": "R",
+  "ref": "A0416",
+  "project": "spidey143/MobileTesting",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text=\"Мугикяр госихо\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"Мугикяр госихо\")"
+ },
+ "x440": {
+  "group": "R",
+  "ref": "A0223",
+  "project": "bbc/bbcnewsandroid-automation-kotlin",
+  "outcome": "skip",
+  "xpath": "//android.widget.FrameLayout[1]/joc.mehaka.nifi.uk.huticige:id/main_view[0]/android.widget.ImageView[@index='0']",
+  "uiselector": null
+ },
+ "x441": {
+  "group": "R",
+  "ref": "A0051",
+  "project": "MetaMask/metamask-sdk",
+  "outcome": "exact",
+  "xpath": "//*[@text=\"I mirof\"]",
+  "uiselector": "new UiSelector().text(\"I mirof\")"
+ },
+ "x442": {
+  "group": "S",
+  "ref": "C07",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[starts-with(@package,\"com.example\")]",
+  "uiselector": "new UiSelector().packageNameMatches(\"(?s)com\\.example.*\")"
+ },
+ "x449": {
+  "group": "R",
+  "ref": "A1733",
+  "project": "phoungphoung33/uabpay",
+  "outcome": "exact",
+  "xpath": "//android.widget.EditText[@text=\"Hutag Jikar Misafa\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.EditText\").text(\"Hutag Jikar Misafa\")"
+ },
+ "x454": {
+  "group": "S",
+  "ref": "G12",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//*[@text=\"bell\u0007\"]",
+  "uiselector": null
+ },
+ "x467": {
+  "group": "R",
+  "ref": "A0973",
+  "project": "NetherlandsForensicInstitute/puma",
+  "outcome": "close",
+  "xpath": "//android.view.View[@content-desc=\"Hido\"]",
+  "uiselector": "new UiSelector().className(\"android.view.View\").description(\"Hido\")"
+ },
+ "x469": {
+  "group": "R",
+  "ref": "A0684",
+  "project": "h080294/appium_python_android",
+  "outcome": "skip",
+  "xpath": "//android.widget.RelativeLayout[3]",
+  "uiselector": null
+ },
+ "x471": {
+  "group": "R",
+  "ref": "A0668",
+  "project": "spritz-group/QRFuzz",
+  "outcome": "exact",
+  "xpath": "//android.widget.ImageButton[@content-desc=\"Daheci to QR Vikifa\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.ImageButton\").description(\"Daheci to QR Vikifa\")"
+ },
+ "x472": {
+  "group": "R",
+  "ref": "A1761",
+  "project": "PharmaLedger-IMI/epi-mobileapp-test-automation",
+  "outcome": "close",
+  "xpath": "(//android.view.View[@resource-id='cuzoces-moduvu']/descendant::android.widget.TextView)[1]",
+  "uiselector": "new UiSelector().className(\"android.view.View\").resourceId(\"cuzoces-moduvu\").instance(0).childSelector(new UiSelector().className(\"android.widget.TextView\").instance(0))"
+ },
+ "x475": {
+  "group": "R",
+  "ref": "A1795",
+  "project": "PharmaLedger-IMI/epi-mobileapp-test-automation",
+  "outcome": "exact",
+  "xpath": "//android.widget.Button[@text='Jabi Faf']",
+  "uiselector": "new UiSelector().className(\"android.widget.Button\").text(\"Jabi Faf\")"
+ },
+ "x486": {
+  "group": "R",
+  "ref": "A1815",
+  "project": "kerolos-mohsen/yapper-android-testing",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text=\"We gori per a hadi\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"We gori per a hadi\")"
+ },
+ "x489": {
+  "group": "S",
+  "ref": "A09",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//*[@resource-id=\"\"]",
+  "uiselector": null
+ },
+ "x495": {
+  "group": "R",
+  "ref": "A0180",
+  "project": "bbc/bbcnewsandroid-automation-kotlin",
+  "outcome": "exact",
+  "xpath": "//android.widget.CheckedTextView[@text='Bafor JOC vowu']",
+  "uiselector": "new UiSelector().className(\"android.widget.CheckedTextView\").text(\"Bafor JOC vowu\")"
+ },
+ "x497": {
+  "group": "S",
+  "ref": "A25",
+  "project": null,
+  "outcome": "close",
+  "xpath": "(//android.widget.TextView[@text and @text!=\"\"])[2]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").textMatches(\"(?s).+\").instance(1)"
+ },
+ "x511": {
+  "group": "R",
+  "ref": "A0088",
+  "project": "session-foundation/session-appium",
+  "outcome": "exact",
+  "xpath": "//*[starts-with(@content-desc, \"DUW muvaf on\")]",
+  "uiselector": "new UiSelector().descriptionMatches(\"(?s)DUW muvaf on.*\")"
+ },
+ "x512": {
+  "group": "R",
+  "ref": "A0597",
+  "project": "NayabAkhtar12/Funny-Prank-sounds-Automation",
+  "outcome": "skip",
+  "xpath": "//android.widget.ImageView[@content-desc='Ad roviju'] | ",
+  "uiselector": null
+ },
+ "x520": {
+  "group": "R",
+  "ref": "A0310",
+  "project": "sora-xor/sora2-passport-appium-tests",
+  "outcome": "skip",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.view.ViewGroup/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.FrameLayout/androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View[1]/android.view.View/android.widget.EditText[1]",
+  "uiselector": null
+ },
+ "x523": {
+  "group": "R",
+  "ref": "A0636",
+  "project": "spritz-group/QRFuzz",
+  "outcome": "skip",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.widget.Button",
+  "uiselector": null
+ },
+ "x524": {
+  "group": "R",
+  "ref": "A1033",
+  "project": "NetherlandsForensicInstitute/puma",
+  "outcome": "exact",
+  "xpath": "//android.widget.ImageButton[@content-desc=\"Woji\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.ImageButton\").description(\"Woji\")"
+ },
+ "x532": {
+  "group": "R",
+  "ref": "A0422",
+  "project": "spidey143/MobileTesting",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text=\"Кивят:\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"Кивят:\")"
+ },
+ "x547": {
+  "group": "S",
+  "ref": "V08",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//*[@text=1]",
+  "uiselector": null
+ },
+ "x572": {
+  "group": "R",
+  "ref": "A0650",
+  "project": "spritz-group/QRFuzz",
+  "outcome": "skip",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.view.ViewGroup/android.view.ViewGroup[2]/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[3]/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[3]/android.widget.Button/android.widget.TextView[2]",
+  "uiselector": null
+ },
+ "x573": {
+  "group": "R",
+  "ref": "A0699",
+  "project": "dimagi/dimagi-qa",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text='Hutag Hadi']",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"Hutag Hadi\")"
+ },
+ "x585": {
+  "group": "S",
+  "ref": "E05",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "(//android.widget.Button)[position()=2]",
+  "uiselector": "new UiSelector().className(\"android.widget.Button\").instance(1)"
+ },
+ "x592": {
+  "group": "S",
+  "ref": "X03",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//*[@text=\"A\"] | //*[@content-desc=\"B\"]",
+  "uiselector": null
+ },
+ "x594": {
+  "group": "R",
+  "ref": "A0025",
+  "project": "MetaMask/metamask-sdk",
+  "outcome": "skip",
+  "xpath": "//*[@data-testid=\"wepac-ui-dofiwa\"]",
+  "uiselector": null
+ },
+ "x606": {
+  "group": "R",
+  "ref": "A0407",
+  "project": "spidey143/MobileTesting",
+  "outcome": "close",
+  "xpath": "//android.view.View[@resource-id=\"android:id/month_view\"]//android.view.View",
+  "uiselector": "new UiSelector().className(\"android.view.View\").resourceId(\"android:id/month_view\").childSelector(new UiSelector().className(\"android.view.View\"))"
+ },
+ "x614": {
+  "group": "R",
+  "ref": "A0630",
+  "project": "Thangarajtk/appium-mobileAutomationFramework",
+  "outcome": "skip",
+  "xpath": "//android.view.ViewGroup[@content-desc=\"kuva-Neno\"]/android.view.ViewGroup/android.widget.ImageView",
+  "uiselector": null
+ },
+ "x616": {
+  "group": "R",
+  "ref": "A0391",
+  "project": "ldi-github/shirates-core",
+  "outcome": "skip",
+  "xpath": "//*[normalize-space(substring(@label,string-length(@label)-string-length('cahazi')+1))='cahazi']",
+  "uiselector": null
+ },
+ "x623": {
+  "group": "R",
+  "ref": "A1859",
+  "project": "kerolos-mohsen/yapper-android-testing",
+  "outcome": "exact",
+  "xpath": "//*[@content-desc=\"popon_dofiwa_rizisi_setil\"]",
+  "uiselector": "new UiSelector().description(\"popon_dofiwa_rizisi_setil\")"
+ },
+ "x625": {
+  "group": "S",
+  "ref": "E11",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "(//*[@resource-id=\"com.example.app:id/second\"]/descendant::android.widget.TextView)[3]",
+  "uiselector": null
+ },
+ "x630": {
+  "group": "S",
+  "ref": "G15",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//*[@text=\"${name}\"]",
+  "uiselector": "new UiSelector().text(\"${name}\")"
+ },
+ "x638": {
+  "group": "R",
+  "ref": "A0126",
+  "project": "a-ghorbani/pocketpal-ai",
+  "outcome": "skip",
+  "xpath": "//*[starts-with(@resource-id, \"com.example.app:id/item_7\")][descendant-or-self::*[@text=\"Settings\" or @content-desc=\"Next\"]]",
+  "uiselector": null
+ },
+ "x640": {
+  "group": "S",
+  "ref": "A03",
+  "project": null,
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView[@text=\"Total\"]",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\").text(\"Total\")"
+ },
+ "x656": {
+  "group": "R",
+  "ref": "A0399",
+  "project": "ldi-github/shirates-core",
+  "outcome": "exact",
+  "xpath": "//android.widget.TextView",
+  "uiselector": "new UiSelector().className(\"android.widget.TextView\")"
+ },
+ "x664": {
+  "group": "R",
+  "ref": "A0285",
+  "project": "sora-xor/sora2-passport-appium-tests",
+  "outcome": "exact",
+  "xpath": "//*[@text='Wusuguf']",
+  "uiselector": "new UiSelector().text(\"Wusuguf\")"
+ },
+ "x668": {
+  "group": "S",
+  "ref": "H05",
+  "project": null,
+  "outcome": "close",
+  "xpath": "//*[lower-case(@text)=\"ok\"]",
+  "uiselector": "new UiSelector().textMatches(\"(?i)ok\")"
+ },
+ "x672": {
+  "group": "S",
+  "ref": "H08",
+  "project": null,
+  "outcome": "skip",
+  "xpath": "//*[upper-case(@text)=\"OK\"]",
+  "uiselector": null
+ }
+}

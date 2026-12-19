@@ -1,0 +1,331 @@
+{
+ "x008": {
+  "expr": "yes"
+ },
+ "x009": {
+  "expr": "yes"
+ },
+ "x014": {
+  "expr": "yes"
+ },
+ "x023": {
+  "expr": "yes"
+ },
+ "x034": {
+  "expr": "yes"
+ },
+ "x045": {
+  "expr": "yes"
+ },
+ "x048": {
+  "expr": "none",
+  "why": "web attribute @value"
+ },
+ "x050": {
+  "expr": "yes"
+ },
+ "x052": {
+  "expr": "yes"
+ },
+ "x059": {
+  "expr": "yes"
+ },
+ "x062": {
+  "expr": "yes"
+ },
+ "x072": {
+  "expr": "yes"
+ },
+ "x076": {
+  "expr": "yes"
+ },
+ "x082": {
+  "expr": "none",
+  "why": "iOS/web attribute @label"
+ },
+ "x084": {
+  "expr": "yes"
+ },
+ "x086": {
+  "expr": "yes"
+ },
+ "x089": {
+  "expr": "no",
+  "why": "positions per parent on typed steps"
+ },
+ "x091": {
+  "expr": "yes",
+  "note": "android.view.View step: class-less nodes need class == nil"
+ },
+ "x105": {
+  "expr": "yes"
+ },
+ "x107": {
+  "expr": "yes"
+ },
+ "x111": {
+  "expr": "yes"
+ },
+ "x115": {
+  "expr": "yes"
+ },
+ "x137": {
+  "expr": "yes"
+ },
+ "x156": {
+  "expr": "no",
+  "why": "position per parent"
+ },
+ "x189": {
+  "expr": "yes"
+ },
+ "x194": {
+  "expr": "yes"
+ },
+ "x196": {
+  "expr": "no",
+  "why": "position per parent"
+ },
+ "x198": {
+  "expr": "yes"
+ },
+ "x208": {
+  "expr": "yes"
+ },
+ "x210": {
+  "expr": "yes"
+ },
+ "x211": {
+  "expr": "yes"
+ },
+ "x219": {
+  "expr": "yes"
+ },
+ "x226": {
+  "expr": "none",
+  "why": "text() matches nothing in the page source"
+ },
+ "x239": {
+  "expr": "yes"
+ },
+ "x241": {
+  "expr": "yes",
+  "note": "android.view.View step: class-less nodes need class == nil"
+ },
+ "x242": {
+  "expr": "no",
+  "why": "position per parent"
+ },
+ "x248": {
+  "expr": "yes"
+ },
+ "x253": {
+  "expr": "yes"
+ },
+ "x280": {
+  "expr": "no",
+  "why": "positions per parent"
+ },
+ "x299": {
+  "expr": "none",
+  "why": "web steps tbody/tr"
+ },
+ "x300": {
+  "expr": "no",
+  "why": "position per parent"
+ },
+ "x305": {
+  "expr": "none",
+  "why": "@resourceId is not a page source attribute"
+ },
+ "x313": {
+  "expr": "yes",
+  "note": "android.view.View step: class-less nodes need class == nil"
+ },
+ "x315": {
+  "expr": "yes"
+ },
+ "x318": {
+  "expr": "yes"
+ },
+ "x320": {
+  "expr": "yes"
+ },
+ "x323": {
+  "expr": "no",
+  "why": "positions per parent"
+ },
+ "x339": {
+  "expr": "yes"
+ },
+ "x345": {
+  "expr": "yes"
+ },
+ "x352": {
+  "expr": "yes"
+ },
+ "x355": {
+  "expr": "yes"
+ },
+ "x362": {
+  "expr": "yes"
+ },
+ "x373": {
+  "expr": "yes"
+ },
+ "x394": {
+  "expr": "yes"
+ },
+ "x396": {
+  "expr": "no",
+  "why": "position per parent"
+ },
+ "x400": {
+  "expr": "yes"
+ },
+ "x405": {
+  "expr": "yes"
+ },
+ "x409": {
+  "expr": "yes"
+ },
+ "x422": {
+  "expr": "yes"
+ },
+ "x430": {
+  "expr": "yes"
+ },
+ "x436": {
+  "expr": "yes"
+ },
+ "x439": {
+  "expr": "yes"
+ },
+ "x440": {
+  "expr": "none",
+  "why": "invalid XPath (resource id as a step name)"
+ },
+ "x441": {
+  "expr": "yes"
+ },
+ "x442": {
+  "expr": "yes"
+ },
+ "x449": {
+  "expr": "yes"
+ },
+ "x454": {
+  "expr": "none",
+  "why": "a control character the page source replaces: the XPath matches nothing"
+ },
+ "x467": {
+  "expr": "yes",
+  "note": "android.view.View step: class-less nodes need class == nil"
+ },
+ "x469": {
+  "expr": "no",
+  "why": "position per parent"
+ },
+ "x471": {
+  "expr": "yes"
+ },
+ "x472": {
+  "expr": "yes",
+  "note": "android.view.View step: class-less nodes need class == nil"
+ },
+ "x475": {
+  "expr": "yes"
+ },
+ "x486": {
+  "expr": "yes"
+ },
+ "x489": {
+  "expr": "yes"
+ },
+ "x495": {
+  "expr": "yes"
+ },
+ "x497": {
+  "expr": "yes"
+ },
+ "x511": {
+  "expr": "yes"
+ },
+ "x512": {
+  "expr": "none",
+  "why": "invalid XPath (trailing |)"
+ },
+ "x520": {
+  "expr": "no",
+  "why": "positions per parent"
+ },
+ "x523": {
+  "expr": "yes"
+ },
+ "x524": {
+  "expr": "yes"
+ },
+ "x532": {
+  "expr": "yes"
+ },
+ "x547": {
+  "expr": "no",
+  "why": "numeric comparison of a text (casts, 01, 1.0, 1e0)"
+ },
+ "x572": {
+  "expr": "no",
+  "why": "positions per parent"
+ },
+ "x573": {
+  "expr": "yes"
+ },
+ "x585": {
+  "expr": "yes"
+ },
+ "x592": {
+  "expr": "yes"
+ },
+ "x594": {
+  "expr": "none",
+  "why": "web attribute @data-testid"
+ },
+ "x606": {
+  "expr": "yes",
+  "note": "android.view.View step: class-less nodes need class == nil"
+ },
+ "x614": {
+  "expr": "yes"
+ },
+ "x616": {
+  "expr": "none",
+  "why": "iOS/web attribute @label"
+ },
+ "x623": {
+  "expr": "yes"
+ },
+ "x625": {
+  "expr": "yes"
+ },
+ "x630": {
+  "expr": "yes"
+ },
+ "x638": {
+  "expr": "no",
+  "why": "self-or-descendant union inside a predicate"
+ },
+ "x640": {
+  "expr": "yes"
+ },
+ "x656": {
+  "expr": "yes"
+ },
+ "x664": {
+  "expr": "yes"
+ },
+ "x668": {
+  "expr": "yes"
+ },
+ "x672": {
+  "expr": "yes"
+ }
+}

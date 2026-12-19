@@ -1,0 +1,402 @@
+[
+ {
+  "id": "x008",
+  "xpath": "//android.widget.FrameLayout[@resource-id='jp.co.app.android:id/tujOjajInuwulah']"
+ },
+ {
+  "id": "x009",
+  "xpath": "//*[contains(@text,\"1.5\")]"
+ },
+ {
+  "id": "x014",
+  "xpath": "//android.widget.ScrollView[@content-desc=\"dofo_popon_wepejazuk_zeru\"]//*[@content-desc=\"popon_dofiwa_wokup\"]"
+ },
+ {
+  "id": "x023",
+  "xpath": "(//android.view.ViewGroup[@content-desc=\"popon_wepejazuk_zeru\"])[3]//*[@resource-id=\"com.example.app:id/item_7\"]"
+ },
+ {
+  "id": "x034",
+  "xpath": "//*[@resource-id='cigolug.huso.refugocog:id/mejoLamic' and contains(@text, ':')]"
+ },
+ {
+  "id": "x045",
+  "xpath": "//*[@text='fubi']"
+ },
+ {
+  "id": "x048",
+  "xpath": "//*[@value='Jubajev']"
+ },
+ {
+  "id": "x050",
+  "xpath": "//android.widget.TextView[@text='यरोशअन हतथश']"
+ },
+ {
+  "id": "x052",
+  "xpath": "//*[contains(@class,\"Button\")]"
+ },
+ {
+  "id": "x059",
+  "xpath": "//*[starts-with(@resource-id, \"com.example.app:id/item_7\")]//*[@resource-id=\"com.example.app:id/item_7\"]"
+ },
+ {
+  "id": "x062",
+  "xpath": "//android.widget.TextView[@text=\"Gurizi\"]"
+ },
+ {
+  "id": "x072",
+  "xpath": "//android.widget.TextView[@resource-id=\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\" and @text=\"Rosoci Tibo 1\"]"
+ },
+ {
+  "id": "x076",
+  "xpath": "//*[@content-desc='Zoci Teseru']"
+ },
+ {
+  "id": "x082",
+  "xpath": "//*[@label=\"bofefeb1\"]"
+ },
+ {
+  "id": "x084",
+  "xpath": "//android.widget.TextView[@text=\"Vumi as jirisifaw bofefeb\"]"
+ },
+ {
+  "id": "x086",
+  "xpath": "//*[@text=\"OK\" or @text=\"Yes\"][@enabled=\"true\"]"
+ },
+ {
+  "id": "x089",
+  "xpath": "//*[@resource-id=\"nimepiho.wawilomode.com.SakOmore:id/sidiFeca\"]/android.widget.FrameLayout[1]/android.widget.RelativeLayout[1]/android.widget.CheckBox[1]"
+ },
+ {
+  "id": "x091",
+  "xpath": "//android.view.View"
+ },
+ {
+  "id": "x105",
+  "xpath": "//*[contains(@resource-id, \"com.example.app:id/item_7\")]"
+ },
+ {
+  "id": "x107",
+  "xpath": "//android.widget.Button[@text=\"Grüße\"]"
+ },
+ {
+  "id": "x111",
+  "xpath": "(//android.widget.Button)[2]"
+ },
+ {
+  "id": "x115",
+  "xpath": "//*[@scrollable=\"true\"]"
+ },
+ {
+  "id": "x137",
+  "xpath": "//android.widget.TextView[@text='च़जषटपऐ यदअीरब']"
+ },
+ {
+  "id": "x156",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.ScrollView/android.widget.TabHost/android.widget.LinearLayout/android.widget.FrameLayout/androidx.viewpager.widget.ViewPager/android.widget.RelativeLayout/android.widget.GridView/android.widget.LinearLayout/android.widget.LinearLayout[2]"
+ },
+ {
+  "id": "x189",
+  "xpath": "//*[matches(@text,\"Line 1.Line 2\",\"s\")]"
+ },
+ {
+  "id": "x194",
+  "xpath": "//android.widget.TextView[@resource-id=\"HAP__COFA__Busapuloj\" and @text=\"\"]"
+ },
+ {
+  "id": "x196",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.view.ViewGroup/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.FrameLayout/androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View[2]/android.widget.Button"
+ },
+ {
+  "id": "x198",
+  "xpath": "//android.widget.ImageButton[@resource-id=\"com.rusezu.android.VatewuZekoba:id/nenovi_daheci_dofiwa\"]"
+ },
+ {
+  "id": "x208",
+  "xpath": "//android.widget.TextView[(@content-desc='gotaz' or @text='×')] | //android.widget.Button"
+ },
+ {
+  "id": "x210",
+  "xpath": "//android.widget.Button | //android.widget.ImageButton"
+ },
+ {
+  "id": "x211",
+  "xpath": "//*[contains(@text,\"\")]"
+ },
+ {
+  "id": "x219",
+  "xpath": "//*[@resource-id=\"com.lazevikema.wid:id/jemo_misafa\"]//android.widget.EditText"
+ },
+ {
+  "id": "x226",
+  "xpath": "//*[text()=\"Total\"]"
+ },
+ {
+  "id": "x239",
+  "xpath": "//*[@resource-id=\"nimepiho.wawilomode.com.SakOmore:id/neno_hipepu\"]"
+ },
+ {
+  "id": "x241",
+  "xpath": "(//android.app.Dialog/descendant::android.view.View)[5]/child::android.view.View"
+ },
+ {
+  "id": "x242",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.TextView[2]"
+ },
+ {
+  "id": "x248",
+  "xpath": "//*[@content-desc]"
+ },
+ {
+  "id": "x253",
+  "xpath": "//android.widget.ImageButton[@content-desc=\"Gaku\"]"
+ },
+ {
+  "id": "x280",
+  "xpath": "//android.widget.ScrollView/android.view.ViewGroup/android.view.ViewGroup[2]/android.view.ViewGroup[2]"
+ },
+ {
+  "id": "x299",
+  "xpath": "//tbody/tr[1]"
+ },
+ {
+  "id": "x300",
+  "xpath": "//android.support.v7.widget.RecyclerView/android.widget.RelativeLayout[7]"
+ },
+ {
+  "id": "x305",
+  "xpath": "//*[@resourceId=\"com.example.app:id/login\"]"
+ },
+ {
+  "id": "x313",
+  "xpath": "//android.widget.TextView[@text=\"Mabetim\"]/parent::android.view.View"
+ },
+ {
+  "id": "x315",
+  "xpath": "//*[@text='Wasihu cebudufuw']"
+ },
+ {
+  "id": "x318",
+  "xpath": "//*[@resource-id=\"com.example.app:id/list\"]//*[@text=\"Item\"]"
+ },
+ {
+  "id": "x320",
+  "xpath": "//android.widget.TextView[@resource-id=\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\" and @text=\"Vehi Disuvud 2\"]"
+ },
+ {
+  "id": "x323",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.widget.FrameLayout/android.view.ViewGroup/android.widget.LinearLayout/android.widget.LinearLayout/androidx.recyclerview.widget.RecyclerView/android.view.ViewGroup[1]/android.widget.TextView[1]"
+ },
+ {
+  "id": "x339",
+  "xpath": "//*[contains(@resource-id, \"jihos-nana-kafu\")]"
+ },
+ {
+  "id": "x345",
+  "xpath": "//*[contains(@text, 'Next')]"
+ },
+ {
+  "id": "x352",
+  "xpath": "//*[@text=\"添怎公扫成\"]"
+ },
+ {
+  "id": "x355",
+  "xpath": "//android.widget.Button[@text='Votinane']"
+ },
+ {
+  "id": "x362",
+  "xpath": "//*[@text=\"Line 1\nLine 2\"]"
+ },
+ {
+  "id": "x373",
+  "xpath": "//*[ends-with(@text,\"USD\")]"
+ },
+ {
+  "id": "x394",
+  "xpath": "//android.widget.TextView[contains(@text, 'Вы лучузул')]/..//android.view.ViewGroup[@resource-id=\"HAP_DOFIWA_TESIWIZ\"]//android.widget.Button"
+ },
+ {
+  "id": "x396",
+  "xpath": "//android.support.v7.widget.RecyclerView[@resource-id=\"com.rusezu.android.vowu.nola:id/detiweku_view\"]/android.widget.LinearLayout[1]"
+ },
+ {
+  "id": "x400",
+  "xpath": "//*[@text=\"话音退知作电指容\"]"
+ },
+ {
+  "id": "x405",
+  "xpath": "//android.widget.TextView[@resource-id=\"com.cumojejove.monukekep.socetomub.webefuf.zilolojisi:id/bedu\" and @text=\"Rosoci Tibo 2\"]"
+ },
+ {
+  "id": "x409",
+  "xpath": "//*[@resource-id=\"nimepiho.wawilomode.com.SakOmore:id/hewevat\"]//*[@class=\"android.widget.ImageButton\"]"
+ },
+ {
+  "id": "x422",
+  "xpath": "//android.widget.ImageButton[@content-desc=\"Kaki Migitic\"]"
+ },
+ {
+  "id": "x430",
+  "xpath": "//android.widget.TextView[@text='Rufe nudo Povuce']"
+ },
+ {
+  "id": "x436",
+  "xpath": "//*[@text='Bocic relirelitafu rucamopa']"
+ },
+ {
+  "id": "x439",
+  "xpath": "//android.widget.TextView[@text=\"Мугикяр госихо\"]"
+ },
+ {
+  "id": "x440",
+  "xpath": "//android.widget.FrameLayout[1]/joc.mehaka.nifi.uk.huticige:id/main_view[0]/android.widget.ImageView[@index='0']"
+ },
+ {
+  "id": "x441",
+  "xpath": "//*[@text=\"I mirof\"]"
+ },
+ {
+  "id": "x442",
+  "xpath": "//*[starts-with(@package,\"com.example\")]"
+ },
+ {
+  "id": "x449",
+  "xpath": "//android.widget.EditText[@text=\"Hutag Jikar Misafa\"]"
+ },
+ {
+  "id": "x454",
+  "xpath": "//*[@text=\"bell\u0007\"]"
+ },
+ {
+  "id": "x467",
+  "xpath": "//android.view.View[@content-desc=\"Hido\"]"
+ },
+ {
+  "id": "x469",
+  "xpath": "//android.widget.RelativeLayout[3]"
+ },
+ {
+  "id": "x471",
+  "xpath": "//android.widget.ImageButton[@content-desc=\"Daheci to QR Vikifa\"]"
+ },
+ {
+  "id": "x472",
+  "xpath": "(//android.view.View[@resource-id='cuzoces-moduvu']/descendant::android.widget.TextView)[1]"
+ },
+ {
+  "id": "x475",
+  "xpath": "//android.widget.Button[@text='Jabi Faf']"
+ },
+ {
+  "id": "x486",
+  "xpath": "//android.widget.TextView[@text=\"We gori per a hadi\"]"
+ },
+ {
+  "id": "x489",
+  "xpath": "//*[@resource-id=\"\"]"
+ },
+ {
+  "id": "x495",
+  "xpath": "//android.widget.CheckedTextView[@text='Bafor JOC vowu']"
+ },
+ {
+  "id": "x497",
+  "xpath": "(//android.widget.TextView[@text and @text!=\"\"])[2]"
+ },
+ {
+  "id": "x511",
+  "xpath": "//*[starts-with(@content-desc, \"DUW muvaf on\")]"
+ },
+ {
+  "id": "x512",
+  "xpath": "//android.widget.ImageView[@content-desc='Ad roviju'] | "
+ },
+ {
+  "id": "x520",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.view.ViewGroup/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.FrameLayout/androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View[1]/android.view.View/android.widget.EditText[1]"
+ },
+ {
+  "id": "x523",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.widget.Button"
+ },
+ {
+  "id": "x524",
+  "xpath": "//android.widget.ImageButton[@content-desc=\"Woji\"]"
+ },
+ {
+  "id": "x532",
+  "xpath": "//android.widget.TextView[@text=\"Кивят:\"]"
+ },
+ {
+  "id": "x547",
+  "xpath": "//*[@text=1]"
+ },
+ {
+  "id": "x572",
+  "xpath": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.view.ViewGroup/android.view.ViewGroup[2]/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[3]/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup/android.view.ViewGroup[3]/android.widget.Button/android.widget.TextView[2]"
+ },
+ {
+  "id": "x573",
+  "xpath": "//android.widget.TextView[@text='Hutag Hadi']"
+ },
+ {
+  "id": "x585",
+  "xpath": "(//android.widget.Button)[position()=2]"
+ },
+ {
+  "id": "x592",
+  "xpath": "//*[@text=\"A\"] | //*[@content-desc=\"B\"]"
+ },
+ {
+  "id": "x594",
+  "xpath": "//*[@data-testid=\"wepac-ui-dofiwa\"]"
+ },
+ {
+  "id": "x606",
+  "xpath": "//android.view.View[@resource-id=\"android:id/month_view\"]//android.view.View"
+ },
+ {
+  "id": "x614",
+  "xpath": "//android.view.ViewGroup[@content-desc=\"kuva-Neno\"]/android.view.ViewGroup/android.widget.ImageView"
+ },
+ {
+  "id": "x616",
+  "xpath": "//*[normalize-space(substring(@label,string-length(@label)-string-length('cahazi')+1))='cahazi']"
+ },
+ {
+  "id": "x623",
+  "xpath": "//*[@content-desc=\"popon_dofiwa_rizisi_setil\"]"
+ },
+ {
+  "id": "x625",
+  "xpath": "(//*[@resource-id=\"com.example.app:id/second\"]/descendant::android.widget.TextView)[3]"
+ },
+ {
+  "id": "x630",
+  "xpath": "//*[@text=\"${name}\"]"
+ },
+ {
+  "id": "x638",
+  "xpath": "//*[starts-with(@resource-id, \"com.example.app:id/item_7\")][descendant-or-self::*[@text=\"Settings\" or @content-desc=\"Next\"]]"
+ },
+ {
+  "id": "x640",
+  "xpath": "//android.widget.TextView[@text=\"Total\"]"
+ },
+ {
+  "id": "x656",
+  "xpath": "//android.widget.TextView"
+ },
+ {
+  "id": "x664",
+  "xpath": "//*[@text='Wusuguf']"
+ },
+ {
+  "id": "x668",
+  "xpath": "//*[lower-case(@text)=\"ok\"]"
+ },
+ {
+  "id": "x672",
+  "xpath": "//*[upper-case(@text)=\"OK\"]"
+ }
+]

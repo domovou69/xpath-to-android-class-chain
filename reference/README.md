@@ -22,12 +22,16 @@ Paths are shortened:
 
 ## How far to trust a row
 
-A row is a hypothesis until a case has run on the pinned stack (stage 2). The **Check** column says what there is now:
+Every row is cited by at least one S case ([audit/spec/cases.js](../audit/spec/cases.js), checked by `npm run
+spec:check`), and every case ran on the pinned stack in stage 2
+([results](../audit/device/results/s.json)). Where the device disagreed, the row was corrected. The **Check** column says
+how the row was first established:
 
 - **source**: read only.
 - **JVM**: the server's own parser and evaluator also ran on a computer, with a fake tree. This proves what the code
   does, not what Android reports.
 - **stage 0**: seen on the device with server 11.5.0.
+- **device**: measured or corrected in stage 2 on the pinned stack (S cases, `audit/device/order-probe.js`).
 
 The JVM comparison ran 38 pairs of XPath and class chain on 4000 random trees (three class names, six levels) against
 the JDK's XPath 1.0 engine. Numbers in the rows come from it. Random trees nest the same class far more often than real

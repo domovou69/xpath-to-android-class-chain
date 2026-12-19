@@ -110,6 +110,7 @@ class LabActivity : Activity() {
             if (n.has("id")) info.viewIdResourceName = n.getString("id")
             info.text = if (n.has("t")) n.getString("t") else null
             info.contentDescription = if (n.has("d")) n.getString("d") else null
+            if (n.has("hint")) info.hintText = n.getString("hint")
             val b = n.optJSONObject("b") ?: JSONObject()
             info.isCheckable = b.optBoolean("checkable")
             @Suppress("DEPRECATION")

@@ -81,6 +81,10 @@ To rebuild: download the files as above into `<cache>/<owner>__<repo>/<path>`, w
 `<cache>/pins.txt` (`owner/repo sha license` per line, in the table order) and run
 `node audit/corpus/build.js <cache>`. A new salt gives different pseudo-words.
 
+For the scanner the files are downloaded again, without anonymization and outside git:
+`node audit/corpus/fetch.js <folder>` (2379 files, about a minute), then `node audit/scan-corpus.js <folder> --save`
+writes [`scan.json`](scan.json).
+
 ## Fields of `android-locators.json`
 
 As in xpath-to-class-chain's `ios-locators.json`, plus `project`, `lang` and `strategy`.

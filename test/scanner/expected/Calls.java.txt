@@ -1,0 +1,92 @@
+package example;
+
+import io.appium.java_client.pagefactory.*;
+import org.openqa.selenium.By;
+
+public class Calls {
+  // By.xpath("//android.widget.Button[@text='in a comment']")
+  private final By title = io.appium.java_client.AppiumBy.androidClassChain("**/android.widget.TextView[`text == 'Title'`]");
+  private final By old = io.appium.java_client.AppiumBy.androidClassChain("**/android.widget.Button[`text == 'OK'`]");
+  private final String constant = "//android.widget.Button[@text='constant']";
+
+  @AndroidFindBy(androidClassChain = "**/a.Row/..[`class == 'a.List'`]/a.Row")
+  private WebElement one;
+
+  @AndroidFindBy(androidClassChain = "**/a.Row/..[`class == 'a.List'`]/a.Row")
+  private List<WebElement> many;
+
+  @AndroidFindBys({@AndroidBy(androidClassChain = "**/a.List"), @AndroidBy(androidClassChain = "**/a.Row")})
+  private WebElement chained;
+
+  @AndroidFindBy(id = "x", priority = 1) @iOSXCUITFindBy(xpath = "//*[@name='x']")
+  private WebElement ios;
+
+  @AndroidFindBy(androidClassChain = "**/*[`text == 'Saved'`]")
+  private WebElement savedToast;
+
+  @FindBy(xpath = "//a.Button[@text='Selenium']")
+  private WebElement selenium;
+
+  void calls(String name, int i) {
+    driver.findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row/..[`class == 'a.List'`]/a.Row")).click();
+    driver.findElements(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row/..[`class == 'a.List'`]/a.Row"));
+    driver.findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Button"));
+    wait.until(ExpectedConditions.visibilityOfElementLocated(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row/..[`class == 'a.List'`]/a.Row")));
+    driver.findElement(By.id("list")).findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row"));
+    WebElement row = driver.findElement(By.id("row"));
+    row.findElement(By.xpath("./a.Row"));
+    row.findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row"));
+    item.findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row"));
+    driver.findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Cell/..[`class == 'a.Row' AND text == '" + name + "'`]/a.Cell"));
+    driver.findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row[`text == 'a' AND enabled == true`]"));
+    driver.findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row[" + (i + 1) + "]"));
+    driver.findElement(By.xpath("//a.Row[@text='" + name));
+    driver.findElement(io.appium.java_client.AppiumBy.androidClassChain(String.format("**/a.Row[`text == '%s'`]", name)));
+    driver.findElement(By.xpath(String.format("//a.Row[@text='%s']/a.Cell[@text='%s']", name, name)));
+    driver.findElement(By.xpath(String.format("//a.Row[@text='%s']", name) + "/a.Cell"));
+    driver.findElement(By.xpath("//a.Row[@text='NAME']".replace("NAME", name)));
+    driver.findElement(By.xpath(i > 0 ? "//a.Row" : "//a.Cell"));
+    driver.findElementByXPath("//a.Row");
+    driver.findElement(io.appium.java_client.AppiumBy.androidClassChain("**/a.Row[`text == 'C:\\\\\\\\temp \"x\" 100%'`]"));
+    driver.findElement(By.xpath("//div[@id='web']"));
+    driver.get("//cdn.example.com/lib.js");
+  }
+
+  boolean isToastShown() {
+    return driver.findElements(io.appium.java_client.AppiumBy.androidClassChain("**/*[`text CONTAINS 'Saved'`]")).size() > 0;
+  }
+}
+
+=== REPORT ===
+8 | exact | change
+9 | exact | change
+10 | exact | report | **/android.widget.Button[`text == 'constant'`] | no XPath call around the string: change the strategy where the string is used
+12 | exact | change | findElement
+15 | close | change | findElements | findElements may return the elements in another order when the parents are nested in each other
+18 | exact | change | findElements
+18 | close | change | findElements | the search starts from an element: the XPath can return that element too, the class chain never does
+21 | skip | skip | an iOS locator
+24 | exact | change | findElement | TOAST
+27 | exact | report | findElement | **/a.Button[`text == 'Selenium'`] | @FindBy has no class chain: use @AndroidFindBy(androidClassChain = …)
+31 | exact | change | findElement
+32 | close | change | findElements | findElements may return the elements in another order when the parents are nested in each other
+33 | exact | change | findElement
+34 | exact | change | visibilityOfElementLocated
+35 | close | change | findElement | the search starts from an element: the XPath can return that element too, the class chain never does
+37 | skip | skip | a path that does not start with / or //
+38 | close | change | findElement | the search starts from an element: the XPath can return that element too, the class chain never does
+39 | close | change | findElement | if item is an element and not the driver: the XPath can return that element too, the class chain never does
+40 | exact | change | findElement
+41 | exact | change | findElement
+43 | exact | change | findElement
+44 | skip | skip | joined with a value outside the string
+45 | exact | change | findElement
+46 | exact | report | findElement | **/a.Cell[`text == '%s'`]/..[`class == 'a.Row' AND text == '%s'`]/a.Cell[`text == '%s'`] | the class chain needs the format arguments in another order or more than once
+47 | exact | report | findElement | **/a.Row[`text == '%s'`] | the string is only a part of the argument
+48 | exact | report | findElement | **/a.Row[`text == 'NAME'`] | the string is only a part of the argument
+49 | exact | report | **/a.Row | no XPath call around the string: change the strategy where the string is used
+49 | exact | report | **/a.Cell | no XPath call around the string: change the strategy where the string is used
+50 | exact | report | **/a.Row | findElementByXPath has no class chain form: use findElement(AppiumBy.androidClassChain(…))
+51 | exact | change | findElement
+52 | skip | skip | the name is not an Android class, so the XPath matches nothing
+57 | exact | change | findElements | TOAST

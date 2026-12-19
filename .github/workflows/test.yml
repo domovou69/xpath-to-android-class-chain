@@ -17,3 +17,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: npm test
+
+  # with the dev dependencies: the files the scanner rewrites still parse
+  parse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node --test test/scanner.test.js

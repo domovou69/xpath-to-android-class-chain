@@ -1,0 +1,68 @@
+from appium.webdriver.common.appiumby import AppiumBy
+from selenium.webdriver.common.by import By
+
+# (By.XPATH, "//a.Row[@text='in a comment']")
+TITLE = (AppiumBy.ANDROID_CLASS_CHAIN, "**/a.Text[`text == 'Title'`]")
+PAIR = ('-android class chain', "**/a.Text[`text == 'Title'`]")
+RAW = (AppiumBy.ANDROID_CLASS_CHAIN, r"**/a.Text[`text == 'raw'`]")
+TRIPLE = (AppiumBy.ANDROID_CLASS_CHAIN, """**/a.Text[`text == 'triple'`]""")
+LOCATORS = {
+    'save_toast': (AppiumBy.ANDROID_CLASS_CHAIN, "**/*[`text == 'Saved'`]"),
+    'title': (AppiumBy.ANDROID_CLASS_CHAIN, "**/*[`text == 'Title'`]"),
+}
+CONSTANT = "//a.Row[@text='{}']"
+
+
+class Page:
+    def calls(self, name, i):
+        self.driver.find_element(AppiumBy.ANDROID_CLASS_CHAIN, "**/a.Row/..[`class == 'a.List'`]/a.Row").click()
+        self.driver.find_elements(AppiumBy.ANDROID_CLASS_CHAIN, "**/a.Row/..[`class == 'a.List'`]/a.Row")
+        self.driver.find_element(by=AppiumBy.ANDROID_CLASS_CHAIN, value="**/a.Row/..[`class == 'a.List'`]/a.Row")
+        self.driver.find_element('-android class chain', "**/a.Row[`text == 'x'`]")
+        self.lookup("xpath", "//a.Row[@text='x']")
+        WebDriverWait(self.driver, 5).until(EC.presence_of_element_located((AppiumBy.ANDROID_CLASS_CHAIN, "**/a.Row/..[`class == 'a.List'`]/a.Row")))
+        row = self.driver.find_element(By.ID, 'row')
+        row.find_element(AppiumBy.ANDROID_CLASS_CHAIN, '**/a.Cell')
+        self.driver.find_element(AppiumBy.ANDROID_CLASS_CHAIN, f'**/a.Cell[`text == \'{{x}}\'`]/..[`class == \'a.Row\' AND text == "{name}"`]/a.Cell[`text == \'{{x}}\'`]')
+        self.driver.find_element(AppiumBy.ANDROID_CLASS_CHAIN, '**/a.Row[`text == "%s"`]' % name)
+        self.driver.find_element(By.XPATH, '//a.Row[@text="{}"]/a.Cell[@text="{}"]'.format(name, i))
+        self.driver.find_element(AppiumBy.ANDROID_CLASS_CHAIN, '**/a.Cell[`text == "{1}"`]/..[`class == \'a.Row\' AND text == "{0}"`]/a.Cell[`text == "{1}"`]'.format(name, i))
+        self.driver.find_element(By.XPATH, '//a.Row[@text="%s"]' % name + '/a.Cell')
+        self.driver.find_element(By.XPATH, '//a.Row' if i else '//a.Cell')
+        self.driver.find_element(
+            AppiumBy.ANDROID_CLASS_CHAIN,
+            '**/a.Row[`text == \'a\' AND enabled == true`]')
+        self.driver.find_element(AppiumBy.ANDROID_CLASS_CHAIN, '**/a.Row[`text == "' + name + '"`]')
+        self.driver.find_element(By.XPATH, '//a.Row[@text="100%" and @content-desc="' + 'a%s"]' % name)
+        self.driver.find_element_by_xpath('//a.Row')
+
+    def wait_for_toast(self):
+        return self.driver.find_element(AppiumBy.ANDROID_CLASS_CHAIN, "**/*[`text CONTAINS 'Saved'`]")
+
+=== REPORT ===
+5 | exact | change
+6 | exact | change
+7 | exact | change
+8 | exact | change
+10 | exact | change
+11 | exact | change
+13 | exact | report | **/a.Row[`text == '{}'`] | no XPath call around the string: change the strategy where the string is used
+18 | exact | change | find_element
+19 | close | change | find_elements | findElements may return the elements in another order when the parents are nested in each other
+20 | exact | change | find_element
+21 | exact | change | find_element
+22 | exact | report | **/a.Row[`text == 'x'`] | the code that reads the strategy name "xpath" is not known
+23 | exact | change | presence_of_element_located
+25 | close | change | find_element | the search starts from an element: the XPath can return that element too, the class chain never does
+26 | exact | change | find_element
+27 | exact | change | find_element
+28 | exact | report | find_element | **/a.Cell[`text == "{}"`]/..[`class == 'a.Row' AND text == "{}"`]/a.Cell[`text == "{}"`] | the class chain needs the format arguments in another order or more than once
+29 | exact | change | find_element
+30 | exact | report | find_element | **/a.Row[`text == "%s"`] | the string is only a part of the argument
+31 | exact | report | find_element | **/a.Row | the string is only a part of the argument
+31 | exact | report | **/a.Cell | no XPath call around the string: change the strategy where the string is used
+34 | exact | change | find_element
+36 | exact | change | find_element
+37 | skip | skip | joined strings with a format call on the last one
+38 | exact | report | **/a.Row | find_element_by_xpath has no class chain form: use find_element(AppiumBy.ANDROID_CLASS_CHAIN, …)
+41 | exact | change | find_element | TOAST

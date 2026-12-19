@@ -9,6 +9,10 @@
     "type": "git",
     "url": "git+https://github.com/domovou69/xpath-to-android-class-chain.git"
   },
+  "main": "xpath-to-android-class-chain.js",
+  "bin": {
+    "xpath-to-android-class-chain": "xpath-to-android-class-chain.js"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -20,7 +24,9 @@
   },
   "devDependencies": {
     "appium": "4.1.0",
-    "appium-uiautomator2-driver": "10.8.8"
+    "appium-uiautomator2-driver": "10.8.8",
+    "tree-sitter-wasms": "0.1.13",
+    "web-tree-sitter": "0.25.10"
   },
   "allowScripts": {
     "appium": false

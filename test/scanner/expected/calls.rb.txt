@@ -1,0 +1,40 @@
+require 'appium_lib_core'
+
+# find_element(:xpath, "//a.Row[@text='in a comment']")
+TITLE = [:android_class_chain, '**/a.Text[`text == \'Title\'`]'].freeze
+PAGE = { xpath: '//a.Text[@text="Title"]' }.freeze
+SAVED_TOAST = [:android_class_chain, '**/*[`text == \'Saved\'`]'].freeze
+
+def calls(name)
+  @driver.find_element(:android_class_chain, '**/a.Row/..[`class == \'a.List\'`]/a.Row').click
+  @driver.find_elements(:android_class_chain, '**/a.Row/..[`class == \'a.List\'`]/a.Row')
+  @driver.find_element :android_class_chain, "**/a.Row[`text == '#{name}'`]"
+  @driver.find_element(android_class_chain: "**/a.Row[`text == '#{name.fetch("a")}'`]")
+  @driver.find_element(:android_class_chain => '**/a.Row[`text == "it\'s"`]')
+  @driver.find_element(:android_class_chain, '**/a.Row[`text == "%s"`]' % name)
+  @driver.find_element('android_class_chain', '**/a.Row')
+  row = @driver.find_element(:id, 'row')
+  row.find_element(:android_class_chain, '**/a.Cell')
+  @driver.find_element(:xpath, '//a.Row' + name)
+  names.grep(/it's "quoted/).each { |n| @driver.find_element(:android_class_chain, "**/a.Row[`text == 'a'`]") }
+  text = <<~TEXT
+    :xpath, "//a.Row[@text='in a heredoc']"
+  TEXT
+  exists { find_element(:xpath, '//div[1]') } unless text
+end
+
+=== REPORT ===
+4 | exact | change
+5 | exact | report | **/a.Text[`text == 'Title'`] | the code that reads the strategy name xpath is not known
+6 | exact | change | TOAST
+9 | exact | change | find_element
+10 | close | change | find_elements | findElements may return the elements in another order when the parents are nested in each other
+11 | exact | change | find_element
+12 | exact | change | find_element
+13 | exact | change | find_element
+14 | exact | change | find_element
+15 | exact | change | find_element
+17 | close | change | find_element | the search starts from an element: the XPath can return that element too, the class chain never does
+18 | skip | skip | joined with a value outside the string
+19 | exact | change | find_element
+23 | skip | skip | the name is not an Android class, so the XPath matches nothing

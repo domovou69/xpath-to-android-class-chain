@@ -1,0 +1,42 @@
+package example
+
+import io.appium.java_client.AppiumBy
+import org.openqa.selenium.By
+
+class Calls : Base() {
+    @AndroidFindBy(androidClassChain = "**/a.Row/..[`class == 'a.List'`]/a.Row")
+    private lateinit var one: WebElement
+
+    @AndroidFindBy(androidClassChain = "**/a.Row/..[`class == 'a.List'`]/a.Row")
+    lateinit var many: List<WebElement>
+
+    val title = AppiumBy.androidClassChain("**/a.Text[`text == 'Title'`]")
+    val raw = AppiumBy.androidClassChain("""**/a.Text[`text == 'raw'`]""")
+    val rawWithin = By.xpath("""//a.Text[.//a.Cell[@text="raw"]]""")
+    val within = AppiumBy.androidClassChain("**/a.Text[\$class == 'a.Cell' AND text == 'x'\$]")
+
+    fun row(name: String, i: Int) = driver.findElement(AppiumBy.androidClassChain("**/a.Row[`text == '${name.trim()}'`]/..[`class == 'a.List' AND text == '$name'`]/a.Row[`text == '${name.trim()}'`]"))
+
+    fun calls(name: String) {
+        val price = driver.findElement(AppiumBy.androidClassChain("**/a.Text[`text == '\$5'`]"))
+        val toast = AppiumBy.androidClassChain("**/*[`text == 'Saved'`]")
+        val either = By.xpath(if (a) "//a.Row" else "//a.Cell")
+        driver.findElement(AppiumBy.androidClassChain("**/a.Row[`text == '%s'`]".format(name)))
+        driver.findElement(By.xpath("//a.Row[@text='x']".plus(name)))
+    }
+}
+
+=== REPORT ===
+7 | exact | change | findElement
+10 | close | change | findElements | findElements may return the elements in another order when the parents are nested in each other
+13 | exact | change
+14 | exact | change
+15 | exact | report | **/a.Text[$class == 'a.Cell' AND text == 'raw'$] | the class chain cannot be written in this kind of string
+16 | exact | change
+18 | exact | change | findElement
+21 | exact | change | findElement
+22 | exact | change | TOAST
+23 | exact | report | **/a.Row | no XPath call around the string: change the strategy where the string is used
+23 | exact | report | **/a.Cell | no XPath call around the string: change the strategy where the string is used
+24 | exact | change | findElement
+25 | exact | report | findElement | **/a.Row[`text == 'x'`] | the string is only a part of the argument

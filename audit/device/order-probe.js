@@ -15,6 +15,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { CC, Session, adb, launch, requirePower, device, stack, sleep } = require('./wd');
+const { randomTree } = require('./screens');
 
 const args = process.argv.slice(2);
 const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
@@ -83,25 +84,6 @@ const SYSTEM = [
   ['clock', '-a android.intent.action.SHOW_ALARMS'], ['files', '-a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t "*/*"'],
   ['home', '-a android.intent.action.MAIN -c android.intent.category.HOME'],
 ];
-
-// mulberry32: the same trees for the same seed on any machine
-function rng(seed) {
-  return k => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) % k; };
-}
-function randomTree(seed) {
-  const rnd = rng(seed);
-  for (;;) {
-    let id = 0;
-    const make = d => {
-      const node = { c: [A, B, C][rnd(3)], id: `n${id++}`, row: d % 2 === 1 };
-      const kids = d >= 5 ? 0 : rnd(5);
-      if (kids) node.k = Array.from({ length: kids }, () => make(d + 1));
-      return node;
-    };
-    const root = make(0);
-    if (id >= 25 && id <= 110) return { name: `tree${seed}`, root, nodes: id };
-  }
-}
 
 async function ids(s, cache, using, value, read) {
   const r = await s.findAll(using, value);

@@ -40,15 +40,15 @@ source. It also watches the clients that cannot call the strategy yet: .NET rele
 
 ## 3. Check
 
-- Cheap checks first: unit tests, `spec:check` *(stage 2)*, the offline corpus *(stage 3)*. The emulator only when a
+- Cheap checks first: unit tests, `spec:check`, the offline corpus *(stage 3)*. The emulator only when a
   rule may have changed.
 - Only an unexpected verdict is a finding. A close case that differs the way its warning says is expected.
 
 | Check | Runs | What it proves |
 | --- | --- | --- |
 | `npm test` | every PR | the parser, the literal reader and the screens work without a device |
-| `spec:check` *(stage 2)* | every PR | every reference row is cited by at least one S case |
-| S cases *(stage 2)* | after a stack or converter change | XPath and class chain return the same elements in the same order on the trap screens |
+| `spec:check` | every PR | every reference row is cited by at least one S case |
+| S cases (`npm run spec:device`) | after a stack or converter change | XPath and class chain return the same elements in the same order on the trap screens |
 | R fuzz *(stage 5)* | the same run | the same for every converted real-world XPath |
 | Mutants *(stage 5)* | the same run | the screens can tell a wrong class chain from a right one |
 

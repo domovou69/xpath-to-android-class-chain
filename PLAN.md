@@ -50,18 +50,18 @@ drivers from 10.1.0 have the strategy but are not tested; the README will say so
 ## Facts the rules build on
 
 Measured in stage 0 on driver 10.1.0 / server 11.5.0, or read from the sources; each has rows in
-[reference/](reference/README.md). Stage 2 repeats the device facts on the pinned stack.
+[reference/](reference/README.md). Stage 2 confirmed or corrected them on the pinned stack.
 
 | Fact | Consequence |
 | --- | --- |
 | A node without a class is `android.view.View` in the page source, but `class == nil` in a class chain | `//android.view.View` → ``**/*[`class == 'android.view.View' OR class == nil`]`` |
 | `text == ''` matches an empty and a missing text | `@text=""` converts directly |
 | A missing `resource-id` is `nil`; `resource-id == ''` matches nothing | the same as XPath `@resource-id=""`: nothing matches |
-| Positions on child and descendant steps are global: `[n]` counts over all matches of the step, never per parent | `(//A)[n]` is exact. `//A/B[n]` with n ≥ 2 goes through the axes: `**/A/B/<B[-1]/>B[n-1]` (corrected in stage 1, device check in stage 2); `[1]` and `[last()]` have no exact form. `index == n-1` for `//A/*[n]` is close: `index` also counts invisible children |
-| Results are not sorted: a child step after nested elements, and axis steps, can leave document order (found in stage 1) | `//A/B` → `**/A/B` finds the same elements, but `findElement` may return another one when an `A` contains an `A`; `(//A/B)[n]` can be wrong |
+| Positions on child and descendant steps are global: `[n]` counts over all matches of the step, never per parent | `(//A)[n]` is exact. `//A/B[n]` with n ≥ 2 is exact through the axes (CC-11). `//A/B[1]` is close: findElement right, findElements one element. `//A/B[last()]`: skip. `index` also counts children without a visible area, so it does not replace a position |
+| Results are not sorted: a child step after nested elements, and axis steps, can leave document order | `//A/B` → ``**/B/..[`class == 'A'`]/B``: the first element is always right, the order of a findElements list can differ. The plain `**/A/B` can start with another element |
 | Toasts are not searched | `//android.widget.Toast` is a skip |
 | `MATCHES` takes the whole value, a Java regex, no flags | XPath `matches()` searches a substring and compiles with `UNIX_LINES`: wrap the pattern and set inline flags |
-| Text tests are case-sensitive; `[c]` folds case like Unicode | `contains`, `starts-with`, `ends-with` are exact; `upper-case` with `[c]` also takes the Kelvin sign |
+| Text tests are case-sensitive; `[c]` folds case like Unicode | `contains`, `starts-with`, `ends-with` are exact; `upper-case` with `[c]` also takes the Kelvin sign: write `MATCHES '[oO][kK]'` |
 | Android has axes: `..`, `^`, `>`, `<`, `~` (iOS has no parent axis) | axes convert; the position on an axis counts per element, as in XPath (corrected in stage 1; the driver guide says otherwise) |
 | `snapshotMaxDepth` (70) limits class chain as it limits XPath | no depth difference, unlike `UiSelector` |
 
@@ -118,7 +118,7 @@ xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from t
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Feasibility | [stage0-report.md](stage0-report.md) | — (0 left) | — | Opus 5.5 high | done |
 | 1 | Kickoff and reference | this plan, carry-over; [`reference/`](reference/README.md) rows for class chain, predicate, attribute reads, XPath, each with file and line at server 11.7.14; what changed since 11.5.0 | ≈1.5 h | ≈18 % | Opus 5.5 medium | done |
-| 2 | Edge cases and oracle | ≈150 S cases with hand-written class chains (axes, siblings, `class == nil`, case folds, positions), Compose cases, the runner with class chain, `spec:check`, every case proven on the device, **nested-class screens and result order first**; the R list frozen | ≈2 h | ≈24 % | Opus 5.5 medium | planned |
+| 2 | Edge cases and oracle | [210 S cases](audit/spec/cases.js) (155 exact, 18 close, 37 skip) and 18 chain facts, all confirmed on the device; `spec:check`; [R list](audit/corpus/r-list.json) frozen: 1610 distinct Android XPaths, 1308 exact, 96 close, 206 skip | ≈2 h | ≈24 % | Opus 5.5 medium | done |
 | 3 | Converter core | AST → class chain: steps, axes, predicates, positions, quoting; close forms with warnings; all S cases pass | ≈3 h | ≈36 % | **Opus 5.5 high** | planned |
 | 4 | Scanner and strategy rewrite | Java, Kotlin, Python, Ruby written; C#, JS/TS reported; CLI, preview, `--write`, `--json` | ≈2 h | ≈24 % | Opus 5.5 medium | planned |
 | 5 | Device fuzz and mutants | every converted real-world XPath on random and matrix screens, mutants per S case; 0 wrong | ≈2.5 h | ≈30 % | **Opus 5.5 high** | planned |
@@ -148,17 +148,17 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-19 | Core and mutants on Opus high, the rest on medium | cost | user |
 | 2026-12-19 | Enable `locator-converter`, `mobile-test-runs` and `publishing` for this project (`.claude/settings.json`) | stages 1–6 use their skills and hooks | user |
 | 2026-12-19 | No WebdriverIO PR until the converter is finished and published on npm; then a separate task, outside the stages | the converter comes first | user |
+| 2026-12-19 | `//A/B` and a final `//A/B[1]`: exact for findElement, close with a warning for findElements or an unknown call; `//A/B[n]`, n ≥ 2: exact; `//A/B[last()]` and a `[1]` with a step after it: skip, unless the parent is one element | order probe on the device: the first element is never wrong in these forms | user |
+| 2026-12-19 | `ancestor::A[1]`, `preceding-sibling::A[1]`, `following-sibling::A[n]`: close with a warning that the first element can differ when several elements match before the axis. S and R compare whole lists, so every close form counts 0.5 | the usual locator starts from one element, where they are right | Claude, stage 2; to be confirmed by the user |
 
 ## Risks and limits
 
 - The strategy is weeks old and the driver ships several times a week: pins stay fixed within a stage and move between
   stages, with the S cases re-run.
-- Stage 0's x194 (``text == ''``: XPath 4 elements, class chain 1, not reproduced) is unexplained; stage 2 settles it.
-- Result order (reference CC-16): 203 of the 1784 distinct corpus XPaths that start with `//` have a child step after the
-  first type. Stage 2 measures how often the order differs on nested screens, then decides: exact when the parent cannot
-  nest, otherwise close or a skip.
-- The per-parent position is 11 of the 13 inexpressible XPaths in the sample. Stage 1 found a form for n ≥ 2 (reference
-  CC-11); what to do with `[1]` and `[last()]` is decided after stage 2.
+- The order and first-element forms are long (`//A/B` goes up and down again). Their speed was not measured; check it in
+  stage 5 on a large screen.
+- The R labels come from [r-list.js](audit/spec/r-list.js), which reads the reference rows, not from the device. Stage 5
+  runs every converted one; a label the device refutes is reported, the list stays as frozen.
 
 ## Open questions
 

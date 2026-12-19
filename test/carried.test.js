@@ -44,7 +44,7 @@ test('the screen generator runs with any converter', () => {
 
 test('edge-case screens have distinct names', () => {
   const names = SCREENS.map(s => s.name);
-  assert.deepStrictEqual(names, ['attrs', 'tree', 'deep', 'windows', 'nest', 'traps']);
+  assert.deepStrictEqual(names, ['attrs', 'tree', 'deep', 'windows', 'nest', 'traps', 'forms', 'nested', 'tree14', 'tree133']);
 });
 
 test('no script reads a neighbouring checkout or a home folder path', () => {

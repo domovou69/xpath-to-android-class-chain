@@ -14,6 +14,8 @@
   },
   "scripts": {
     "test": "node --test",
+    "spec:check": "node audit/spec/check.js",
+    "spec:device": "node audit/device/run.js",
     "appium": "appium --port 4725"
   },
   "devDependencies": {

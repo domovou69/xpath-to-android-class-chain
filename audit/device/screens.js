@@ -8,6 +8,7 @@
 //   windows  a second window (PopupWindow) and a toast
 //   nest     several containers of one class (one without matches, one nested in another), matches before,
 //            between and after them; null vs. "" for text and content-desc, ids, a range widget
+//   forms, nested   see below; tree14, tree133: random trees of nesting containers
 //   traps    near misses that kill the mutants of the S cases no other screen tells apart (run.js --mutants)
 'use strict';
 
@@ -173,9 +174,64 @@ const traps = {
   ]),
 };
 
-const SCREENS = [attrs, tree, deep, windows, nest, traps];
+// What the class chain cases need and the older screens do not have: an icon font glyph, a backtick, a hint, class names
+// with `-`, letters whose upper case is another letter, a sibling of no width (it counts for @index only).
+const forms = {
+  name: 'forms',
+  root: box([
+    row(TV('\uE163'), TV('\uE164'), TV('a`b'), TV('a``b'), TV('bell?')),
+    row(n('android.widget.EditText', 'typed', { hint: 'Email' }), n('android.widget.EditText', '', { hint: 'email' }), TV('Email')),
+    row(n('com.example.app.my-view', 'Dash'), n('com.example.app.my.view', 'Dots'), n('com.example.app.Outer.Inner', 'Dot class')),
+    row(TV('STRASSE'), TV('stra\u00DFe'), TV('STRA\u1E9EE'), TV('\u017Ftrasse'), TV('strasse')),
+    row(TV('Gone', { w: 0 }), TV('Hidden sibling next'), TV('Second visible')),
+    row(TV('TOTALX'), TV('TOTAL\u212A'), TV('to\u0130')),
+  ]),
+};
+
+// Random trees of three classes that nest in each other, for the order and position forms (order-probe.js).
+const NESTING = ['android.widget.FrameLayout', 'android.widget.LinearLayout', 'android.view.ViewGroup'];
+// mulberry32: the same trees for the same seed on any machine
+function rng(seed) {
+  return k => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) % k; };
+}
+function randomTree(seed) {
+  const rnd = rng(seed);
+  for (;;) {
+    let id = 0;
+    const make = d => {
+      const node = { c: NESTING[rnd(3)], id: `n${id++}`, row: d % 2 === 1 };
+      const kids = d >= 5 ? 0 : rnd(5);
+      if (kids) node.k = Array.from({ length: kids }, () => make(d + 1));
+      return node;
+    };
+    const root = make(0);
+    if (id >= 25 && id <= 110) return { name: `tree${seed}`, root, nodes: id };
+  }
+}
+
+// Parents nested in parents of the same kind, with a child before and after the inner one: the order of a child step,
+// of an axis from several elements, and of a position over them differs from the document (CC-09, CC-16, CC-17).
+const FR = (...k) => n('android.widget.FrameLayout', undefined, { k }), VG = (id, ...k) => n('android.view.ViewGroup', undefined, { id, ...(k.length ? { k } : {}) });
+const leaf = id => n('android.widget.LinearLayout', undefined, { id });
+const nested = {
+  name: 'nested',
+  root: box([
+    n('android.widget.FrameLayout', undefined, { row: true, k: [leaf('a'), FR(leaf('b')), leaf('c')] }),
+    FR(row(VG('g1'), FR(row(VG('g2'))), VG('g3'))),
+    row(TV('Item', { id: 'i1' }), row(TV('Item', { id: 'i2' })), TV('Item', { id: 'i3' })),
+    L('second', [TV('s1'), L('second', [TV('s2')]), TV('s3')]),
+    row(BTN('b1'), row(BTN('b2'), TV('Name')), BTN('b3')),
+    row(TV('t1'), row(TV('Name'), TV('t2')), TV('t3'), TV('Name')),
+    row(box([leaf('l'), VG('h1'), VG('h2')]), VG('h3'), VG('h4', FR(BTN('in h4')))),
+    row(leaf('m'), VG('h5', FR(TV('in h5'))), VG('h6')),
+  ]),
+};
+
+const treeA = randomTree(14), treeB = randomTree(133);
+
+const SCREENS = [attrs, tree, deep, windows, nest, traps, forms, nested, treeA, treeB];
 
 // The Compose screen is not JSON: ComposeActivity.kt builds it. Only the K cases run on it (audit/spec/cases.js).
 const COMPOSE = { name: 'compose', activity: '.ComposeActivity' };
 
-module.exports = { SCREENS, COMPOSE };
+module.exports = { SCREENS, COMPOSE, randomTree };

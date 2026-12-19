@@ -18,11 +18,11 @@ Files are under `S/utils/classchain/` unless a path is given ([path prefixes](RE
 
 | Id | Fact | Source | Check | For the converter |
 | --- | --- | --- | --- | --- |
-| CC-08 | On a child or descendant step `[n]` counts over all matches of the step, from all elements of the previous step together | `ClassChainEvaluator.java:156-168`, `:364-372` | JVM | `(//A)[n]` → `**/A[n]`, `(//A//B)[n]` → `**/A/**/B[n]`, `[last()]` → `[-1]`: no difference found |
-| CC-09 | The count follows the order of CC-16 | `ClassChainEvaluator.java:174-219` | JVM | `(//A/B)[n]` → `**/A/B[n]` is **wrong** when an `A` contains another `A`: `[1]` differed on 340 of 2374 trees |
-| CC-10 | When every earlier step has one match at most, the global position is the position per parent | follows from CC-08 | JVM | `/hierarchy/A/B[2]` → `A/B[2]` with one window root. A later step is safe only after a step that cannot match twice |
-| CC-11 | `//A/B[n]` with n ≥ 2 **is expressible** through the axes, because their positions are per element (CC-15): `**/A/B/<B[-1]/>B[n-1]` goes from each `B` to the first `B` of its parent, then n-1 further. The same for `//B[n]` and `//A/*[n]` | follows from CC-15 | JVM: same elements on all trees; order as in CC-17 | Replaces "not expressible". Predicates before the position are repeated in all three steps |
-| CC-12 | `//A/B[1]` and `//A/B[last()]` have no such form: the detour loses a parent with a single `B` | follows from CC-15 | JVM | Skip or close, decided after stage 2; `//A/*[1]` ≈ `index == 0` (AT-10) |
+| CC-08 | On a child or descendant step `[n]` counts over all matches of the step, from all elements of the previous step together | `ClassChainEvaluator.java:156-168`, `:364-372` | device | `(//A)[n]` → `**/A[n]`, `(//A//B)[n]` → `**/A/**/B[n]`, `[last()]` → `[-1]`: no difference found |
+| CC-09 | The count follows the order of CC-16 | `ClassChainEvaluator.java:174-219` | device | `(//A/B)[1]` → ``**/B/..[`class == 'A'`]/B[1]`` is exact. `(//A/B)[n]`, n ≥ 2 or `last()`: skip, the n-th match can be another element when an `A` contains another `A` |
+| CC-10 | When every earlier step has one match at most, the global position is the position per parent | follows from CC-08 | device | `/hierarchy/A/B[2]` → `A/B[2]` with one window root. A later step is safe only after a step that cannot match twice |
+| CC-11 | `//A/B[n]` with n ≥ 2 **is expressible** through the axes, because their positions are per element (CC-15). The short form `**/A/B/<B[-1]/>B[n-1]` finds the same elements, the first one can differ. In document order: ``**/B/<B[-1]/..[`class == 'A'`]/B/<B[-1]/>B[n-1]``, for `//B[n]`: `**/B/<B[-1]/>B[n-1]`; with n ≥ 3 insert `/<B[n-1]/>B[n-1]` after the first `**/B`, which keeps only the parents with n children | follows from CC-15 | device | Exact, also for `*` and with predicates (repeated in every `B` step) |
+| CC-12 | `//A/B[1]` and `//A/B[last()]` have no such form: the detour loses a parent with a single `B` | follows from CC-15 | device | `[1]`: ``**/B/..[`class == 'A'`]/B[1]``, findElement exact, findElements returns one element: close. `[last()]`, and `[1]` with a step after it: skip, unless the parent is one element (CC-10) |
 
 ## Axes
 
@@ -30,11 +30,12 @@ Files are under `S/utils/classchain/` unless a path is given ([path prefixes](RE
 | --- | --- | --- | --- | --- |
 | CC-13 | `..` parent, `^T` ancestors, `>T` following siblings, `<T` preceding siblings, `~T` all other siblings. None may follow `**/`; `..` takes no type and no position, predicates are allowed | `ClassChainParser.java:102-140`, `:90-92`, `ChainStep.java:78-80` | JVM | `parent::A` → `` ..[`class == 'A'`] `` |
 | CC-14 | There is no parent above a window root; the other window roots are its siblings | `AxTreeAccess.java:228-247` | source | XPath reaches `<hierarchy>` there, but never returns it (XP-12) |
-| CC-15 | A position on an axis counts **for each element of the previous step**, nearest first for `^` and `<`, in document order for `>` and `~`. The server has a unit test for it, `axisPositionsAreCountedPerNode` | `ClassChainEvaluator.java:234-251`, `:254-299` | JVM | `B/following-sibling::C[1]` → `B/>C[1]` selects the same elements. `(//B/following-sibling::C)[1]` does not convert this way |
+| CC-15 | A position on an axis counts **for each element of the previous step**, nearest first for `^` and `<`, in document order for `>` and `~`. The server has a unit test for it, `axisPositionsAreCountedPerNode` | `ClassChainEvaluator.java:234-251`, `:254-299` | device | `B/following-sibling::C[1]` → `B/>C[1]` selects the same elements. `(//B/following-sibling::C)[1]` does not convert this way |
 
 The [driver guide](https://github.com/appium/appium-uiautomator2-driver/blob/v10.8.8/docs/guides/android-class-chain.md#rules)
-(v10.8.8) says the opposite of CC-15 (the position is applied to the merged matches of the step) and of CC-17 (matches
-of a chain with axes come in document order). The code at both tags does neither. The device decides in stage 2.
+(v10.8.8) says the opposite of CC-15 (the position is applied to the merged matches of the step) and of CC-17
+(matches of a chain with axes come in document order). The code at both tags does neither, and the device agrees with the
+code (stage 2, `audit/device/order-probe.js`).
 
 ## Order of the results
 
@@ -43,10 +44,10 @@ element**.
 
 | Id | Fact | Source | Check | For the converter |
 | --- | --- | --- | --- | --- |
-| CC-16 | Child and descendant steps go through the elements of the previous step one by one, without duplicates. `**/` steps keep document order. A child step does not when those elements are nested: all children of the outer one come first | `ClassChainEvaluator.java:174-219` | JVM | `//A/B` → `**/A/B`: same elements, first one differs when an `A` with a later child `B` contains another `A` with a child `B` (340 of 2374 trees). Exact only if the `A`s cannot nest; otherwise close, or skip. Stage 2 |
-| CC-17 | Axis results are grouped by the element they start from; `^` and `<` give the nearest first. Nothing sorts them later | `ClassChainEvaluator.java:234-251`, `S/utils/ElementLocationHelpers.java:110-127`, `S/utils/NodeInfoList.java:31-42` | JVM | Same elements, other order, for `^T`, `>T`, `<T`, `~T` from several elements. One starting element and one result (`[1]`) is safe |
+| CC-16 | Child and descendant steps go through the elements of the previous step one by one, without duplicates. `**/` steps keep document order. A child step does not when those elements are nested: all children of the outer one come first | `ClassChainEvaluator.java:174-219` | device | `//A/B` → ``**/B/..[`class == 'A'`]/B``: same elements, the first one always right, the order of the others can differ: close for findElements. The plain `**/A/B` can start with another element. Exact when the parents are equally deep (a path from the root) or one element. On 10 screens of the AOSP apps the order differed for 3 of 145 class pairs, the first element never |
+| CC-17 | Axis results are grouped by the element they start from; `^` and `<` give the nearest first. Nothing sorts them later | `ClassChainEvaluator.java:234-251`, `S/utils/ElementLocationHelpers.java:110-127`, `S/utils/NodeInfoList.java:31-42` | device | Start where the order is right: `//B/..` → `**/*/B/..`; `//B/ancestor::A` → ``**/A[$class == 'B'$]``; `//B/following-sibling::C[1]` → `**/C/<B[1]/>C[1]` (all exact); `//B/following-sibling::C` → `**/C/<B[-1]/>C` (first one right). `ancestor::A[1]`, `preceding-sibling::C[1]`: close, the first one can differ when several `B` match |
 | CC-18 | `findElement` stops at the first match in this order and gives the same element as the first of `findElements` | `ClassChainEvaluator.java:58-101` | JVM | One verdict covers both calls |
-| CC-19 | `//A[B]` → `**/A/B/..` and `//A[.//B]` → `[$…$]` showed no difference in elements or order | follows from CC-05, CC-13 | JVM | Preferred forms |
+| CC-19 | `//A[B]` → `**/A/B/..` and `//A[.//B]` → `[$…$]` showed no difference in elements or order | follows from CC-05, CC-13 | device | Preferred forms |
 
 ## Search scope
 

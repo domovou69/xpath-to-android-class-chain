@@ -151,7 +151,7 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-19 | `//A/B` and a final `//A/B[1]`: exact for findElement, close with a warning for findElements or an unknown call; `//A/B[n]`, n ≥ 2: exact; `//A/B[last()]` and a `[1]` with a step after it: skip, unless the parent is one element | order probe on the device: the first element is never wrong in these forms | user |
 | 2026-12-19 | `ancestor::A[1]`, `preceding-sibling::A[1]`, `following-sibling::A[n]`: close with a warning that the first element can differ when several elements match before the axis. S and R compare whole lists, so every close form counts 0.5 | the usual locator starts from one element, where they are right | Claude, stage 2; confirmed by the user, stage 3 |
 | 2026-12-19 | The expected outcome of two S cases follows the converter: F07 `//*/A` is exact (it is `//A`), P02 `/hierarchy/A/…/C[2]/D[1]` is close (a step before the position can match several elements on another screen) | F07: the hand-written chain lost the window root (form W46); P02: rows CC-10, CC-12 | user |
-| 2026-12-19 | A test on `@text` converts with no toast warning, and the scanner gives no toast hint | the XPath does not show that a toast is meant, and the word "toast" is rarely in the name around it | user |
+| 2026-12-19 | Toasts found by text: the locator converts as exact, the README names the limit, and the scanner (stage 4) adds a hint when the name around the locator contains "toast" | the XPath does not show that a toast is meant; a warning on every text locator would be noise | user |
 
 ## Risks and limits
 

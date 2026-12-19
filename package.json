@@ -1,0 +1,26 @@
+{
+  "name": "xpath-to-android-class-chain",
+  "version": "0.0.0",
+  "private": true,
+  "description": "XPath to Android class chain converter for Appium (UiAutomator2): in development",
+  "license": "MIT",
+  "author": "Mikhail Yesipchuk (https://github.com/domovou69)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/domovou69/xpath-to-android-class-chain.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "appium": "appium --port 4725"
+  },
+  "devDependencies": {
+    "appium": "4.1.0",
+    "appium-uiautomator2-driver": "10.8.8"
+  },
+  "allowScripts": {
+    "appium": false
+  }
+}

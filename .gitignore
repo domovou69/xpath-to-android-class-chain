@@ -1,2 +1,11 @@
 node_modules/
 stage0/pilot/runs/*.tmp
+
+# npm pack output
+*.tgz
+
+# macOS Finder metadata
+.DS_Store
+
+# Local-only values (device ids, paths)
+.env.local

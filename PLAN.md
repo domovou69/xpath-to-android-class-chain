@@ -1,0 +1,156 @@
+# Plan — xpath-to-android-class-chain
+
+Converts Appium XPath locators in Android tests to UiAutomator2 class chain locators (`-android class chain`), and
+refuses to convert the ones that have no class chain finding the same elements.
+
+Started 2026-12-19. Related projects: [xpath-to-uiselector](https://github.com/domovou69/xpath-to-uiselector) (the
+same input, target `UiSelector`; the parser, the device oracle and the corpus come from it),
+[xpath-to-class-chain](https://github.com/domovou69/xpath-to-class-chain) (iOS). Feasibility study:
+[stage0-report.md](stage0-report.md).
+
+## 0. Health check
+
+Checked 2026-12-19 against the sources and release pages.
+
+| Component | Latest release | Deprecation notices | Vendor direction | Verdict |
+| --- | --- | --- | --- | --- |
+| `-android class chain` (driver strategy) | since driver 10.1.0 / server 11.5.0, 2026-11-23 | none found | The driver docs call it the recommended replacement of UiAutomator locators ([driver#812](https://github.com/appium/appium-uiautomator2-driver/issues/812) closed with it) | green, 3 years; young: less than a month old, so behaviour may still change |
+| `-android predicate string` | since driver 10.2.0 / server 11.6.0, 2026-11-24 | none found | The same as the class chain ``**/*[`predicate`]`` ([guide](https://github.com/appium/appium-uiautomator2-driver/blob/v10.8.8/docs/guides/android-class-chain.md#predicate-string-strategy)) | green, 3 years |
+| `appium-uiautomator2-driver` | 10.8.8, 2026-12-18 | none for the driver; `UiSelector` is to be removed by Google (no date) | Several releases a week | green, 3 years |
+| UiAutomator2 server | 11.7.15 on npm; driver 10.8.8 pins 11.7.14 | none found | Monorepo `appium/appium-android` | green, 3 years |
+| Appium | 4.1.0, 2026-12-09 | none found | Driver needs `^4.0.0-beta.8` | green, 3 years |
+
+### Clients: can a test call the strategy?
+
+| Client | Latest release | Class chain | Since | What the scanner writes |
+| --- | --- | --- | --- | --- |
+| java-client (Java, Kotlin) | 11.1.0 | `AppiumBy.androidClassChain(…)`, `@AndroidFindBy(androidClassChain = …)` | **11.1.0**, 2026-11-30 | the call and the string; an older client fails to compile |
+| Python | 6.7.11 | `AppiumBy.ANDROID_CLASS_CHAIN` | **6.2.0**, 2026-11-26; missing in 7.0.0-beta.1 | the call and the string |
+| Ruby (`ruby_lib_core`) | 14.5.1 | `:android_class_chain` | **14.3.0**, 2026-11-26 | the call and the string |
+| .NET | 9.1.0 | `MobileBy.AndroidClassChain(…)` on `main` only ([#1188](https://github.com/appium/dotnet-client/pull/1188), merged 2026-12-03) | **not released** | report only until a release has it |
+| WebdriverIO | 10.2.0 | none: `$()` accepts `-android uiautomator:…` and `-ios class chain:…`, but the list in [`findStrategy.ts`](https://github.com/webdriverio/webdriverio/blob/v10.2.0/packages/webdriverio/src/utils/findStrategy.ts) has no Android class chain, on `main` either | **not supported** | report only; see Open questions |
+
+Read from the sources at those tags, not run. WebdriverIO is yellow: TypeScript and JavaScript are 30 % of the corpus
+by project.
+
+## Why and what next
+
+- Goal: an npm package that rewrites XPath to class chain in test sources, exact or not at all.
+- Why: the Java, Python and Ruby clients already deprecate `UiSelector`. Class chain expresses 77 of 100 sampled
+  XPaths exactly (`UiSelector`: 52), and is 3–4× faster than `UiSelector` when many elements match.
+- If the device contradicts an exact form: that form becomes close or a skip; the project goes on.
+- If the model plus rules reaches 0 wrong later: publish the rules as a skill next to the converter.
+
+## Target versions
+
+**The latest releases: Appium 4.1.0, driver 10.8.8, server 11.7.14.** Every device run uses this one stack. Older
+drivers from 10.1.0 have the strategy but are not tested; the README will say so. Pins and device:
+`docs/environment.md`.
+
+## Facts the rules build on
+
+Measured in stage 0 on driver 10.1.0 / server 11.5.0, or read from the sources. Stage 2 repeats the device facts on the
+pinned stack.
+
+| Fact | Consequence |
+| --- | --- |
+| A node without a class is `android.view.View` in the page source, but `class == nil` in a class chain | `//android.view.View` → ``**/*[`class == 'android.view.View' OR class == nil`]`` |
+| `text == ''` matches an empty and a missing text | `@text=""` converts directly |
+| A missing `resource-id` is `nil`; `resource-id == ''` matches nothing | the same as XPath `@resource-id=""`: nothing matches |
+| Positions are global: `[n]` counts over all matches of the chain so far, never per parent | `(//A)[n]` is exact; `//A/B[n]` is not expressible. ``//A/*[n]`` can use `index == n-1` |
+| Toasts are not searched | `//android.widget.Toast` is a skip |
+| `MATCHES` takes the whole value, a Java regex, no flags | XPath `matches()` searches a substring and compiles with `UNIX_LINES`: wrap the pattern and set inline flags |
+| Text tests are case-sensitive; `[c]` folds case like Unicode | `contains`, `starts-with`, `ends-with` are exact; `upper-case` with `[c]` also takes the Kelvin sign |
+| Android has axes: `..`, `^`, `>`, `<`, `~` (iOS has no parent axis) | axes convert; the position on an axis is applied to the whole step, XPath applies it per element |
+| `snapshotMaxDepth` (70) limits class chain as it limits XPath | no depth difference, unlike `UiSelector` |
+
+## Rules
+
+From `locator-converter:build`: exact, close with a warning, or skip with a reason; the device proves a rule before
+the converter has it; wrong conversions are a headline number of their own; published results are never rescored.
+
+## Scoring (fixed before the first measurement)
+
+Version v2. Correct 1, close match 0.5, wrong −1, invalid −1, missed 0; a right skip is outside the denominator.
+
+- Edge cases (S): 100 × sum of credit / cases with an exact or close form, all cases weigh the same.
+- Real-world locators (R): the same over the distinct Android XPaths with an exact or close form. The list is frozen at
+  the end of stage 2 from the reference rows, not from what the converter converts.
+- Conversion rate (C): converted / all Android literals of the corpus (1645).
+- Headline: R, S, C, wrong, missed. Release needs 0 wrong and 0 missed on S, 0 wrong on R.
+
+## Kit plugins
+
+| Plugin / skill | What it gives this project | Scope |
+| --- | --- | --- |
+| `locator-converter:build` | the method, scoring, scanner traps | project, stages 1–5 |
+| `mobile-test-runs:android-emulator` | headless start, quiet guest; its hook refuses timed runs on battery | project, stages 2, 3, 5 |
+| `publishing:npm-release`, `publishing:github-pages-playground` | release and playground steps; its hook keeps `npm publish` with the user | project, stage 6 |
+| `git-guard`, `project-kit` | already on | user |
+
+Not proposed: `llm-benchmark` (no model comparison in this plan), third-party plugins (nothing with a noticeable gain).
+
+## Lessons from the previous project
+
+| # | What it did | What it cost | Here |
+| --- | --- | --- | --- |
+| 1 | Mutants were added after 2.0.0 | 239 of 507 survived, a sixth screen and a second full run | the `traps` screen is here from the start; mutants run in stage 5, before the release |
+| 2 | Compose screen and cases added after 2.0.0 | a separate stage | Compose cases are part of stage 2 |
+| 3 | `(//A//B)[n]` looked exact in the source, the device said no | a correction round | every form with a position or an axis gets a device case before the converter |
+| 4 | Rules written as "case-insensitive", "no flags" from memory of the API | wrong reference rows, fixed after the fuzz | rows cite file and line at the server tag, then the device |
+| 5 | Client support assumed (stage 0 of this project: ".NET also has the names") | wrong for released .NET and for WebdriverIO | client table above; stage 4 checks each call against the released client |
+| 6 | Random fuzz screens killed 62 % of the mutants | matrix screens and a rerun | matrix screens from the first fuzz run |
+
+## Scope
+
+- In: Java, Kotlin, Python, Ruby sources rewritten (the call and the string); C#, JS/TS, data files reported with the
+  class chain until their client supports it.
+- Out: `UiSelector` → class chain (maybe a separate tool later); WebView and iOS XPaths; non-default driver settings;
+  physical phones; speed measurements (done in stage 0).
+
+## Stages
+
+One branch and one PR per stage. "Window" is the share of a 5-hour usage window, derived from the share per hour of
+xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from the stage 0 report, section 7.
+
+| # | Stage | Output | Wall time | Window | Model / effort | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Feasibility | [stage0-report.md](stage0-report.md) | — (0 left) | — | Opus 5.5 high | done |
+| 1 | Kickoff and reference | this plan, carry-over (done); `reference/` rows for class chain, predicate, attribute reads, XPath, each with file and line at server 11.7.14; what changed since 11.5.0 | ≈1.5 h | ≈18 % | Opus 5.5 medium | kickoff done, reference rows next |
+| 2 | Edge cases and oracle | ≈150 S cases with hand-written class chains (axes, siblings, `class == nil`, case folds, positions), Compose cases, the runner with class chain, `spec:check`, every case proven on the device; the R list frozen | ≈2 h | ≈24 % | Opus 5.5 medium | planned |
+| 3 | Converter core | AST → class chain: steps, axes, predicates, positions, quoting; close forms with warnings; all S cases pass | ≈3 h | ≈36 % | **Opus 5.5 high** | planned |
+| 4 | Scanner and strategy rewrite | Java, Kotlin, Python, Ruby written; C#, JS/TS reported; CLI, preview, `--write`, `--json` | ≈2 h | ≈24 % | Opus 5.5 medium | planned |
+| 5 | Device fuzz and mutants | every converted real-world XPath on random and matrix screens, mutants per S case; 0 wrong | ≈2.5 h | ≈30 % | **Opus 5.5 high** | planned |
+| 6 | Docs, upstream watch, release | reference for users, watch on npm latest, npm 1.0.0 (published by the user), playground | ≈1.5 h | ≈18 % | Opus 5.5 medium | planned |
+| | Total | | ≈12.5 h over 6 sessions | ≈150 % of one window | | |
+
+Cheaper path: drop the playground (≈30 min) and the Compose cases (≈20 min); ship Java, Kotlin and Python only in
+stage 4 (≈40 min). Lost: no online try-out, no evidence on Compose screens, no Ruby. Do not cut stage 5: the model
+pilot's mistakes were of the kind only the device shows.
+
+Done means, per stage: 1, every fact above has a row; 2, no S case without a device verdict; 3, S has 0 wrong and 0
+missed; 4, the context files are rewritten as expected and still parse; 5, 0 wrong on R, every surviving mutant has a
+recorded reason; 6, `npx` works in a clean folder.
+
+## Decisions
+
+| Date | Decision | Why | By |
+| --- | --- | --- | --- |
+| 2026-12-19 | Build the converter | the agreed stage 0 rule: class chain is faster for many matches and covers more; plain Opus had 5 wrong of 75 | user |
+| 2026-12-19 | Target the latest releases of Appium, the driver and their dependencies, not the Sauce Labs image | the strategy needs a current driver; replaces the earlier "Sauce Labs image as the minimum" | user |
+| 2026-12-19 | Copy the locator-neutral code instead of depending on the sibling checkout | the repository must work on its own | user |
+| 2026-12-19 | Core and mutants on Opus high, the rest on medium | cost | user |
+
+## Risks and limits
+
+- The strategy is weeks old and the driver ships several times a week: pins stay fixed within a stage and move between
+  stages, with the S cases re-run.
+- Stage 0's x194 (``text == ''``: XPath 4 elements, class chain 1, not reproduced) is unexplained; stage 2 settles it.
+- The per-parent position is 11 of the 13 inexpressible XPaths in the sample; a close form is decided after stage 2.
+
+## Open questions
+
+- **WebdriverIO.** Recommended: a small upstream PR that adds `-android class chain` and `-android predicate string`
+  to the prefix list; until it is released, JS/TS is reported, not written.
+- **Predicate string.** ``**/*[`p`]`` could be written as a predicate string. Recommended: always write class chain,
+  one strategy for every result; revisit if users ask.

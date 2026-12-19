@@ -74,7 +74,8 @@ Facts only:
   [CHANGELOG at v11.1.0](https://github.com/appium/java-client/blob/v11.1.0/CHANGELOG.md)); python-client v6.7.11
   marks `AppiumBy.ANDROID_UIAUTOMATOR` `@deprecated` ("Use ANDROID_PREDICATE or ANDROID_CLASS_CHAIN")
   ([appiumby.py at v6.7.11](https://github.com/appium/python-client/blob/v6.7.11/appium/webdriver/common/appiumby.py)).
-  .NET and Ruby clients also have the new strategy names.
+  The Ruby client has the new strategy names since 14.3.0; .NET has them on `main` only, not in 9.1.0
+  (corrected at the kickoff, see [PLAN.md](PLAN.md)).
 - Google: the [UI Automator legacy page](https://developer.android.com/training/testing/other-components/ui-automator-legacy)
   says "UiCollection, UiObject, UiScrollable, and UiSelector are being deprecated in a future release", **with no
   date or version**. The [uiautomator release notes](https://developer.android.com/jetpack/androidx/releases/test-uiautomator)

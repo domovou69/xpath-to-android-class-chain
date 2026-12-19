@@ -1,0 +1,66 @@
+# Workflow
+
+How the project is kept correct when Appium changes: six steps, two loops. Adapted from
+[xpath-to-uiselector](https://github.com/domovou69/xpath-to-uiselector/blob/main/docs/workflow.md). Parts marked
+*(stage N)* do not exist yet.
+
+```mermaid
+flowchart LR
+  W["1 Watch<br/>CI (stage 6)"] --> A["2 Analyse<br/>Claude"]
+  A --> C["3 Check<br/>emulator"]
+  C --> R["4 Review<br/>fresh context"]
+  R --> P["5 PR + merge<br/>maintainer"]
+  P --> REL["6 Release<br/>npm"]
+  C -- "fix loop" --> C
+  R -. "backlog" .-> KI[("known-issues.md")]
+  KI -. "fix on touch" .-> C
+```
+
+| Step | Who | Output |
+| --- | --- | --- |
+| 1 Watch | CI, no LLM | an issue with the changed upstream files, or nothing |
+| 2 Analyse | Claude, maintainer decides | which rules may have changed; new conversions to implement or defer |
+| 3 Check | Claude on the emulator | verdicts per case; a fix, a new case and a new trap element when one is wrong |
+| 4 Review | Claude in a fresh context | silent wrong results fixed now, the rest in the backlog |
+| 5 PR + merge | maintainer | merged PR, closed issue |
+| 6 Release | maintainer publishes | npm version, tag, GitHub release |
+
+## 1. Watch *(stage 6)*
+
+Target: the **latest npm release** of `appium-uiautomator2-driver` and the server it pins. The watched files are the ones
+the reference rows cite: the server's `utils/classchain/`, `utils/predicate/`, the attribute reads and the page
+source. It also watches the clients that cannot call the strategy yet: .NET releases and the WebdriverIO prefix list.
+
+## 2. Analyse
+
+- New conversions come first: list what the release makes possible that the converter skips. Each is implemented or
+  recorded in [known-issues.md](known-issues.md), never dropped silently.
+- Then the changed files against the `reference/` rows. No rule touched: only the versions in
+  `docs/environment.md` move.
+
+## 3. Check
+
+- Cheap checks first: unit tests, `spec:check` *(stage 2)*, the offline corpus *(stage 3)*. The emulator only when a
+  rule may have changed.
+- Only an unexpected verdict is a finding. A close case that differs the way its warning says is expected.
+
+| Check | Runs | What it proves |
+| --- | --- | --- |
+| `npm test` | every PR | the parser, the literal reader and the screens work without a device |
+| `spec:check` *(stage 2)* | every PR | every reference row is cited by at least one S case |
+| S cases *(stage 2)* | after a stack or converter change | XPath and class chain return the same elements in the same order on the trap screens |
+| R fuzz *(stage 5)* | the same run | the same for every converted real-world XPath |
+| Mutants *(stage 5)* | the same run | the screens can tell a wrong class chain from a right one |
+
+## 4. Review
+
+One review round per change set, in a fresh context.
+
+## 5. PR and merge
+
+CI runs the unit tests on Node 20, 22, 24 and 26. The maintainer merges.
+
+## 6. Release
+
+Only when what the converter writes changed. The maintainer runs `npm publish`; then an `npx` check in a clean
+folder, the tag and the GitHub release.

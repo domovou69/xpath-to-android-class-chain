@@ -1,0 +1,15 @@
+{
+  "extraKnownMarketplaces": {
+    "claude-kit": {
+      "source": {
+        "source": "github",
+        "repo": "domovou69/claude-kit"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "locator-converter@claude-kit": true,
+    "mobile-test-runs@claude-kit": true,
+    "publishing@claude-kit": true
+  }
+}

@@ -28,7 +28,7 @@ Checked 2026-12-19 against the sources and release pages.
 | Python | 6.7.11 | `AppiumBy.ANDROID_CLASS_CHAIN` | **6.2.0**, 2026-11-26; missing in 7.0.0-beta.1 | the call and the string |
 | Ruby (`ruby_lib_core`) | 14.5.1 | `:android_class_chain` | **14.3.0**, 2026-11-26 | the call and the string |
 | .NET | 9.1.0 | `MobileBy.AndroidClassChain(…)` on `main` only ([#1188](https://github.com/appium/dotnet-client/pull/1188), merged 2026-12-03) | **not released** | report only until a release has it |
-| WebdriverIO | 10.2.0 | none: `$()` accepts `-android uiautomator:…` and `-ios class chain:…`, but the list in [`findStrategy.ts`](https://github.com/webdriverio/webdriverio/blob/v10.2.0/packages/webdriverio/src/utils/findStrategy.ts) has no Android class chain, on `main` either | **not supported** | report only; see Open questions |
+| WebdriverIO | 10.2.0 | none: `$()` accepts `-android uiautomator:…` and `-ios class chain:…`, but the list in [`findStrategy.ts`](https://github.com/webdriverio/webdriverio/blob/v10.2.0/packages/webdriverio/src/utils/findStrategy.ts) has no Android class chain, on `main` either | **not supported** | report only; see After the release |
 
 Read from the sources at those tags, not run. WebdriverIO is yellow: TypeScript and JavaScript are 30 % of the corpus
 by project.
@@ -132,6 +132,11 @@ Done means, per stage: 1, every fact above has a row; 2, no S case without a dev
 missed; 4, the context files are rewritten as expected and still parse; 5, 0 wrong on R, every surviving mutant has a
 recorded reason; 6, `npx` works in a clean folder.
 
+## After the release
+
+- WebdriverIO: a PR that adds the `-android class chain` prefix. Starts only after the converter is on npm (stage 6).
+  Until a WebdriverIO release has the prefix, JS/TS is reported, not written.
+
 ## Decisions
 
 | Date | Decision | Why | By |
@@ -140,6 +145,8 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-19 | Target the latest releases of Appium, the driver and their dependencies, not the Sauce Labs image | the strategy needs a current driver; replaces the earlier "Sauce Labs image as the minimum" | user |
 | 2026-12-19 | Copy the locator-neutral code instead of depending on the sibling checkout | the repository must work on its own | user |
 | 2026-12-19 | Core and mutants on Opus high, the rest on medium | cost | user |
+| 2026-12-19 | Enable `locator-converter`, `mobile-test-runs` and `publishing` for this project (`.claude/settings.json`) | stages 1–6 use their skills and hooks | user |
+| 2026-12-19 | No WebdriverIO PR until the converter is finished and published on npm; then a separate task, outside the stages | the converter comes first | user |
 
 ## Risks and limits
 
@@ -150,7 +157,5 @@ recorded reason; 6, `npx` works in a clean folder.
 
 ## Open questions
 
-- **WebdriverIO.** Recommended: a small upstream PR that adds `-android class chain` and `-android predicate string`
-  to the prefix list; until it is released, JS/TS is reported, not written.
 - **Predicate string.** ``**/*[`p`]`` could be written as a predicate string. Recommended: always write class chain,
   one strategy for every result; revisit if users ask.

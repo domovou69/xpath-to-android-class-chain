@@ -74,6 +74,7 @@ const CASES = [
   exact('A32', '//*[@resource-id]', q('*', 'resource-id != nil'), ['AT-02', 'AT-06']),
   exact('A33', '//*[@content-desc!=""]', q('*', "content-desc != '' AND content-desc != nil"), ['PR-05']),
   exact('A34', '//*[@text!=""]', q('*', "text != ''"), ['AT-04', 'PR-05']),
+  skip('A35', '//*[@text="Total" or @heading="false"]', 'elements', 'the attribute is in the page source, but has no proven rule', ['AT-17']),
 
   // --- B: booleans and numbers ---
   exact('B01', '//*[@checked="true"]', q('*', 'checked == true'), ['PR-04', 'AT-08']),

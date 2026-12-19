@@ -84,6 +84,14 @@ test('a skip says why', () => {
   ]) { const r = convert(x); assert.strictEqual(r.outcome, 'skip', x); assert.match(r.reason, why, x); }
 });
 
+test('an attribute of the page source without a proven rule is never dropped', () => {
+  for (const x of ['@text="a" or @heading="false"', '@text="a" and not(@showing-hint="true")', '@text="a" or @pane-title', '@text="a" or contains(@error,"b")']) assert.match(convert(`//*[${x}]`).reason, /not supported yet/, x);
+  assert.match(convert('//a.B[@text="a"] | //a.B[@heading="true"]').reason, /not supported yet/);
+  // the server has no @label: the test is never true
+  assert.strictEqual(convert('//*[@text="a" or @label="a"]').outcome, 'exact');
+  assert.match(convert('//*[contains(@class,"Toast")]').reason, /toasts/);
+});
+
 test('the parser reads a path after a filter and last()-n', () => {
   const a = parseXPath('(//a.B)[last()-1]/a.C');
   assert.deepStrictEqual(a.from.preds, [{ type: 'last', minus: 1 }]);

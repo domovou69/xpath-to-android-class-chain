@@ -11837,6 +11837,56 @@
    "n": "1/1",
    "first": true,
    "ran": "//android.widget.TextView[@text=\"Inner text\"]/.. ⇒ **/*/android.widget.TextView[`text == 'Inner text'`]/.. ⇒ "
+  },
+  "A35|attrs": {
+   "outcome": "XPATH_ONLY",
+   "n": "127",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|tree": {
+   "outcome": "XPATH_ONLY",
+   "n": "49",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|deep": {
+   "outcome": "XPATH_ONLY",
+   "n": "79",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|windows": {
+   "outcome": "XPATH_ONLY",
+   "n": "12",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|nest": {
+   "outcome": "XPATH_ONLY",
+   "n": "65",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|traps": {
+   "outcome": "XPATH_ONLY",
+   "n": "124",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|forms": {
+   "outcome": "XPATH_ONLY",
+   "n": "32",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|nested": {
+   "outcome": "XPATH_ONLY",
+   "n": "55",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|tree14": {
+   "outcome": "XPATH_ONLY",
+   "n": "42",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
+  "A35|tree133": {
+   "outcome": "XPATH_ONLY",
+   "n": "55",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
   }
  },
  "facts": {
@@ -12071,6 +12121,10 @@
   },
   "A34": {
    "expect": "exact",
+   "ok": true
+  },
+  "A35": {
+   "expect": "skip",
    "ok": true
   },
   "B01": {

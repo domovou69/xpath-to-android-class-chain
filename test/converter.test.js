@@ -7,7 +7,7 @@ const { readFileSync } = require('node:fs');
 const { convert } = require('../lib/converter');
 const { parseXPath } = require('../lib/xpath');
 const { CASES, K_CASES } = require('../audit/spec/cases');
-const { FORMS, K_FORMS, DEVIATIONS } = require('../audit/spec/forms');
+const { FORMS, K_FORMS } = require('../audit/spec/forms');
 const { startOf, score } = require('../audit/score');
 const { fuzz } = require('../audit/model');
 
@@ -17,10 +17,10 @@ const form = id => forms.find(f => f.id === id);
 test('every S case gives its outcome and a chain proven on the device', () => {
   for (const c of [...CASES, ...K_CASES]) {
     const r = convert(c.xpath, { start: startOf(c) });
-    assert.strictEqual(r.outcome, DEVIATIONS[c.id]?.outcome || c.expect, `${c.id}: ${r.reason || r.warnings}`);
+    assert.strictEqual(r.outcome, c.expect, `${c.id}: ${r.reason || r.warnings}`);
     if (r.outcome === 'skip') { assert.ok(r.reason, c.id); continue; }
     assert.strictEqual(r.locator, (form(`W-${c.id}`) || c).chain, c.id);
-    if (DEVIATIONS[c.id] || c.expect === 'exact') continue;
+    if (c.expect === 'exact') continue;
     assert.strictEqual(r.findElement, c.first, c.id);
     assert.deepStrictEqual(r.warnings, [c.warning], c.id);
   }

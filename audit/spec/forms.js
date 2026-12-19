@@ -21,8 +21,6 @@ const FORMS = [
   exact('W-A23', '//*[@class="{V}"]', "**/*[`class == '{V}'`]"),
   exact('W-D06', '//*[not(contains(@content-desc,"menu"))]', "**/*[`NOT content-desc CONTAINS 'menu'`]"),
   exact('W-X05', '//*[self::{T} or self::{V}][@text="x"]', "**/*[`class IN {'{T}', '{V}'} OR class == nil`][`text == 'x'`]"),
-  exact('W-F07', '//*/{L}', '**/{L}'),
-  close('W-P02', '/hierarchy/{F}/{L}/{F}/{F}/{L}/{L}[2]/{T}[1]', '{F}/{L}/{F}/{F}/{L}/{L}/<{L}[-1]/>{L}[1]/{T}[1]', true),
   // descendants of child steps: up with ^
   close('W01', '//{F}/{L}//{G}', "**/{G}/^{L}/..[`class == '{F}'`]/{L}/**/{G}", true),
   close('W02', '//{F}/{L}//{G}/{F}', "**/{F}/..[`class == '{G}'`]/^{L}/..[`class == '{F}'`]/{L}/**/{G}/**/{F}/..[`class == '{G}'`]/{F}", true),
@@ -107,10 +105,4 @@ const K_FORMS = [
   exact('W-K11', '//{V}[@resource-id="item"][3]', "**/*[`(class == '{V}' OR class == nil) AND resource-id == 'item'`]/<*[`(class == '{V}' OR class == nil) AND resource-id == 'item'`][2]/>*[`(class == '{V}' OR class == nil) AND resource-id == 'item'`][2]/<*[`(class == '{V}' OR class == nil) AND resource-id == 'item'`][-1]/>*[`(class == '{V}' OR class == nil) AND resource-id == 'item'`][2]"),
 ];
 
-// S cases where the converter says something else than cases.js, each with the reason.
-const DEVIATIONS = {
-  F07: { outcome: 'exact', why: '//*/A is //A: every element has a parent. The chain of cases.js loses the window root when A is its class (W46), because `*` can be <hierarchy>' },
-  P02: { outcome: 'close', why: 'the step before [2] has no position, so it can match several elements on another screen; then [1] is one element instead of one per parent (CC-10, CC-12)' },
-};
-
-module.exports = { FORMS, K_FORMS, DEVIATIONS };
+module.exports = { FORMS, K_FORMS };

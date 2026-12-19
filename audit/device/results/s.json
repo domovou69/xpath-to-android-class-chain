@@ -711,7 +711,7 @@
    "outcome": "EQUAL",
    "n": "27/27",
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|attrs": {
    "outcome": "EQUAL",
@@ -1111,7 +1111,7 @@
    "outcome": "EQUAL",
    "n": "1/1",
    "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|attrs": {
    "outcome": "EQUAL",
@@ -1836,44 +1836,10 @@
    "ran": "//android.widget.ListView[@resource-id=\"com.example.app:id/second\"]/* ⇒ **/*/..[`class == 'android.widget.ListView' AND resource-id == 'com.example.app:id/second'`]/* ⇒ "
   },
   "F07|tree": {
-   "outcome": "ORDER",
+   "outcome": "EQUAL",
    "n": "15/15",
-   "xpath": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout||||[0,63][1080,2274]",
-    "android.widget.LinearLayout||||[0,63][1080,431]",
-    "android.widget.LinearLayout||||[0,431][1080,553]",
-    "android.widget.LinearLayout||||[0,553][1080,675]",
-    "android.widget.LinearLayout||||[0,675][1080,797]",
-    "android.widget.LinearLayout||||[0,675][1080,736]",
-    "android.widget.LinearLayout||||[0,799][1080,983]",
-    "android.widget.LinearLayout||||[0,983][1080,1075]",
-    "android.widget.LinearLayout||||[0,1075][1080,1167]",
-    "android.widget.LinearLayout||||[0,1167][1080,1535]",
-    "android.widget.LinearLayout||||[360,1167][720,1535]",
-    "android.widget.LinearLayout||||[360,1167][720,1535]",
-    "android.widget.LinearLayout||||[0,1535][1080,1903]",
-    "android.widget.LinearLayout||||[0,1903][1080,2271]"
-   ],
-   "chain": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout||||[0,63][1080,2274]",
-    "android.widget.LinearLayout||||[0,63][1080,431]",
-    "android.widget.LinearLayout||||[0,1167][1080,1535]",
-    "android.widget.LinearLayout||||[0,1535][1080,1903]",
-    "android.widget.LinearLayout||||[0,1903][1080,2271]",
-    "android.widget.LinearLayout||||[0,431][1080,553]",
-    "android.widget.LinearLayout||||[0,553][1080,675]",
-    "android.widget.LinearLayout||||[0,675][1080,797]",
-    "android.widget.LinearLayout||||[0,675][1080,736]",
-    "android.widget.LinearLayout||||[0,799][1080,983]",
-    "android.widget.LinearLayout||||[0,983][1080,1075]",
-    "android.widget.LinearLayout||||[0,1075][1080,1167]",
-    "android.widget.LinearLayout||||[360,1167][720,1535]",
-    "android.widget.LinearLayout||||[360,1167][720,1535]"
-   ],
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|tree": {
    "outcome": "EQUAL",
@@ -2277,7 +2243,7 @@
   "P02|tree": {
    "outcome": "VACUOUS",
    "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|tree": {
    "outcome": "VACUOUS",
@@ -3055,7 +3021,7 @@
    "outcome": "EQUAL",
    "n": "68/68",
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|deep": {
    "outcome": "EQUAL",
@@ -3420,7 +3386,7 @@
   "P02|deep": {
    "outcome": "VACUOUS",
    "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|deep": {
    "outcome": "VACUOUS",
@@ -4166,7 +4132,7 @@
    "outcome": "EQUAL",
    "n": "4/4",
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|windows": {
    "outcome": "EQUAL",
@@ -4549,7 +4515,7 @@
    "outcome": "EQUAL",
    "n": "1/1",
    "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|windows": {
    "outcome": "VACUOUS",
@@ -5262,50 +5228,10 @@
    "ran": "//android.widget.ListView[@resource-id=\"com.example.app:id/second\"]/* ⇒ **/*/..[`class == 'android.widget.ListView' AND resource-id == 'com.example.app:id/second'`]/* ⇒ "
   },
   "F07|nest": {
-   "outcome": "ORDER",
+   "outcome": "EQUAL",
    "n": "18/18",
-   "xpath": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout||||[0,63][1080,2274]",
-    "android.widget.LinearLayout||||[0,63][1080,284]",
-    "android.widget.LinearLayout||||[0,284][1080,505]",
-    "android.widget.LinearLayout||||[0,505][1080,615]",
-    "android.widget.LinearLayout||||[0,615][1080,725]",
-    "android.widget.LinearLayout||||[0,726][1080,947]",
-    "android.widget.LinearLayout||||[0,947][1080,1057]",
-    "android.widget.LinearLayout||||[0,1057][1080,1167]",
-    "android.widget.LinearLayout||||[0,1168][1080,1241]",
-    "android.widget.LinearLayout||||[0,1241][1080,1277]",
-    "android.widget.LinearLayout||||[0,1277][1080,1313]",
-    "android.widget.LinearLayout||||[0,1314][1080,1387]",
-    "android.widget.LinearLayout||||[0,1389][1080,1499]",
-    "android.widget.LinearLayout||||[0,1499][1080,1609]",
-    "android.widget.LinearLayout||||[0,1610][1080,1831]",
-    "android.widget.LinearLayout||||[0,1831][1080,2052]",
-    "android.widget.LinearLayout||||[0,2052][1080,2273]"
-   ],
-   "chain": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout||||[0,63][1080,2274]",
-    "android.widget.LinearLayout||||[0,63][1080,284]",
-    "android.widget.LinearLayout||||[0,726][1080,947]",
-    "android.widget.LinearLayout||||[0,1610][1080,1831]",
-    "android.widget.LinearLayout||||[0,1831][1080,2052]",
-    "android.widget.LinearLayout||||[0,2052][1080,2273]",
-    "android.widget.LinearLayout||||[0,284][1080,505]",
-    "android.widget.LinearLayout||||[0,505][1080,615]",
-    "android.widget.LinearLayout||||[0,615][1080,725]",
-    "android.widget.LinearLayout||||[0,947][1080,1057]",
-    "android.widget.LinearLayout||||[0,1057][1080,1167]",
-    "android.widget.LinearLayout||||[0,1168][1080,1241]",
-    "android.widget.LinearLayout||||[0,1314][1080,1387]",
-    "android.widget.LinearLayout||||[0,1241][1080,1277]",
-    "android.widget.LinearLayout||||[0,1277][1080,1313]",
-    "android.widget.LinearLayout||||[0,1389][1080,1499]",
-    "android.widget.LinearLayout||||[0,1499][1080,1609]"
-   ],
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|nest": {
    "outcome": "EQUAL",
@@ -5687,7 +5613,7 @@
    "outcome": "EQUAL",
    "n": "1/1",
    "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|nest": {
    "outcome": "VACUOUS",
@@ -6420,66 +6346,10 @@
    "ran": "//android.widget.ListView[@resource-id=\"com.example.app:id/second\"]/* ⇒ **/*/..[`class == 'android.widget.ListView' AND resource-id == 'com.example.app:id/second'`]/* ⇒ "
   },
   "F07|traps": {
-   "outcome": "ORDER",
+   "outcome": "EQUAL",
    "n": "26/26",
-   "xpath": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout||||[0,63][1080,2274]",
-    "android.widget.LinearLayout||||[0,63][1080,201]",
-    "android.widget.LinearLayout||||[0,201][1080,339]",
-    "android.widget.LinearLayout||||[0,339][1080,477]",
-    "android.widget.LinearLayout||||[0,477][1080,615]",
-    "android.widget.LinearLayout||||[0,615][1080,753]",
-    "android.widget.LinearLayout||||[0,753][1080,891]",
-    "android.widget.LinearLayout||||[0,891][1080,1029]",
-    "android.widget.LinearLayout||||[0,1029][1080,1167]",
-    "android.widget.LinearLayout||||[0,1167][1080,1305]",
-    "android.widget.LinearLayout||||[0,1305][1080,1443]",
-    "android.widget.LinearLayout||||[0,1305][1080,1322]",
-    "android.widget.LinearLayout||||[0,1322][1080,1339]",
-    "android.widget.LinearLayout||||[0,1339][1080,1356]",
-    "android.widget.LinearLayout||||[0,1356][1080,1373]",
-    "android.widget.LinearLayout||||[0,1373][1080,1390]",
-    "android.widget.LinearLayout||||[0,1390][1080,1407]",
-    "android.widget.LinearLayout||||[0,1407][1080,1424]",
-    "android.widget.LinearLayout||||[0,1424][1080,1441]",
-    "android.widget.LinearLayout||||[0,1443][1080,1581]",
-    "android.widget.LinearLayout||||[0,1581][1080,1719]",
-    "android.widget.LinearLayout||||[0,1765][1080,1811]",
-    "android.widget.LinearLayout||||[0,1914][1080,1933]",
-    "android.widget.LinearLayout||||[0,1933][1080,1952]",
-    "android.widget.LinearLayout|com.example.app:id/List|||[0,1995][1080,2133]"
-   ],
-   "chain": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout||||[0,63][1080,2274]",
-    "android.widget.LinearLayout||||[0,63][1080,201]",
-    "android.widget.LinearLayout||||[0,201][1080,339]",
-    "android.widget.LinearLayout||||[0,339][1080,477]",
-    "android.widget.LinearLayout||||[0,477][1080,615]",
-    "android.widget.LinearLayout||||[0,615][1080,753]",
-    "android.widget.LinearLayout||||[0,753][1080,891]",
-    "android.widget.LinearLayout||||[0,891][1080,1029]",
-    "android.widget.LinearLayout||||[0,1029][1080,1167]",
-    "android.widget.LinearLayout||||[0,1167][1080,1305]",
-    "android.widget.LinearLayout||||[0,1305][1080,1443]",
-    "android.widget.LinearLayout||||[0,1443][1080,1581]",
-    "android.widget.LinearLayout||||[0,1581][1080,1719]",
-    "android.widget.LinearLayout|com.example.app:id/List|||[0,1995][1080,2133]",
-    "android.widget.LinearLayout||||[0,1305][1080,1322]",
-    "android.widget.LinearLayout||||[0,1322][1080,1339]",
-    "android.widget.LinearLayout||||[0,1339][1080,1356]",
-    "android.widget.LinearLayout||||[0,1356][1080,1373]",
-    "android.widget.LinearLayout||||[0,1373][1080,1390]",
-    "android.widget.LinearLayout||||[0,1390][1080,1407]",
-    "android.widget.LinearLayout||||[0,1407][1080,1424]",
-    "android.widget.LinearLayout||||[0,1424][1080,1441]",
-    "android.widget.LinearLayout||||[0,1765][1080,1811]",
-    "android.widget.LinearLayout||||[0,1914][1080,1933]",
-    "android.widget.LinearLayout||||[0,1933][1080,1952]"
-   ],
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|traps": {
    "outcome": "EQUAL",
@@ -6879,7 +6749,7 @@
    "outcome": "EQUAL",
    "n": "1/1",
    "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|traps": {
    "outcome": "EQUAL",
@@ -7590,7 +7460,7 @@
    "outcome": "EQUAL",
    "n": "8/8",
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|forms": {
    "outcome": "EQUAL",
@@ -7965,7 +7835,7 @@
    "outcome": "EQUAL",
    "n": "1/1",
    "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|forms": {
    "outcome": "VACUOUS",
@@ -8754,50 +8624,10 @@
    "ran": "//android.widget.ListView[@resource-id=\"com.example.app:id/second\"]/* ⇒ **/*/..[`class == 'android.widget.ListView' AND resource-id == 'com.example.app:id/second'`]/* ⇒ "
   },
   "F07|nested": {
-   "outcome": "ORDER",
+   "outcome": "EQUAL",
    "n": "18/18",
-   "xpath": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout||||[0,63][1080,2274]",
-    "android.widget.LinearLayout|a|||[0,63][360,339]",
-    "android.widget.LinearLayout|b|||[360,63][720,339]",
-    "android.widget.LinearLayout|c|||[720,63][1080,339]",
-    "android.widget.LinearLayout||||[0,339][1080,615]",
-    "android.widget.LinearLayout||||[360,339][720,615]",
-    "android.widget.LinearLayout||||[0,615][1080,891]",
-    "android.widget.LinearLayout||||[360,615][720,891]",
-    "android.widget.LinearLayout||||[0,1167][1080,1443]",
-    "android.widget.LinearLayout||||[360,1167][720,1443]",
-    "android.widget.LinearLayout||||[0,1443][1080,1719]",
-    "android.widget.LinearLayout||||[270,1443][540,1719]",
-    "android.widget.LinearLayout||||[0,1719][1080,1995]",
-    "android.widget.LinearLayout||||[0,1719][360,1995]",
-    "android.widget.LinearLayout|l|||[0,1719][360,1811]",
-    "android.widget.LinearLayout||||[0,1995][1080,2271]",
-    "android.widget.LinearLayout|m|||[0,1995][360,2271]"
-   ],
-   "chain": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout||||[0,63][1080,2274]",
-    "android.widget.LinearLayout|a|||[0,63][360,339]",
-    "android.widget.LinearLayout|c|||[720,63][1080,339]",
-    "android.widget.LinearLayout|b|||[360,63][720,339]",
-    "android.widget.LinearLayout||||[0,339][1080,615]",
-    "android.widget.LinearLayout||||[360,339][720,615]",
-    "android.widget.LinearLayout||||[0,615][1080,891]",
-    "android.widget.LinearLayout||||[0,1167][1080,1443]",
-    "android.widget.LinearLayout||||[0,1443][1080,1719]",
-    "android.widget.LinearLayout||||[0,1719][1080,1995]",
-    "android.widget.LinearLayout||||[0,1995][1080,2271]",
-    "android.widget.LinearLayout||||[360,615][720,891]",
-    "android.widget.LinearLayout||||[360,1167][720,1443]",
-    "android.widget.LinearLayout||||[270,1443][540,1719]",
-    "android.widget.LinearLayout||||[0,1719][360,1995]",
-    "android.widget.LinearLayout|l|||[0,1719][360,1811]",
-    "android.widget.LinearLayout|m|||[0,1995][360,2271]"
-   ],
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|nested": {
    "outcome": "EQUAL",
@@ -9238,7 +9068,7 @@
   "P02|nested": {
    "outcome": "VACUOUS",
    "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|nested": {
    "outcome": "EQUAL",
@@ -10021,46 +9851,10 @@
    "ran": "//android.widget.ListView[@resource-id=\"com.example.app:id/second\"]/* ⇒ **/*/..[`class == 'android.widget.ListView' AND resource-id == 'com.example.app:id/second'`]/* ⇒ "
   },
   "F07|tree14": {
-   "outcome": "ORDER",
+   "outcome": "EQUAL",
    "n": "16/16",
-   "xpath": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout|n0|||[0,63][1080,2274]",
-    "android.widget.LinearLayout|n3|||[0,63][1080,615]",
-    "android.widget.LinearLayout|n4|||[0,63][270,615]",
-    "android.widget.LinearLayout|n9|||[540,201][810,339]",
-    "android.widget.LinearLayout|n10|||[540,339][810,477]",
-    "android.widget.LinearLayout|n12|||[810,63][1080,615]",
-    "android.widget.LinearLayout|n13|||[0,615][1080,1167]",
-    "android.widget.LinearLayout|n17|||[0,983][270,1167]",
-    "android.widget.LinearLayout|n18|||[270,615][540,1167]",
-    "android.widget.LinearLayout|n19|||[270,615][540,891]",
-    "android.widget.LinearLayout|n24|||[810,615][1080,753]",
-    "android.widget.LinearLayout|n29|||[0,1719][1080,2271]",
-    "android.widget.LinearLayout|n33|||[0,2087][540,2271]",
-    "android.widget.LinearLayout|n36|||[540,1903][1080,2087]",
-    "android.widget.LinearLayout|n37|||[540,2087][1080,2271]"
-   ],
-   "chain": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout|n0|||[0,63][1080,2274]",
-    "android.widget.LinearLayout|n3|||[0,63][1080,615]",
-    "android.widget.LinearLayout|n13|||[0,615][1080,1167]",
-    "android.widget.LinearLayout|n29|||[0,1719][1080,2271]",
-    "android.widget.LinearLayout|n4|||[0,63][270,615]",
-    "android.widget.LinearLayout|n12|||[810,63][1080,615]",
-    "android.widget.LinearLayout|n9|||[540,201][810,339]",
-    "android.widget.LinearLayout|n10|||[540,339][810,477]",
-    "android.widget.LinearLayout|n17|||[0,983][270,1167]",
-    "android.widget.LinearLayout|n18|||[270,615][540,1167]",
-    "android.widget.LinearLayout|n19|||[270,615][540,891]",
-    "android.widget.LinearLayout|n24|||[810,615][1080,753]",
-    "android.widget.LinearLayout|n33|||[0,2087][540,2271]",
-    "android.widget.LinearLayout|n36|||[540,1903][1080,2087]",
-    "android.widget.LinearLayout|n37|||[540,2087][1080,2271]"
-   ],
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|tree14": {
    "outcome": "EQUAL",
@@ -10464,7 +10258,7 @@
   "P02|tree14": {
    "outcome": "VACUOUS",
    "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|tree14": {
    "outcome": "VACUOUS",
@@ -11191,48 +10985,10 @@
    "ran": "//android.widget.ListView[@resource-id=\"com.example.app:id/second\"]/* ⇒ **/*/..[`class == 'android.widget.ListView' AND resource-id == 'com.example.app:id/second'`]/* ⇒ "
   },
   "F07|tree133": {
-   "outcome": "ORDER",
+   "outcome": "EQUAL",
    "n": "17/17",
-   "xpath": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout|n0|||[0,63][1080,2274]",
-    "android.widget.LinearLayout|n2|||[0,63][540,2274]",
-    "android.widget.LinearLayout|n8|||[360,63][540,2274]",
-    "android.widget.LinearLayout|n15|||[720,63][900,615]",
-    "android.widget.LinearLayout|n16|||[720,63][900,201]",
-    "android.widget.LinearLayout|n22|||[900,201][1080,339]",
-    "android.widget.LinearLayout|n24|||[900,477][1080,615]",
-    "android.widget.LinearLayout|n29|||[900,615][1080,753]",
-    "android.widget.LinearLayout|n31|||[900,891][1080,1029]",
-    "android.widget.LinearLayout|n33|||[540,1167][1080,1719]",
-    "android.widget.LinearLayout|n34|||[540,1167][675,1719]",
-    "android.widget.LinearLayout|n40|||[675,1443][810,1719]",
-    "android.widget.LinearLayout|n42|||[810,1167][945,1351]",
-    "android.widget.LinearLayout|n47|||[540,1719][1080,2271]",
-    "android.widget.LinearLayout|n48|||[540,1719][1080,2271]",
-    "android.widget.LinearLayout|n49|||[540,1719][1080,1995]"
-   ],
-   "chain": [
-    "android.widget.LinearLayout||||[0,0][1080,2400]",
-    "android.widget.LinearLayout|n0|||[0,63][1080,2274]",
-    "android.widget.LinearLayout|n2|||[0,63][540,2274]",
-    "android.widget.LinearLayout|n8|||[360,63][540,2274]",
-    "android.widget.LinearLayout|n15|||[720,63][900,615]",
-    "android.widget.LinearLayout|n16|||[720,63][900,201]",
-    "android.widget.LinearLayout|n22|||[900,201][1080,339]",
-    "android.widget.LinearLayout|n24|||[900,477][1080,615]",
-    "android.widget.LinearLayout|n29|||[900,615][1080,753]",
-    "android.widget.LinearLayout|n31|||[900,891][1080,1029]",
-    "android.widget.LinearLayout|n33|||[540,1167][1080,1719]",
-    "android.widget.LinearLayout|n47|||[540,1719][1080,2271]",
-    "android.widget.LinearLayout|n34|||[540,1167][675,1719]",
-    "android.widget.LinearLayout|n40|||[675,1443][810,1719]",
-    "android.widget.LinearLayout|n42|||[810,1167][945,1351]",
-    "android.widget.LinearLayout|n48|||[540,1719][1080,2271]",
-    "android.widget.LinearLayout|n49|||[540,1719][1080,1995]"
-   ],
    "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/../android.widget.LinearLayout ⇒ "
+   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
   },
   "F08|tree133": {
    "outcome": "EQUAL",
@@ -11681,7 +11437,7 @@
   "P02|tree133": {
    "outcome": "VACUOUS",
    "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ "
+   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "P03|tree133": {
    "outcome": "VACUOUS",
@@ -12469,10 +12225,8 @@
    "differs": "nested ORDER 4/4"
   },
   "F07": {
-   "expect": "close",
-   "ok": true,
-   "kinds": "ORDER",
-   "differs": "tree ORDER 15/15, nest ORDER 18/18, traps ORDER 26/26, nested ORDER 18/18, tree14 ORDER 16/16, tree133 ORDER 17/17"
+   "expect": "exact",
+   "ok": true
   },
   "F08": {
    "expect": "exact",
@@ -12774,8 +12528,9 @@
    "ok": true
   },
   "P02": {
-   "expect": "exact",
-   "ok": true
+   "expect": "close",
+   "ok": true,
+   "shown": false
   },
   "P03": {
    "expect": "exact",

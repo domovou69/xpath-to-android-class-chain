@@ -24,18 +24,6 @@
    "first": true,
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
   },
-  "W-F07|attrs": {
-   "outcome": "EQUAL",
-   "n": "27/27",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|attrs": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
-  },
   "W01|attrs": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -461,17 +449,6 @@
    "outcome": "VACUOUS",
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
-  },
-  "W-F07|tree": {
-   "outcome": "EQUAL",
-   "n": "15/15",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|tree": {
-   "outcome": "VACUOUS",
-   "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "W01|tree": {
    "outcome": "VACUOUS",
@@ -908,17 +885,6 @@
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
   },
-  "W-F07|deep": {
-   "outcome": "EQUAL",
-   "n": "68/68",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|deep": {
-   "outcome": "VACUOUS",
-   "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
-  },
   "W01|deep": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -1331,18 +1297,6 @@
    "outcome": "VACUOUS",
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
-  },
-  "W-F07|windows": {
-   "outcome": "EQUAL",
-   "n": "4/4",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|windows": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "W01|windows": {
    "outcome": "VACUOUS",
@@ -1774,18 +1728,6 @@
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
   },
-  "W-F07|nest": {
-   "outcome": "EQUAL",
-   "n": "18/18",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|nest": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
-  },
   "W01|nest": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -2210,18 +2152,6 @@
    "outcome": "VACUOUS",
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
-  },
-  "W-F07|traps": {
-   "outcome": "EQUAL",
-   "n": "26/26",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|traps": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "W01|traps": {
    "outcome": "VACUOUS",
@@ -2654,18 +2584,6 @@
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
   },
-  "W-F07|forms": {
-   "outcome": "EQUAL",
-   "n": "8/8",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|forms": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
-  },
   "W01|forms": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -3073,17 +2991,6 @@
    "outcome": "VACUOUS",
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
-  },
-  "W-F07|nested": {
-   "outcome": "EQUAL",
-   "n": "18/18",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|nested": {
-   "outcome": "VACUOUS",
-   "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "W01|nested": {
    "outcome": "EQUAL",
@@ -3594,17 +3501,6 @@
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
   },
-  "W-F07|tree14": {
-   "outcome": "EQUAL",
-   "n": "16/16",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|tree14": {
-   "outcome": "VACUOUS",
-   "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
-  },
   "W01|tree14": {
    "outcome": "EQUAL",
    "n": "10/10",
@@ -4040,17 +3936,6 @@
    "outcome": "VACUOUS",
    "n": "0/0",
    "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
-  },
-  "W-F07|tree133": {
-   "outcome": "EQUAL",
-   "n": "17/17",
-   "first": true,
-   "ran": "//*/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout ⇒ "
-  },
-  "W-P02|tree133": {
-   "outcome": "VACUOUS",
-   "n": "0/0",
-   "ran": "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[1] ⇒ android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView[1] ⇒ "
   },
   "W01|tree133": {
    "outcome": "EQUAL",
@@ -4500,15 +4385,6 @@
   "W-X05": {
    "expect": "exact",
    "ok": true
-  },
-  "W-F07": {
-   "expect": "exact",
-   "ok": true
-  },
-  "W-P02": {
-   "expect": "close",
-   "ok": true,
-   "shown": false
   },
   "W01": {
    "expect": "close",

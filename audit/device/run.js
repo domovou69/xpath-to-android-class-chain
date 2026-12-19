@@ -97,7 +97,7 @@ function verdict(c, rows) {
     return wrongFirst.length ? { ok: false, why: `findElement differs on ${wrongFirst}` } : { ok: true };
   }
   if (c.first && wrongFirst.length) return { ok: false, why: `findElement differs on ${wrongFirst}` };
-  if (!differs.length) return FORMS ? { ok: true, shown: false } : { ok: false, why: 'close, but no screen shows a difference' };
+  if (!differs.length) return FORMS || c.shown === false ? { ok: true, shown: false } : { ok: false, why: 'close, but no screen shows a difference' };
   return { ok: true, kinds, differs: where, ...(wrongFirst.length ? { firstDiffers: wrongFirst.join(',') } : {}) };
 }
 

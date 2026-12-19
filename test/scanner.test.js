@@ -91,6 +91,30 @@ test('a toast hint needs the name and a test on the text', () => {
   assert.ok(!hint('By toast = By.id("x");\nBy title = By.xpath("//*[@text=\'Saved\']");'));
 });
 
+test('a search from an element is never exact', () => {
+  const X = '".//*[@text=\'Wi-Fi\']/.."';
+  for (const [ext, code] of [
+    ['.java', `new WebDriverWait(driver, T).until(ExpectedConditions.visibilityOfElementLocated(ROW)).findElement(By.xpath(${X}));`],
+    ['.java', `WebElement deviceRow = page.row(); deviceRow.findElement(By.xpath(${X}));`],
+    ['.java', `wait.until(ExpectedConditions.presenceOfNestedElementLocatedBy(ROW, By.xpath(${X})));`],
+    ['.java', `By TITLE = By.xpath(${X});`],
+    ['.py', `WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(ROW)).find_element(AppiumBy.XPATH, ${X})`],
+    ['.kt', `driver.findElements(ROWS).last().findElement(By.xpath(${X}))`],
+  ]) assert.deepStrictEqual(one(code, ext).map(r => r.outcome), ['skip'], code);
+  for (const driver of ['driver', 'getDriver()', 'Driver.get()', 'DriverManager.getInstance().getDriver()', 'this.androidDriver']) {
+    assert.strictEqual(one(`${driver}.findElement(By.xpath("//a.Row"));`, '.java')[0].outcome, 'exact', driver);
+  }
+  assert.strictEqual(one('driver_card.findElement(By.xpath("//a.Row"));', '.java')[0].outcome, 'close');
+});
+
+test('a Python template that is formatted later keeps its fields', () => {
+  const action = x => one(`ROW = (AppiumBy.XPATH, "${x}")`, '.py')[0].action;
+  assert.strictEqual(action("//a.List/*[@text='{}']"), 'report');
+  assert.strictEqual(action("//*[@text='{}' and (@index='1' or @content-desc='a' or @content-desc='b')]"), 'report');
+  assert.strictEqual(action("//a.Row[@text='{}']"), 'change');
+  assert.strictEqual(action("//a.List/*[@text='{name}']"), 'change');
+});
+
 test('--exact leaves close locators alone', () => {
   const code = 'driver.findElements(By.xpath("//a.List/a.Row")); driver.findElement(By.xpath("//a.List/a.Row"));';
   assert.deepStrictEqual(one(code, '.java', { exact: true }).map(r => r.action), ['report', 'change']);
@@ -131,6 +155,12 @@ test('the command line: preview, --write, --json, errors', t => {
   assert.strictEqual(read(file), 'By a = io.appium.java_client.AppiumBy.androidClassChain("**/a.Row");\r\n');
   assert.strictEqual(fs.statSync(file).mode & 0o777, 0o640);
   assert.deepStrictEqual(fs.readdirSync(dir).sort(), ['A.java', 'node_modules']);
+
+  const link = path.join(dir, 'link.java'), real = path.join(dir, 'node_modules', 'B.java');
+  fs.symlinkSync(real, link);
+  assert.strictEqual(run(link, '--write').status, 0);
+  assert.ok(fs.lstatSync(link).isSymbolicLink());
+  assert.match(read(real), /androidClassChain/);
 
   const latin = Buffer.from([0x22, 0xe9, 0x22]);
   fs.writeFileSync(path.join(dir, 'latin.java'), latin);

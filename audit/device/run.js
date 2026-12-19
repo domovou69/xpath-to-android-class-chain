@@ -8,19 +8,22 @@
 //          agrees
 //   empty  neither finds anything, on purpose
 //   skip   the XPath does what `finds` says; `tried` differs from the XPath on some screen
-//   node audit/device/run.js [--resume] [--only A01,K02] [--screens attrs,tree] [--summary]
-//   → audit/device/results/s.json
+//   node audit/device/run.js [--forms] [--resume] [--only A01,K02] [--screens attrs,tree] [--summary]
+//   → audit/device/results/s.json, with --forms (audit/spec/forms.js instead of the S cases) forms.json
 'use strict';
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { wd, CC, Session, launch, requirePower, device, stack, sleep } = require('./wd');
 const { SCREENS, COMPOSE } = require('./screens');
-const { CASES, K_CASES, REJECTED, FACTS } = require('../spec/cases');
+const spec = require('../spec/cases');
+const forms = require('../spec/forms');
 
 const args = process.argv.slice(2);
+const FORMS = args.includes('--forms');
+const { CASES, K_CASES, REJECTED, FACTS } = FORMS ? { CASES: forms.FORMS, K_CASES: forms.K_FORMS, REJECTED: [], FACTS: [] } : spec;
 const list = k => (args.includes(k) ? args[args.indexOf(k) + 1].split(',') : null);
-const OUT = path.join(__dirname, 'results', 's.json');
+const OUT = path.join(__dirname, 'results', FORMS ? 'forms.json' : 's.json');
 const only = list('--only'), onScreens = list('--screens');
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -94,7 +97,7 @@ function verdict(c, rows) {
     return wrongFirst.length ? { ok: false, why: `findElement differs on ${wrongFirst}` } : { ok: true };
   }
   if (c.first && wrongFirst.length) return { ok: false, why: `findElement differs on ${wrongFirst}` };
-  if (!differs.length) return { ok: false, why: 'close, but no screen shows a difference' };
+  if (!differs.length) return FORMS ? { ok: true, shown: false } : { ok: false, why: 'close, but no screen shows a difference' };
   return { ok: true, kinds, differs: where, ...(wrongFirst.length ? { firstDiffers: wrongFirst.join(',') } : {}) };
 }
 

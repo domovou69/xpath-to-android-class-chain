@@ -5,7 +5,7 @@
 // guest load average < 1.5 before each pass; median over the passes.
 // First, once per screen, every locator's three strategies must return the same elements (fingerprints), or the
 // run stops.
-//   node stage0/speed.js [--passes 7]   → stage0/speed/results.json, stage0/speed/summary.md
+//   node audit/feasibility/speed.js [--passes 7]   → audit/feasibility/speed/results.json, audit/feasibility/speed/summary.md
 // Needs the emulator (AOSP_API_36, headless), LocatorLab installed and Appium (APPIUM_URL for port 4724).
 'use strict';
 

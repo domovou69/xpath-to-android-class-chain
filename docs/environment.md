@@ -16,7 +16,7 @@ version here changes, the affected results are re-run.
 
 - The strategy `-android class chain` exists since driver 10.1.0 (server 11.5.0); older drivers reject it. Versions
   between 10.1.0 and the pinned one are not tested by the converter's runs.
-- Stage 0 ran on Appium 4.0.1, driver 10.1.0, server 11.5.0. Stage 2 (S cases, order probe) ran on the pinned stack.
+- The feasibility run ran on Appium 4.0.1, driver 10.1.0, server 11.5.0. Stage 2 (S cases, order probe) ran on the pinned stack.
 - Driver settings: defaults only.
 
 ## Device

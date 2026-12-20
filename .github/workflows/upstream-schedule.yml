@@ -1,0 +1,33 @@
+name: Upstream schedule
+
+# Quarterly (the 7th of January, April, July, October, as in the sibling converters): is the npm latest of `appium`
+# or `appium-uiautomator2-driver` newer than the version pinned in package.json? Opens one issue (label `upstream`)
+# with a checklist; an open issue with the same title is not duplicated. Deterministic, no LLM.
+# Any failure fails the job, and GitHub emails the failure. See docs/workflow.md, Watch.
+on:
+  schedule:
+    - cron: "0 6 7 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the issue instead of creating it"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node audit/upstream/check.js
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}

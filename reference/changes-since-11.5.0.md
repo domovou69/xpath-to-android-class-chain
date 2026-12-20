@@ -1,6 +1,6 @@
 # What changed between server 11.5.0 and 11.7.14
 
-Compared: the sources at the two tags, server package and `xpath2-processor`. Stage 0 ran on 11.5.0.
+Compared: the sources at the two tags, server package and `xpath2-processor`. The feasibility run ran on 11.5.0.
 
 **No rule changes for a default, single-display session.** The chain parser, predicate parser, predicate evaluator,
 tree access, attribute reads and page source dumper are identical files.
@@ -13,5 +13,5 @@ tree access, attribute reads and page source dumper are identical files.
 | `xpath2-processor` 2.0.7 → 2.0.11: an integer compared with or added to a decimal no longer loses the fraction; `round()` of halves | between | `F/FsEq.java:108-150`, `F/FsPlus.java`, `X/internal/types/XSDecimal.java`, `XSDouble.java`, `XSFloat.java` | Only numeric expressions such as `count(*) < 1.5`; none is converted |
 | The rest: W3C actions (wheel), drivers of other lookups, build files | | | None |
 
-The facts where this reference corrects the stage 0 report (axis positions, positions per parent, result order) are
+The facts where this reference corrects the feasibility report (axis positions, positions per parent, result order) are
 **not** caused by an update: the code was the same in 11.5.0.

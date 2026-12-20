@@ -2,7 +2,7 @@
 // One isolated model run, the same conditions as xpath-to-uiselector audit/llm/run.js: a fresh temp folder outside
 // any repository with input.json only, tools Read + Write, no settings, hooks, MCP servers or saved session, and
 // none of the parent session's environment.
-//   node stage0/pilot/run.js <haiku|sonnet|opus> <low|medium|high|xhigh> <name>  → stage0/pilot/runs/<model>-<effort>-<name>.json
+//   node audit/feasibility/llm-pilot/run.js <haiku|sonnet|opus> <low|medium|high|xhigh> <name>  → audit/feasibility/llm-pilot/runs/<model>-<effort>-<name>.json
 'use strict';
 
 const fs = require('node:fs');

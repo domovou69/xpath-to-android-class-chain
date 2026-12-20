@@ -3,7 +3,7 @@
 // nest, how positions on axes count, how the regex modifiers fold case, and what `text == ''` finds (x194).
 //   forms    every form of FORMS on random trees of three nesting classes (LabActivity, seeded)
 //   case     case folding in MATCHES, ==[c] (PR-09, PR-11)
-//   x194     the two random screens where stage 0 saw a difference, three rounds each
+//   x194     the two random screens where the feasibility run saw a difference, three rounds each
 //   system   `//A/B` for every parent / child class pair on screens of the AOSP system apps
 // XPath lookups are slow (seconds on a busy host), so the trees are seeds picked because their containers nest in
 // the ways that matter, and on system screens the XPath order of `//A/B` is read from the page source; the XPath
@@ -71,8 +71,8 @@ const CASES = [
   ["upper-case(@text)='STRASSE'", "==[c] 'STRASSE'"],
 ].map(([x, ...c]) => [x, `//*[${x}]`, Object.fromEntries(c.map(p => [p, `**/*[\`text ${p}\`]`]))]);
 
-// x194: the corpus literal holds a private-use character (an icon font glyph) that prints as nothing. Stage 0's model
-// dropped it and wrote `text == ''`; the XPath looks for the glyph. Screens rebuilt by stage 0's generator.
+// x194: the corpus literal holds a private-use character (an icon font glyph) that prints as nothing. The feasibility run's model
+// dropped it and wrote `text == ''`; the XPath looks for the glyph. Screens rebuilt by the generator of the feasibility run.
 const HAP = text => `**/android.widget.TextView[\`resource-id == 'HAP__COFA__Busapuloj' AND text == ${text}\`]`;
 const X194 = ['//android.widget.TextView[@resource-id="HAP__COFA__Busapuloj" and @text="\uE163"]',
   { 'glyph dropped (stage 0)': HAP("''"), glyph: HAP("'\uE163'"), 'glyph escaped': HAP("'\\uE163'") }];

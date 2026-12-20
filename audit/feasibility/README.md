@@ -1,8 +1,8 @@
-# Stage 0 — is an XPath → Android class chain converter worth building?
+# Feasibility: is an XPath → Android class chain converter worth building?
 
 Date: 2026-12-19. Scope: facts for the maintainer's decision; no GitHub repository yet. Scripts and raw data are in
-[stage0/](stage0/); they use the device oracle of `xpath-to-uiselector` (LocatorLab, screens, WebDriver client),
-since the kickoff copied into [audit/device/](audit/device/).
+[audit/feasibility/](.); they use the device oracle of `xpath-to-uiselector` (LocatorLab, screens, WebDriver client),
+since the kickoff copied into [audit/device/](../device/).
 
 **Result in one line:** class chain expresses 77 of the 100 sampled XPaths exactly (UiSelector: 52 exact + 12 close),
 covers axes and logic UiSelector never had, is faster than UiSelector on multi-element lookups, and the Appium
@@ -50,7 +50,7 @@ What class chain cannot do that XPath can:
   numeric casts of a text (`@text=1`);
 - toasts.
 
-Device facts measured here (`stage0/probe.js`): `text == ''` matches both a missing and an empty text, like XPath
+Device facts measured here (`audit/feasibility/probe.js`): `text == ''` matches both a missing and an empty text, like XPath
 `@text=""`; a missing resource id is `nil` (`resource-id == ''` matches nothing, as XPath `@resource-id=""` does);
 a node without a class name is `android.view.View` for XPath but matches only `class == nil` in a class chain, so
 the exact form of an XPath `android.view.View` step is ``*[`class == 'android.view.View' OR class == nil`]``.
@@ -75,7 +75,7 @@ Facts only:
   marks `AppiumBy.ANDROID_UIAUTOMATOR` `@deprecated` ("Use ANDROID_PREDICATE or ANDROID_CLASS_CHAIN")
   ([appiumby.py at v6.7.11](https://github.com/appium/python-client/blob/v6.7.11/appium/webdriver/common/appiumby.py)).
   The Ruby client has the new strategy names since 14.3.0; .NET has them on `main` only, not in 9.1.0
-  (corrected at the kickoff, see [PLAN.md](PLAN.md)).
+  (corrected at the kickoff, see [PLAN.md](../../PLAN.md)).
 - Google: the [UI Automator legacy page](https://developer.android.com/training/testing/other-components/ui-automator-legacy)
   says "UiCollection, UiObject, UiScrollable, and UiSelector are being deprecated in a future release", **with no
   date or version**. The [uiautomator release notes](https://developer.android.com/jetpack/androidx/releases/test-uiautomator)
@@ -83,7 +83,7 @@ Facts only:
 
 ## 3. Speed on the emulator
 
-`stage0/speed.js`, [stage0/speed/summary.md](stage0/speed/summary.md). AOSP_API_36 headless (4 cores), Appium 4.0.1,
+`audit/feasibility/speed.js`, [speed/summary.md](speed/summary.md). AOSP_API_36 headless (4 cores), Appium 4.0.1,
 driver 10.1.0, server 11.5.0. 10 locators, the same elements for all three strategies (checked by fingerprints first);
 two LocatorLab screens (≈60 and ≈600 leaves, targets at the end); 7 passes, each a fresh app start + one untimed
 lookup, then one cold lookup per locator and strategy, order rotating; median.
@@ -107,16 +107,16 @@ first-lookup cost and is left out.
 
 ## 4. Model pilot
 
-Sample ([stage0/sample.js](stage0/sample.js)): 100 XPaths from `xpath-to-uiselector` `audit/llm/input.json`, stratified
+Sample ([sample.js](sample.js)): 100 XPaths from `xpath-to-uiselector` `audit/llm/input.json`, stratified
 by group and by the UiSelector converter's outcome, skips drawn more often: S 12 exact / 4 close / 10 skip, R 40 exact /
 8 close / 26 skip; 19 projects. Run: Opus 5.5 medium, no rules, isolated like `audit/llm/run.js` (empty temp folder,
-Read + Write, no settings/MCP/session), prompt [stage0/pilot/prompt.md](stage0/pilot/prompt.md). **2.0 min, $0.46**
+Read + Write, no settings/MCP/session), prompt [llm-pilot/prompt.md](llm-pilot/prompt.md). **2.0 min, $0.46**
 (CLI `total_cost_usd`, API price), 13.5k output tokens.
 
-Device check ([stage0/pilot/verify.js](stage0/pilot/verify.js)): every class chain against the elements of its own
+Device check ([llm-pilot/verify.js](llm-pilot/verify.js)): every class chain against the elements of its own
 XPath, findElements by both, compared by fingerprint and order. S items on the six edge-case screens + the `llm`
 screen; R items on five random screens and a matrix screen generated from the XPath, + `llm`; R XPaths the generator
-cannot read (21) on a hand-made or skeleton screen ([stage0/pilot/screens.js](stage0/pilot/screens.js)): the target
+cannot read (21) on a hand-made or skeleton screen ([llm-pilot/screens.js](llm-pilot/screens.js)): the target
 path plus near misses (earlier and later siblings for each position, a sibling without each attribute test, two
 containers so a position per parent and a global position differ). 19 min.
 
@@ -136,7 +136,7 @@ systematic: the class-less node rule, a Unicode case fold, and iOS knowledge app
 
 ## 5. How many XPaths class chain can express
 
-My labels ([stage0/pilot/expressible.json](stage0/pilot/expressible.json)), written before the model run and checked
+My labels ([llm-pilot/expressible.json](llm-pilot/expressible.json)), written before the model run and checked
 against the device results:
 
 | | Count |

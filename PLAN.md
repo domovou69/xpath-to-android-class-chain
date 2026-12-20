@@ -6,7 +6,7 @@ refuses to convert the ones that have no class chain finding the same elements.
 Started 2026-12-19. Related projects: [xpath-to-uiselector](https://github.com/domovou69/xpath-to-uiselector) (the
 same input, target `UiSelector`; the parser, the device oracle and the corpus come from it),
 [xpath-to-class-chain](https://github.com/domovou69/xpath-to-class-chain) (iOS). Feasibility study:
-[stage0-report.md](stage0-report.md).
+[audit/feasibility/README.md](audit/feasibility/README.md).
 
 ## 0. Health check
 
@@ -101,7 +101,7 @@ Not proposed: `llm-benchmark` (no model comparison in this plan), third-party pl
 | 4 | Rules written as "case-insensitive", "no flags" from memory of the API | wrong reference rows, fixed after the fuzz | rows cite file and line at the server tag, then the device |
 | 5 | Client support assumed (stage 0 of this project: ".NET also has the names") | wrong for released .NET and for WebdriverIO | client table above; stage 4 checks each call against the released client |
 | 6a | Docs | [README](README.md) as the npm page, [docs/reference.md](docs/reference.md), [docs/results.md](docs/results.md); examples checked against the converter, commands against the packed package in a clean folder | ≈20 min | ≈4 % | Opus 5.5 medium | done 2026-12-20 |
-| 6b | Upstream watch and package | a quarterly workflow (the 7th of January, April, July, October) that opens an issue on a new npm latest of Appium or the driver; `files`, `keywords`, `homepage` in `package.json`; `npm pack` checked | ≈15 min | ≈3 % | Sonnet 5.5 medium | planned |
+| 6b | Upstream watch and package | a quarterly workflow (the 7th of January, April, July, October) that opens an issue on a new npm latest of Appium or the driver; `files`, `keywords`, `homepage` in `package.json`; `npm pack` checked | ≈15 min | ≈3 % | Sonnet 5.5 medium | done 2026-12-20: `upstream-schedule.yml` + `audit/upstream/check.js` (tested on same, new and duplicate cases); `files` cuts the package from 114 files / 748 kB to 12 files / 38 kB; packed archive installed and run in a clean folder; `stage0/` moved to `audit/feasibility/` |
 | 6c | Playground | GitHub Pages page from the library's own modules, parity check on all S cases, link in the README | ≈25 min | ≈5 % | Sonnet 5.5 medium | planned |
 | 6d | Release 1.0.0 | after 6c, so that the npm page has the playground link: version PR (README: badge instead of "Not on npm yet"), tag, `npm publish` by the user, `npx` check in a clean folder, GitHub release | ≈10 min | ≈2 % | Sonnet 5.5 low | planned |
 
@@ -115,11 +115,11 @@ Not proposed: `llm-benchmark` (no model comparison in this plan), third-party pl
 ## Stages
 
 One branch and one PR per stage. "Window" is the share of a 5-hour usage window, derived from the share per hour of
-xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from the stage 0 report, section 7.
+xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from the [feasibility report](audit/feasibility/README.md), section 7.
 
 | # | Stage | Output | Wall time | Window | Model / effort | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Feasibility | [stage0-report.md](stage0-report.md) | — (0 left) | — | Opus 5.5 high | done |
+| 0 | Feasibility | [audit/feasibility/README.md](audit/feasibility/README.md) | — (0 left) | — | Opus 5.5 high | done |
 | 1 | Kickoff and reference | this plan, carry-over; [`reference/`](reference/README.md) rows for class chain, predicate, attribute reads, XPath, each with file and line at server 11.7.14; what changed since 11.5.0 | ≈1.5 h | ≈18 % | Opus 5.5 medium | done |
 | 2 | Edge cases and oracle | [211 S cases](audit/spec/cases.js) (155 exact, 18 close, 38 skip; one skip added in stage 3) and 18 chain facts, all confirmed on the device; `spec:check`; [R list](audit/corpus/r-list.json) frozen: 1610 distinct Android XPaths, 1308 exact, 96 close, 206 skip | ≈2 h | ≈24 % | Opus 5.5 medium | done |
 | 3 | Converter core | [lib/converter.js](lib/converter.js): XPath → exact, close with warnings (and whether findElement is right) or skip with a reason; [offline model](audit/model.js) of both engines with a fuzz; [73 forms](audit/spec/forms.js) confirmed on the device. S 94.8, R 96.3 (against the labels), C 87.4; on S 0 wrong, 0 missed; on R 1 missed | ≈3 h | ≈36 % | **Opus 5.5 high** | done |

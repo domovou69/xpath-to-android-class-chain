@@ -2,8 +2,28 @@
   "name": "xpath-to-android-class-chain",
   "version": "0.0.0",
   "private": true,
-  "description": "XPath to Android class chain converter for Appium (UiAutomator2): in development",
+  "description": "XPath to Android class chain converter for Appium (UiAutomator2): rewrites locators in test code",
   "license": "MIT",
+  "keywords": [
+    "xpath",
+    "android",
+    "class-chain",
+    "android-class-chain",
+    "appium",
+    "uiautomator2",
+    "locator",
+    "locators",
+    "converter",
+    "codemod",
+    "test-automation",
+    "mobile-testing",
+    "selector",
+    "migration"
+  ],
+  "homepage": "https://github.com/domovou69/xpath-to-android-class-chain#readme",
+  "bugs": {
+    "url": "https://github.com/domovou69/xpath-to-android-class-chain/issues"
+  },
   "author": "Mikhail Yesipchuk (https://github.com/domovou69)",
   "repository": {
     "type": "git",
@@ -13,6 +33,10 @@
   "bin": {
     "xpath-to-android-class-chain": "xpath-to-android-class-chain.js"
   },
+  "files": [
+    "lib/",
+    "xpath-to-android-class-chain.js"
+  ],
   "engines": {
     "node": ">=20"
   },

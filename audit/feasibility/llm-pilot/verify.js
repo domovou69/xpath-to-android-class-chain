@@ -16,7 +16,7 @@
 //   skip      the model skipped it
 // `why` names the kind of each difference: TOAST, VIEW (the only XPath-only elements have no class name: the page
 // source calls them android.view.View), ORDER, SET.
-//   node stage0/pilot/verify.js <run> [--resume] [--summary]   → stage0/pilot/scores/<run>-device.json
+//   node audit/feasibility/llm-pilot/verify.js <run> [--resume] [--summary]   → audit/feasibility/llm-pilot/scores/<run>-device.json
 'use strict';
 
 const fs = require('node:fs');

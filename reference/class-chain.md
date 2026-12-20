@@ -54,5 +54,5 @@ element**.
 | Id | Fact | Source | Check | For the converter |
 | --- | --- | --- | --- | --- |
 | CC-20 | The tree is live, with the page source's rules: invisible children are left out, depth is limited by `snapshotMaxDepth` (default 70), window roots are at depth 1 | `AxTreeAccess.java:190-225`, `S/model/settings/SnapshotMaxDepth.java:26` | source | No difference to XPath on a driver-level search (AT-12, AT-13) |
-| CC-21 | Toasts are not in the tree | `AxTreeAccess.java:196-199` (window roots only) | stage 0 | `//android.widget.Toast`: skip |
+| CC-21 | Toasts are not in the tree | `AxTreeAccess.java:196-199` (window roots only) | feasibility run | `//android.widget.Toast`: skip |
 | CC-22 | A search from an element never returns that element. XPath from an element searches a document whose root is that element, so `//T` can return it | `AxTreeAccess.java:107-113`, `S/core/AccessibilityNodeInfoDumper.java:161-169`, `:265-267` | source | `element.findElement(xpath("//T"))` can differ; the scanner cannot always see the receiver |

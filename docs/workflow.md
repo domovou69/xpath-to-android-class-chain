@@ -31,6 +31,16 @@ Target: the **latest npm release** of `appium-uiautomator2-driver` and the serve
 the reference rows cite: the server's `utils/classchain/`, `utils/predicate/`, the attribute reads and the page
 source. It also watches the clients that cannot call the strategy yet: .NET releases and the WebdriverIO prefix list.
 
+How it runs: [upstream-schedule.yml](../.github/workflows/upstream-schedule.yml) on the 7th of January, April, July and
+October (and by hand, a dry run by default). [audit/upstream/check.js](../audit/upstream/check.js) compares the npm
+latest of `appium` and `appium-uiautomator2-driver` with the versions pinned in `package.json`. A newer one opens one
+issue (label `upstream`, the title names the versions, an open issue with the same title is not repeated). The issue
+carries the checklist: the compare link of the server tags the two drivers pin, the driver releases, the .NET and
+WebdriverIO pages. Those two clients are not tracked by state; the driver releases often enough that the checklist
+shows up every quarter. The Sauce Labs image is not watched while it is behind. Locally:
+`DRY_RUN=1 node audit/upstream/check.js` (real registry) or with `LATEST_JSON` and `OPEN_ISSUES_JSON` fixtures, as in
+[test/upstream.test.js](../test/upstream.test.js).
+
 ## 2. Analyse
 
 - New conversions come first: list what the release makes possible that the converter skips. Each is implemented or

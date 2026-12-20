@@ -1,26 +1,27 @@
 # xpath-to-android-class-chain
 
 Rewrites Appium XPath locators in Android tests as UiAutomator2 class chains (`-android class chain`), the call and the
-string together, and leaves alone the ones that have no class chain finding the same elements.
+string together. A locator with no class chain that finds the same elements is left alone, with the reason.
 
-**In development, not on npm yet.** Status: [PLAN.md](PLAN.md).
+**Not on npm yet.** Until 1.0.0 is published, clone the repository and run `node xpath-to-android-class-chain.js` in
+place of `npx xpath-to-android-class-chain`.
+
+## Try it
+
+```sh
+npx xpath-to-android-class-chain ./tests            # shows the changes, writes nothing
+npx xpath-to-android-class-chain ./tests --write    # saves them in place; run it on a clean git tree
+```
 
 ```diff
 - driver.findElement(AppiumBy.xpath("//android.widget.Button[@text='OK']"))
 + driver.findElement(AppiumBy.androidClassChain("**/android.widget.Button[`text == 'OK'`]"))
 ```
 
-## Usage
-
-```
-node xpath-to-android-class-chain.js ./tests            # shows the changes, writes nothing
-node xpath-to-android-class-chain.js ./tests --write    # saves them in place
-```
-
-`--exact` changes only exact locators, `--json` prints the report as JSON. Every locator is reported as:
+Every locator is reported as:
 
 - **exact**: the class chain finds the same elements in the same order;
-- **close**: rewritten too, with a warning that says what can differ;
+- **close**: rewritten too, with a warning that says what can differ (`--exact` leaves these alone);
 - **skip**: left as it is, with the reason.
 
 | Language | What happens | Client |
@@ -30,17 +31,44 @@ node xpath-to-android-class-chain.js ./tests --write    # saves them in place
 | Ruby | rewritten | ruby_lib_core 14.3.0 or newer |
 | C#, JavaScript, TypeScript, data files | reported with the class chain | no client support yet |
 
-Class chain needs appium-uiautomator2-driver 10.1.0 or newer. The project targets the latest Appium and driver:
-[docs/environment.md](docs/environment.md). The calls: [docs/clients.md](docs/clients.md).
+## How well it works
+
+- **0 wrong** among the 1403 different XPaths from 20 public projects that it converts. Each was compared with its class
+  chain on an emulator, on generated screens: the same elements, or the difference its warning names.
+- **87 % converted**: 1437 of the 1645 Android XPaths in those projects, 1333 of them exact.
+- **Speed**: where 60 or more elements match, `findElement` took 11–14 ms instead of 242–329 ms for 6 of 7 locators. For a
+  single match and for `findElements` both are about equally fast; some positional forms are slower.
+
+The numbers, how they were measured and what they do not show: [docs/results.md](docs/results.md).
+
+## Versions
+
+Class chain needs appium-uiautomator2-driver 10.1.0 or newer. Checked with Appium 4.1.0 and driver 10.8.8 on an Android 16
+(API 36) emulator. Other Android versions, other drivers and physical phones were not checked: if a locator behaves
+differently there, please [open an issue](https://github.com/domovou69/xpath-to-android-class-chain/issues).
 
 ## Limits
 
-- **Toasts.** Class chain does not search toasts. A locator with the class `android.widget.Toast` is skipped, but
-  `//*[@text="Saved"]` is converted, and it finds nothing when "Saved" is a toast. The report adds a hint when a name near
-  the locator contains "toast". Keep XPath for such locators.
-- **Locators in constants.** `By ROW = By.xpath(…)` is rewritten without knowing where `ROW` is used: the warning says
-  what differs for `findElements`, but a search from an element (`row.findElement(CELL)`) is not seen.
-- **Web locators.** Point the tool at Android tests. Most web XPaths are skipped, but `//*[@text="…"]` looks the same.
+- **Toasts.** Class chain does not search toasts. `//*[@text="Saved"]` is converted, and finds nothing when "Saved" is a
+  toast. Keep XPath for toasts; the report adds a hint when a name near the locator contains "toast".
+- **Locators in constants.** `By ROW = By.xpath(…)` is rewritten without knowing where `ROW` is used. Check the ones used in
+  a search from an element, such as `row.findElement(CELL)`.
+- **Web locators.** Point the tool at Android tests: `//*[@text="…"]` looks the same in a web test.
+
+## As a library
+
+```js
+const { convert } = require('xpath-to-android-class-chain');
+
+convert('//android.widget.Button[@text="OK"]').locator; // **/android.widget.Button[`text == 'OK'`]
+```
+
+## Documentation
+
+- [Reference](docs/reference.md): flags, the report, what converts to what, the JSON format, the library
+- [Results](docs/results.md): correctness, coverage, speed
+- [Clients](docs/clients.md): which calls are rewritten in each language
+- [Known issues](docs/known-issues.md)
 
 Related: [xpath-to-uiselector](https://github.com/domovou69/xpath-to-uiselector) (the same for `UiSelector`),
 [xpath-to-class-chain](https://github.com/domovou69/xpath-to-class-chain) (iOS).

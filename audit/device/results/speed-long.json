@@ -22,12 +22,12 @@
   "uiautomator2Server": "11.7.14"
  },
  "loads": [
-  1.25,
+  1.45,
   1.2,
-  1.17,
-  1.22,
-  1.46,
-  1.48
+  1.09,
+  1.07,
+  1.06,
+  1.06
  ],
  "screens": {
   "speed-grid": [
@@ -37,12 +37,12 @@
     "outcome": "exact",
     "n": "1/1",
     "findElements": {
-     "xpath": 312,
-     "chain": 242
+     "xpath": 253,
+     "chain": 263
     },
     "findElement": {
-     "xpath": 298,
-     "chain": 296
+     "xpath": 295,
+     "chain": 243
     }
    },
    {
@@ -51,12 +51,12 @@
     "outcome": "close",
     "n": "60/60",
     "findElements": {
-     "xpath": 274,
-     "chain": 296
+     "xpath": 262,
+     "chain": 257
     },
     "findElement": {
-     "xpath": 280,
-     "chain": 11
+     "xpath": 278,
+     "chain": 13
     }
    },
    {
@@ -65,12 +65,12 @@
     "outcome": "close",
     "n": "540/540",
     "findElements": {
-     "xpath": 288,
-     "chain": 249
+     "xpath": 315,
+     "chain": 281
     },
     "findElement": {
-     "xpath": 307,
-     "chain": 11
+     "xpath": 269,
+     "chain": 14
     }
    },
    {
@@ -79,12 +79,12 @@
     "outcome": "close",
     "n": "60/1",
     "findElements": {
-     "xpath": 279,
-     "chain": 294
+     "xpath": 263,
+     "chain": 248
     },
     "findElement": {
-     "xpath": 268,
-     "chain": 248
+     "xpath": 255,
+     "chain": 212
     }
    },
    {
@@ -93,12 +93,12 @@
     "outcome": "exact",
     "n": "60/60",
     "findElements": {
-     "xpath": 290,
-     "chain": 294
+     "xpath": 269,
+     "chain": 267
     },
     "findElement": {
      "xpath": 258,
-     "chain": 12
+     "chain": 11
     }
    },
    {
@@ -107,12 +107,12 @@
     "outcome": "close",
     "n": "9/9",
     "findElements": {
-     "xpath": 276,
-     "chain": 269
+     "xpath": 283,
+     "chain": 261
     },
     "findElement": {
-     "xpath": 296,
-     "chain": 284
+     "xpath": 271,
+     "chain": 251
     }
    },
    {
@@ -121,12 +121,12 @@
     "outcome": "exact",
     "n": "1/1",
     "findElements": {
-     "xpath": 270,
-     "chain": 279
+     "xpath": 267,
+     "chain": 246
     },
     "findElement": {
-     "xpath": 271,
-     "chain": 287
+     "xpath": 279,
+     "chain": 277
     }
    },
    {
@@ -135,12 +135,12 @@
     "outcome": "close",
     "n": "60/60",
     "findElements": {
-     "xpath": 282,
-     "chain": 270
+     "xpath": 304,
+     "chain": 252
     },
     "findElement": {
-     "xpath": 275,
-     "chain": 11
+     "xpath": 293,
+     "chain": 12
     }
    },
    {
@@ -149,12 +149,12 @@
     "outcome": "exact",
     "n": "60/60",
     "findElements": {
-     "xpath": 277,
-     "chain": 284
+     "xpath": 267,
+     "chain": 268
     },
     "findElement": {
-     "xpath": 281,
-     "chain": 12
+     "xpath": 242,
+     "chain": 14
     }
    },
    {
@@ -163,12 +163,12 @@
     "outcome": "close",
     "n": "1/1",
     "findElements": {
-     "xpath": 283,
-     "chain": 269
+     "xpath": 270,
+     "chain": 280
     },
     "findElement": {
-     "xpath": 294,
-     "chain": 264
+     "xpath": 258,
+     "chain": 252
     }
    },
    {
@@ -177,12 +177,12 @@
     "outcome": "close",
     "n": "1/1",
     "findElements": {
-     "xpath": 294,
-     "chain": 275
+     "xpath": 286,
+     "chain": 261
     },
     "findElement": {
-     "xpath": 279,
-     "chain": 274
+     "xpath": 276,
+     "chain": 246
     }
    }
   ],
@@ -193,12 +193,12 @@
     "outcome": "exact",
     "n": "1/1",
     "findElements": {
-     "xpath": 297,
-     "chain": 288
+     "xpath": 314,
+     "chain": 312
     },
     "findElement": {
-     "xpath": 295,
-     "chain": 293
+     "xpath": 312,
+     "chain": 296
     }
    },
    {
@@ -207,12 +207,12 @@
     "outcome": "close",
     "n": "400/400",
     "findElements": {
-     "xpath": 325,
-     "chain": 308
+     "xpath": 347,
+     "chain": 321
     },
     "findElement": {
-     "xpath": 310,
-     "chain": 12
+     "xpath": 329,
+     "chain": 13
     }
    },
    {
@@ -221,12 +221,12 @@
     "outcome": "close",
     "n": "1/1",
     "findElements": {
-     "xpath": 291,
-     "chain": 285
+     "xpath": 293,
+     "chain": 305
     },
     "findElement": {
-     "xpath": 286,
-     "chain": 288
+     "xpath": 295,
+     "chain": 295
     }
    },
    {
@@ -235,12 +235,12 @@
     "outcome": "exact",
     "n": "1/1",
     "findElements": {
-     "xpath": 285,
-     "chain": 346
+     "xpath": 306,
+     "chain": 358
     },
     "findElement": {
-     "xpath": 291,
-     "chain": 287
+     "xpath": 319,
+     "chain": 286
     }
    },
    {
@@ -249,12 +249,12 @@
     "outcome": "exact",
     "n": "1/1",
     "findElements": {
-     "xpath": 290,
-     "chain": 352
+     "xpath": 328,
+     "chain": 358
     },
     "findElement": {
-     "xpath": 286,
-     "chain": 312
+     "xpath": 296,
+     "chain": 290
     }
    },
    {
@@ -263,12 +263,12 @@
     "outcome": "exact",
     "n": "1/1",
     "findElements": {
-     "xpath": 292,
-     "chain": 373
+     "xpath": 303,
+     "chain": 395
     },
     "findElement": {
-     "xpath": 292,
-     "chain": 280
+     "xpath": 278,
+     "chain": 287
     }
    }
   ]

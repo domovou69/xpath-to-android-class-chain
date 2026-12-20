@@ -182,8 +182,8 @@ function change(root, rnd) {
 }
 
 const top = n => { while (n.p && !n.p.hierarchy) n = n.p; return n; };
-// the app's own window: nodes of the path that stand for it are not part of the screen
-function content(n) { let r = top(n), depth = 0; for (; r.p?.hierarchy && depth < 4; depth++) r = r.k[0]; return r; }
+// the app's own window: the four nodes of the path that stand for it (WINDOW) are not part of the screen
+function content(n) { let r = top(n); if (r.p?.hierarchy) for (let i = 0; i < 4; i++) r = r.k[0]; return r; }
 
 function witness(ast, rnd, absolute) {
   for (let i = 0; ; i++) {
@@ -205,12 +205,12 @@ function cell(it, rnd) {
 }
 
 // each item on `rounds` screens with other items, a path from the window root alone on its screens
-function witnessScreens(items, { seed = 'witness-1', rounds = 3, per = 6 } = {}) {
+function witnessScreens(items, { seed = 'witness-1', rounds = 3, per = 6, prefix = 'w' } = {}) {
   const out = [], failed = [], ok = [];
   for (const it of items) {
     try { witness(parseXPath(it.xpath), rng(seed, it.key), false); ok.push(it); } catch (e) { if (!(e instanceof Cannot)) throw e; failed.push({ key: it.key, reason: e.message }); }
   }
-  const add = (list, root) => { const sc = { name: `w${out.length}`, root: finalize(root, true) }; if (!fitsScreen(sc)) return false; out.push({ screen: sc, items: list.map(i => i.key) }); return true; };
+  const add = (list, root) => { const sc = { name: `${prefix}${out.length}`, root: finalize(root, true) }; if (!fitsScreen(sc)) return false; out.push({ screen: sc, items: list.map(i => i.key) }); return true; };
   // a screen of one item: other random choices until it fits
   const alone = (it, r, make) => {
     for (let i = 0; i < 60; i++) if (add([it], make(rng(seed, it.key, r, 'alone', i)))) return;

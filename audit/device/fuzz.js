@@ -3,7 +3,7 @@
 // lists compared by fingerprint and order, findElement by class chain compared with the first XPath match.
 //   random    five screens per batch (fuzz-screens.js); every XPath of the batch runs on all five
 //   matrix    each XPath on the screen that holds its own matrix cell: every condition broken in every way
-//   witness   the XPaths the two above cannot build (witness.js)
+//   witness   the XPaths the two above cannot build, or build without a match (witness.js)
 // Wrong is what judge() of audit/model.js says: any difference of an exact form, and one of a close form that its
 // warning does not cover. An XPath that finds nothing on every screen proves nothing: `vacuous`.
 //   node audit/device/fuzz.js [--resume] [--plan] [--summary] [--screens b0s0,w3]   → audit/device/results/fuzz.json
@@ -22,6 +22,11 @@ const { judge } = require('../model');
 const OUT = path.join(__dirname, 'results', 'fuzz.json');
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const args = process.argv.slice(2);
+
+// Shapes that fuzz-screens.js builds, but seldom or never so that they match: a step after (…)[n] (the n-th element has
+// to hold it) and @index on a child step (the element gets a box of its own, so it is no longer a child). They get
+// witness screens as well.
+const LOOSE = /\)\[\d+\]\/|[^/]\/[^/]*@index\b/;
 
 function plan() {
   const items = currentItems(e => {
@@ -50,7 +55,8 @@ function plan() {
     Object.assign(it, { xpath, locator: r.locator });
   }
   const w = witnessScreens([...left].map(k => byKey.get(k)));
-  return { items, byKey, screens: [...screens, ...w.screens], failed: w.failed };
+  const x = witnessScreens(items.filter(i => !left.has(i.key) && LOOSE.test(i.xpath)), { prefix: 'x' });
+  return { items, byKey, screens: [...screens, ...w.screens, ...x.screens], failed: [...w.failed, ...x.failed] };
 }
 
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0, 12);

@@ -8,6 +8,8 @@ place of `npx xpath-to-android-class-chain`.
 
 ## Try it
 
+**Online:** [the playground](https://domovou69.github.io/xpath-to-android-class-chain/) converts a pasted XPath in the browser ([how it works](docs/playground.md)).
+
 ```sh
 npx xpath-to-android-class-chain ./tests            # shows the changes, writes nothing
 npx xpath-to-android-class-chain ./tests --write    # saves them in place; run it on a clean git tree
@@ -68,6 +70,7 @@ convert('//android.widget.Button[@text="OK"]').locator; // **/android.widget.But
 - [Reference](docs/reference.md): flags, the report, what converts to what, the JSON format, the library
 - [Results](docs/results.md): correctness, coverage, speed
 - [Clients](docs/clients.md): which calls are rewritten in each language
+- [Playground](docs/playground.md): the online page, how it is built and checked
 - [Known issues](docs/known-issues.md)
 
 Related: [xpath-to-uiselector](https://github.com/domovou69/xpath-to-uiselector) (the same for `UiSelector`),

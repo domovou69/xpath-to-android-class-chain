@@ -23,6 +23,7 @@ Problems that were found and deliberately not fixed, by priority. A row leaves t
 | P3 | The judge does not check that a close warning names the order | `judge()` in `audit/model.js` accepts another order for every close form, also when its warning is about something else. All 22 ORDER runs of the R fuzz have an order warning | no | With a change to `judge()` |
 | P3 | A changed warning keeps its old fuzz runs | `fuzz.js` runs a pair again when the XPath, locator, screen, outcome or `findElement` changes, not when only a warning is removed or reworded | no | With a change to `fuzz.js` |
 | P3 | One newly converted XPath rebuilds all random screens | The batches of `fuzz-screens.js` depend on the whole set of XPaths, so `--resume` runs nearly everything again (about 70 min) | – | Before a rule that converts more of R |
+| P3 | Playground reads one XPath per line | An XPath with a line break inside a string literal (`[@text="Line 1\nLine 2"]`) is split into two lines on the page and both parts are skipped; the library and the scanner are not affected | no: 1 of the 211 S cases (G08) | Not planned; with a change to `site/playground.js` |
 
 ## Possible new conversions
 

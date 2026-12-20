@@ -32,7 +32,7 @@ const median = a => { const b = [...a].sort((x, y) => x - y); return b.length % 
 (async () => {
   const host = requirePower(), s = await Session.open(), all = {};
   const doc = { date: new Date().toISOString().slice(0, 10), passes: PASSES, host, device: device(), stack: stack(s), loads: [], screens: {} };
-  const first = async (using, value) => { const t0 = performance.now(); await wd('POST', s.url('/element'), { using, value }).catch(() => {}); return performance.now() - t0; };
+  const first = async (using, value) => { const t0 = performance.now(); await wd('POST', s.url('/element'), { using, value }); return performance.now() - t0; };
   try {
     for (let p = 0; p < PASSES; p++) for (const sc of SCREENS) {
       for (let i = 0; i < 60 && parseFloat(adb('shell', 'cat', '/proc/loadavg')) >= 1.5; i++) await sleep(5000);

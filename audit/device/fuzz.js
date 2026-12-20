@@ -97,7 +97,7 @@ function summarize(doc, { items, failed }) {
   for (const it of items) {
     const rows = runs.get(it.key) || [], wrong = rows.filter(r => r.why);
     const verdict = !rows.length ? 'not run' : wrong.length ? 'wrong' : rows.some(r => parseInt(r.n, 10)) ? 'confirmed' : 'vacuous';
-    doc.items[it.key] = { ids: it.ids, outcome: it.outcome, verdict, locator: it.raw };
+    doc.items[it.key] = { ids: it.ids, outcome: it.outcome, ...(it.outcome === 'close' ? { findElement: it.findElement } : {}), verdict, locator: it.raw };
     v[`${it.outcome} ${verdict}`] = (v[`${it.outcome} ${verdict}`] || 0) + 1;
     if (verdict !== 'confirmed') bad.push(`${verdict} ${it.key} ${wrong.map(r => `${r.screen} ${r.n}: ${r.why}`).slice(0, 2).join('; ')}\n    ${it.xpath}\n    ${it.locator}`);
   }
@@ -112,11 +112,12 @@ function summarize(doc, { items, failed }) {
   const doc = keep ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { runs: {} };
   const save = () => { const r = summarize(doc, p); fs.writeFileSync(OUT, JSON.stringify({ ...doc, runs: undefined, items: undefined }, null, 1).slice(0, -2) + ['items', 'runs'].map(k => `,\n "${k}": {\n${Object.entries(doc[k]).map(([a, b]) => `${JSON.stringify(a)}: ${JSON.stringify(b)}`).join(',\n')}\n }`).join('') + '\n}\n'); return r; };
   const report = () => { const { bad } = save(); console.log(doc.totals); for (const b of bad.slice(0, 40)) console.log(b); process.exitCode = bad.length ? 1 : 0; };
-  // a changed screen, XPath or locator is run again; what is no longer planned goes away
+  // a changed screen, XPath, locator or outcome is run again; what is no longer planned goes away
   const ran = (it, text) => hash([it.xpath, it.locator, text].join(' ⇒ '));
   const planned = new Map();
   for (const sc of p.screens) { sc.text = JSON.stringify(sc.screen); for (const k of sc.items) planned.set(`${k}|${sc.screen.name}`, ran(p.byKey.get(k), sc.text)); }
-  for (const [k, r] of Object.entries(doc.runs)) if (planned.get(k) !== r.ran) delete doc.runs[k];
+  const claims = k => { const was = doc.items?.[k], it = p.byKey.get(k); return !was || (was.outcome === it.outcome && (it.outcome === 'exact' || was.findElement === it.findElement)); };
+  for (const [k, r] of Object.entries(doc.runs)) if (planned.get(k) !== r.ran || !claims(k.split('|')[0])) delete doc.runs[k];
   if (args.includes('--summary')) { report(); return; }
 
   const host = requirePower(), only = args.includes('--screens') ? args[args.indexOf('--screens') + 1].split(',') : null;

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The scores of PLAN.md (v2): correct 1, close 0.5, wrong -1, invalid -1, missed 0, over the cases with an exact or
-// close form. Wrong and invalid are what the device says: S from the stored runs; R is run on the device in stage 5, until
-// then it has no wrong count and the labels of the frozen list are only compared.
+// close form. Wrong and invalid are what the device says: S from the stored runs, R from the verdicts of the device fuzz
+// (device/fuzz.js). A converted R locator without a current verdict is an error: notRunR, no R score, exit code 1. The
+// labels of the frozen list are only compared.
 //   node audit/score.js [--list]     --list: every R locator whose outcome differs from its label
 'use strict';
 
@@ -11,6 +12,7 @@ const { CASES, K_CASES } = require('./spec/cases');
 const { decodeEntry } = require('./corpus/decode');
 const corpus = require('./corpus/android-locators.json');
 const list = require('./corpus/r-list.json');
+const fuzz = require('./device/results/fuzz.json');
 const runs = [require('./device/results/s.json'), require('./device/results/forms.json')].flatMap(d => Object.entries(d.runs));
 
 const CREDIT = { exact: 1, close: 0.5, skip: 0, wrong: -1 };
@@ -31,6 +33,15 @@ function onDevice(c, r) {
   return ran.some(v => isWrong(r, v, c.toast)) ? 'wrong' : r.outcome;
 }
 
+// A conversion of R against its item in results/fuzz.json: 'skip' | 'wrong' | the outcome | { not: why it proves nothing }
+function onFuzz(item, r) {
+  if (r.outcome === 'skip') return 'skip';
+  if (!item) return { not: 'not in fuzz.json' };
+  if (item.locator !== r.locator) return { not: 'the locator changed' };
+  if (item.outcome !== r.outcome || (r.outcome === 'close' && item.findElement !== r.findElement)) return { not: 'the outcome changed' };
+  return item.verdict === 'wrong' ? 'wrong' : item.verdict === 'confirmed' ? r.outcome : { not: item.verdict };
+}
+
 function score() {
   const s = { credit: 0, of: 0, wrong: [], missed: [], notRun: [] };
   for (const c of [...CASES, ...K_CASES]) {
@@ -44,28 +55,35 @@ function score() {
   }
   const entries = new Map(corpus.map(e => [e.id, e]));
   const run = e => { const d = decodeEntry(e); return d ? convert(d.value, { placeholders: d.placeholders }) : { outcome: 'skip', reason: 'the literal is not read' }; };
-  const R = { credit: 0, of: 0, missed: [], differ: [] };
+  const items = new Map(Object.values(fuzz.items).flatMap(i => i.ids.map(id => [id, i])));
+  const R = { credit: 0, of: 0, wrong: [], missed: [], notRun: [], differ: [] };
   for (const row of list) {
-    const r = run(entries.get(row.id));
+    const r = run(entries.get(row.id)), got = onFuzz(items.get(row.id), r);
+    if (got.not) R.notRun.push(`${row.id}: ${got.not}`);
+    if (got === 'wrong') R.wrong.push(row.id);
     if (r.outcome !== row.best) R.differ.push({ id: row.id, label: row.best, outcome: r.outcome, why: r.reason || r.warnings.join('; ') || '', xpath: row.xpath });
     if (row.best === 'skip') continue;
     R.of++;
-    R.credit += CREDIT[r.outcome];
+    R.credit += CREDIT[got] ?? 0;
     if (r.outcome === 'skip') R.missed.push(row.id);
   }
   const all = corpus.filter(e => ['xpath', 'xpath-dynamic'].includes(e.kind)).map(run);
   const n = o => all.filter(r => r.outcome === o).length;
   return {
     S: round(100 * s.credit / s.of), wrongS: s.wrong, missedS: s.missed, notRunS: s.notRun,
-    R: round(100 * R.credit / R.of), missedR: R.missed, differ: R.differ,
+    R: R.notRun.length ? null : round(100 * R.credit / R.of), wrongR: R.wrong, missedR: R.missed, notRunR: R.notRun, differ: R.differ,
     C: round(100 * (n('exact') + n('close')) / all.length), literals: { all: all.length, exact: n('exact'), close: n('close'), skip: n('skip') },
   };
 }
 
-module.exports = { score, startOf, isWrong };
+module.exports = { score, startOf, isWrong, onFuzz };
 if (require.main === module) {
-  const { differ, ...t } = score();
+  const { differ, notRunR, ...t } = score();
   console.log(t);
+  if (notRunR.length) {
+    console.error(`R has no score: ${notRunR.length} converted locators without a current device verdict (${notRunR.slice(0, 5).join('; ')}). Run: node audit/device/fuzz.js --resume`);
+    process.exitCode = 1;
+  }
   console.log(`${differ.length} R locators differ from their label`);
   if (process.argv.includes('--list')) for (const d of differ) console.log(`${d.id} ${d.label} → ${d.outcome} ${d.why}\n    ${d.xpath}`);
 }

@@ -35,3 +35,14 @@ test('the score counts a difference that a close warning does not cover as wrong
   assert.strictEqual(isWrong(close, { outcome: 'SET', xpath: [], chain: ['c'] }), true);
   assert.strictEqual(isWrong(close, { outcome: 'SET', xpath: ['a', 'b'], chain: ['a'] }), true);
 });
+
+test('the R score takes wrong from the device; a missing or outdated verdict is not a pass', () => {
+  const { onFuzz } = require('../audit/score');
+  const exact = { outcome: 'exact', locator: '**/a.A', findElement: true }, close = { outcome: 'close', locator: '**/a.A', findElement: true };
+  const item = (verdict, x = {}) => ({ outcome: 'exact', locator: '**/a.A', verdict, ...x });
+  assert.strictEqual(onFuzz(item('confirmed'), exact), 'exact');
+  assert.strictEqual(onFuzz(item('wrong'), exact), 'wrong');
+  assert.strictEqual(onFuzz(undefined, { outcome: 'skip' }), 'skip');
+  for (const [i, r] of [[undefined, exact], [item('confirmed', { locator: '**/a.B' }), exact], [item('confirmed'), close],
+    [item('confirmed', { outcome: 'close', findElement: false }), close], [item('not run'), exact], [item('vacuous'), exact]]) assert.ok(onFuzz(i, r).not);
+});

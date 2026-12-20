@@ -54,7 +54,7 @@ source. It also watches the clients that cannot call the strategy yet: .NET rele
 | Scanner over the corpus projects (`audit/corpus/fetch.js <folder>`, then `audit/scan-corpus.js <folder> --save`) | every scanner change | how many locators change, and that no file is damaged: it parses as before and a second run changes nothing |
 | Forms (`node audit/device/run.js --forms`) | every new or changed chain form | the chains the converter writes, where they differ from the S cases, are right on the device |
 | S cases (`npm run spec:device`) | after a stack or converter change | XPath and class chain return the same elements in the same order on the trap screens |
-| R fuzz *(stage 5)* | the same run | the same for every converted real-world XPath |
+| R fuzz (`node audit/device/fuzz.js --resume`, then `--summary`) | when `audit/score.js` gives no R score; a changed set of converted XPaths rebuilds the screens, about 70 min | the same for every converted real-world XPath |
 | Mutants *(stage 5)* | the same run | the screens can tell a wrong class chain from a right one |
 
 ## 4. Review

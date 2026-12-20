@@ -53,7 +53,7 @@ test('a long path from the window root is left out, it does not stop the screen 
 
 test('edge-case screens have distinct names', () => {
   const names = SCREENS.map(s => s.name);
-  assert.deepStrictEqual(names, ['attrs', 'tree', 'deep', 'windows', 'nest', 'traps', 'forms', 'nested', 'tree14', 'tree133']);
+  assert.deepStrictEqual(names, ['attrs', 'tree', 'deep', 'windows', 'nest', 'traps', 'forms', 'nested', 'tree14', 'tree133', 'twins', 'kin', 'cover', 'order', 'bare']);
 });
 
 test('no script reads a neighbouring checkout or a home folder path', () => {

@@ -175,17 +175,20 @@ function stepMutants(step, last) {
   return out;
 }
 
-// → [{ kind, chain }], no chain twice, never the chain itself
+// → [{ kind, step, as, chain }], no chain twice, never the chain itself; `as` is what the step with that number became
 function mutate(chain) {
   const steps = parseChain(chain), seen = new Set([chain]), out = [];
   for (const [i, step] of steps.entries()) for (const m of stepMutants(step, i === steps.length - 1)) {
     const text = writeChain([...steps.slice(0, i), ...m.steps, ...steps.slice(i + 1)]);
-    if (!seen.has(text)) { seen.add(text); out.push({ kind: m.kind, chain: text }); }
+    if (!seen.has(text)) { seen.add(text); out.push({ kind: m.kind, step: i + 1, as: writeChain(m.steps), chain: text }); }
   }
   return out;
 }
 
 // ---- the plan: every mutant on every screen of its case
+
+// the short name of a mutant in survivors.js: case, step number, what the step became
+const nameOf = m => `${m.id} ${m.step} ${m.as.replace(/android\.(?:widget|view)\./g, '')}`;
 
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0, 12);
 
@@ -236,4 +239,4 @@ function verdictOf(mutant, runs = {}) {
   return missing.length ? { verdict: 'not run', missing } : { verdict: 'survived' };
 }
 
-module.exports = { parseChain, writeChain, parsePredicate, mutate, planMutants, killedByCount, judgeMutant, verdictOf, claim };
+module.exports = { parseChain, writeChain, parsePredicate, mutate, planMutants, nameOf, killedByCount, judgeMutant, verdictOf, claim };

@@ -55,7 +55,7 @@ source. It also watches the clients that cannot call the strategy yet: .NET rele
 | Forms (`node audit/device/run.js --forms`) | every new or changed chain form | the chains the converter writes, where they differ from the S cases, are right on the device |
 | S cases (`npm run spec:device`) | after a stack or converter change | XPath and class chain return the same elements in the same order on the trap screens |
 | R fuzz (`node audit/device/fuzz.js --resume`, then `--summary`) | when `audit/score.js` gives no R score; a changed set of converted XPaths rebuilds the screens, about 70 min | the same for every converted real-world XPath |
-| Mutants (`node audit/device/run.js --mutants`; `--plan` for the size, `--resume`, `--summary`) | after a change of the S cases or screens | the screens can tell a wrong class chain from a right one |
+| Mutants (`node audit/device/run.js --mutants`; `--plan` for the size, `--resume`, `--summary`) | after a change of the S cases or screens | the screens can tell a wrong class chain from a right one; a mutant that survives gets a trap in `audit/device/screens.js` or a reason in `audit/device/survivors.js` |
 
 ## 4. Review
 

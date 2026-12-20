@@ -3,8 +3,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseChain, writeChain, mutate, planMutants, judgeMutant, verdictOf } = require('../audit/device/mutants');
-const { mutantsOfCase } = require('../audit/device/run');
+const { parseChain, writeChain, mutate, planMutants, nameOf, judgeMutant, verdictOf } = require('../audit/device/mutants');
+const { REASONS, GROUPS } = require('../audit/device/survivors');
+const { SCREENS, K_SCREENS } = require('../audit/device/screens');
+const { mutantsOfCase, summarizeMutants } = require('../audit/device/run');
 const { CASES, K_CASES } = require('../audit/spec/cases');
 
 const converted = [...CASES, ...K_CASES].filter(c => c.chain);
@@ -106,4 +108,25 @@ test('a case on a screen: kills count only while the right chain still agrees wi
   const log = console.log; console.log = () => {};
   try { assert.deepStrictEqual(await mutantsOfCase(device({ ...table, '**/*': ['z'] }), exact, keys, k => k), {}); } finally { console.log = log; }
   assert.deepStrictEqual(await mutantsOfCase(device({ ...table, '//x': { error: 'fetch failed' } }), exact, keys, k => k), {});
+});
+
+test('the stored run is up to date: every mutant is killed or has a reason, and no reason is for a killed one', () => {
+  const plan = planMutants([...SCREENS.map(screen => ({ screen, cases: CASES })), ...K_SCREENS.map(screen => ({ screen, cases: K_CASES }))]);
+  const names = [...plan.mutants.values()].map(nameOf);
+  assert.strictEqual(new Set(names).size, names.length, 'two mutants with one name');
+  assert.strictEqual(REASONS.size, Object.values(GROUPS).join('\n').split('\n').filter(Boolean).length, 'a survivor is listed twice');
+  assert.deepStrictEqual([...REASONS.keys()].filter(n => !names.includes(n)), [], 'a reason for a mutant that does not exist');
+  const { runs } = require('../audit/device/results/mutants.json');
+  assert.deepStrictEqual(summarizeMutants({ runs }, plan), []);
+});
+
+test('a survivor without a reason and a reason for a killed mutant are reported', () => {
+  const m = (id, step, as) => ({ id, step, as, kind: 'class', key: `${id} ⇒ ${as}`, screens: { s: 'h' } });
+  const a = m('A13', 1, '**/android.widget.Button'), b = m('T1', 1, '**/*'), plan = { mutants: new Map([a, b].map(x => [x.key, x])) };
+  const run = killed => ({ s: { killed, n: '1/1', ran: 'h' } });
+  const doc = { runs: { [a.key]: run(null), [b.key]: run(null) } };
+  assert.deepStrictEqual(summarizeMutants(doc, plan), ['survived: T1 1 **/*']);
+  assert.deepStrictEqual(doc.totals, { explained: 1, survived: 1 });
+  assert.deepStrictEqual(summarizeMutants({ runs: { [a.key]: run('another number of elements'), [b.key]: run('x') } }, plan), ['has a reason in survivors.js but s kills it: A13 1 **/Button']);
+  assert.deepStrictEqual(summarizeMutants({ runs: {} }, plan), ['not run: A13 1 **/Button', 'not run: T1 1 **/*']);
 });

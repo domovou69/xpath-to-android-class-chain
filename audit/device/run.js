@@ -13,7 +13,8 @@
 //
 // --mutants: the wrong class chains of mutants.js instead of the right ones. A mutant is killed when on some screen it
 // returns what the XPath does not (for a close case: what the warning does not cover) or the server refuses it; after
-// that it runs nowhere else. A lost session or connection kills nothing: the mutant is `not run`, --resume tries again.
+// that it runs nowhere else. A survivor needs a reason in survivors.js (`explained`), otherwise the run fails. A lost
+// session or connection kills nothing: the mutant is `not run`, --resume tries again.
 //   node audit/device/run.js --mutants [--plan] [--resume] [--only A01] [--screens attrs] [--summary]
 //   → audit/device/results/mutants.json
 'use strict';
@@ -21,10 +22,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { wd, CC, FINGERPRINT, Session, launch, requirePower, device, stack, sleep } = require('./wd');
-const { SCREENS, COMPOSE } = require('./screens');
+const { SCREENS, K_SCREENS } = require('./screens');
 const spec = require('../spec/cases');
 const forms = require('../spec/forms');
-const { planMutants, killedByCount, judgeMutant, verdictOf } = require('./mutants');
+const { planMutants, nameOf, killedByCount, judgeMutant, verdictOf } = require('./mutants');
+const { REASONS } = require('./survivors');
 
 const args = process.argv.slice(2);
 const FORMS = args.includes('--forms');
@@ -147,10 +149,13 @@ function summarizeMutants(doc, plan) {
   doc.verdicts = {};
   for (const m of plan.mutants.values()) {
     const v = verdictOf(m, doc.runs[m.key]);
+    const name = nameOf(m), reason = REASONS.get(name);
+    if (v.verdict === 'survived' && reason) Object.assign(v, { verdict: 'explained', why: reason });
     doc.verdicts[m.key] = { id: m.id, kind: m.kind, ...v };
     totals[v.verdict] = (totals[v.verdict] || 0) + 1;
     kinds[m.kind] = { ...kinds[m.kind], [v.verdict]: (kinds[m.kind]?.[v.verdict] || 0) + 1 };
-    if (v.verdict === 'survived') open.push(`${m.kind} ${m.key}`);
+    if (['survived', 'not run'].includes(v.verdict)) open.push(`${v.verdict}: ${name}`);
+    if (v.verdict === 'killed' && reason) open.push(`has a reason in survivors.js but ${v.by} kills it: ${name}`);
   }
   Object.assign(doc, { totals, kinds });
   return open;
@@ -158,7 +163,7 @@ function summarizeMutants(doc, plan) {
 
 async function runMutants() {
   if (FORMS) throw new Error('--mutants works on the S cases, not on --forms');
-  const plan = planMutants([...[...SCREENS].sort((a, b) => rank(a) - rank(b)).map(screen => ({ screen, cases: CASES })), { screen: COMPOSE, cases: K_CASES }]);
+  const plan = planMutants([...[...SCREENS].sort((a, b) => rank(a) - rank(b)).map(screen => ({ screen, cases: CASES })), ...K_SCREENS.map(screen => ({ screen, cases: K_CASES }))]);
   const min = n => Math.round(n / PAIRS_PER_MIN);
   if (args.includes('--plan')) {
     const kinds = {}; for (const m of plan.mutants.values()) kinds[m.kind] = (kinds[m.kind] || 0) + 1;
@@ -186,7 +191,7 @@ async function runMutants() {
     console.log(doc.totals, doc.kinds);
     for (const o of open.slice(0, 60)) console.log(o);
     if (open.length > 60) console.log(`… ${open.length - 60} more in ${path.relative(process.cwd(), MUTANTS_OUT)}`);
-    process.exitCode = doc.totals.killed === plan.mutants.size ? 0 : 1;
+    process.exitCode = open.length ? 1 : 0;
   };
   if (args.includes('--summary')) { report(); return; }
 
@@ -287,9 +292,9 @@ else (async () => {
   Object.assign(doc, { date: new Date().toISOString().slice(0, 10), host, device: device(), stack: stack(s) });
   const t0 = Date.now();
   try {
-    for (const sc of [...SCREENS, COMPOSE]) {
+    for (const sc of [...SCREENS, ...K_SCREENS]) {
       if (onScreens && !onScreens.includes(sc.name)) continue;
-      const wanted = (sc === COMPOSE ? K_CASES : CASES).filter(c => (only ? only.includes(c.id) : true));
+      const wanted = (K_SCREENS.includes(sc) ? K_CASES : CASES).filter(c => (only ? only.includes(c.id) : true));
       const todo = wanted.filter(c => onScreens || only || doc.runs[`${c.id}|${sc.name}`]?.ran !== what(c));
       const facts = sc.name === 'attrs' && !only ? [...REJECTED, ...FACTS] : [];
       if (!todo.length) continue;

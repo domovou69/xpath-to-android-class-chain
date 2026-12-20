@@ -4345,10 +4345,2448 @@
    "n": "1/1",
    "first": true,
    "ran": "//android.view.View[@resource-id=\"item\"][3] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`]/<*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2]/>*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2]/<*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][-1]/>*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2] ⇒ "
+  },
+  "W-A19|twins": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//*[@class=\"com.example.app.Outer$Inner\"] ⇒ **/*[`class == 'com.example.app.Outer$Inner'`] ⇒ "
+  },
+  "W-A23|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@class=\"android.view.View\"] ⇒ **/*[`class == 'android.view.View'`] ⇒ "
+  },
+  "W-D06|twins": {
+   "outcome": "EQUAL",
+   "n": "159/159",
+   "first": true,
+   "ran": "//*[not(contains(@content-desc,\"menu\"))] ⇒ **/*[`NOT content-desc CONTAINS 'menu'`] ⇒ "
+  },
+  "W-X05|twins": {
+   "outcome": "EQUAL",
+   "n": "3/3",
+   "first": true,
+   "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
+  },
+  "W01|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W02|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/android.widget.FrameLayout ⇒ "
+  },
+  "W03|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.view.ViewGroup//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/**/android.view.ViewGroup ⇒ "
+  },
+  "W04|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W05|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView/android.widget.LinearLayout//android.widget.TextView[@text=\"Item\"] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Item'`] ⇒ "
+  },
+  "W06|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W07|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/android.view.ViewGroup/**/android.widget.FrameLayout ⇒ "
+  },
+  "W08|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/android.widget.FrameLayout ⇒ "
+  },
+  "W09|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.ViewGroup//android.widget.FrameLayout/android.widget.LinearLayout[2] ⇒ **/android.view.ViewGroup/**/android.widget.FrameLayout/**/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W10|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/../android.widget.TextView ⇒ **/android.widget.LinearLayout/**/android.widget.TextView/../android.widget.TextView[`text == 'Name'`]/../android.widget.TextView ⇒ "
+  },
+  "W11|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/.. ⇒ **/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Name'`]/.. ⇒ "
+  },
+  "W12|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.widget.FrameLayout//android.view.ViewGroup ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W13|twins": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W14|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[3]/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[2]/>android.widget.LinearLayout[2]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[2]/android.widget.LinearLayout ⇒ "
+  },
+  "W15|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W16|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[2] ⇒ **/android.widget.TextView/<android.widget.TextView[-1]/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W17|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout/android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W18|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W19|twins": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]//android.widget.TextView ⇒ **/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/**/android.widget.TextView ⇒ "
+  },
+  "W20|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/.. ⇒ **/*/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/.. ⇒ "
+  },
+  "W21|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[2]/following-sibling::android.view.ViewGroup[1] ⇒ **/android.view.ViewGroup/<android.widget.LinearLayout[1]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W22|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.ViewGroup/ancestor::android.widget.FrameLayout/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`][$class == 'android.view.ViewGroup'$]/android.widget.LinearLayout ⇒ "
+  },
+  "W23|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]//android.widget.Button ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/**/android.widget.Button ⇒ "
+  },
+  "W24|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]/android.widget.TextView[2] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W25|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView/ancestor::android.widget.LinearLayout[last()] ⇒ **/android.widget.TextView/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W26|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/<android.widget.LinearLayout[1]/>android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ "
+  },
+  "W27|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup/following-sibling::android.view.ViewGroup ⇒ **/android.view.ViewGroup/<android.view.ViewGroup/<android.widget.LinearLayout[-1]/>android.view.ViewGroup/>android.view.ViewGroup ⇒ "
+  },
+  "W28|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Name\"]/parent::*/following-sibling::*[1] ⇒ **/*/<*/android.widget.TextView[`text == 'Name'`]/../>*[1] ⇒ "
+  },
+  "W29|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.ListView/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/<android.widget.ListView[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.ListView/>android.widget.LinearLayout ⇒ "
+  },
+  "W30|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Name\"]/../preceding-sibling::android.widget.TextView ⇒ **/android.widget.TextView/>*/android.widget.TextView[`text == 'Name'`]/../<android.widget.TextView[-1] ⇒ "
+  },
+  "W31|twins": {
+   "outcome": "EQUAL",
+   "n": "74/74",
+   "first": true,
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.TextView ⇒ "
+  },
+  "W32|twins": {
+   "outcome": "EQUAL",
+   "n": "22/22",
+   "first": true,
+   "ran": "(//android.widget.LinearLayout)[3]/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout[3]/>android.widget.LinearLayout ⇒ "
+  },
+  "W33|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.TextView[@text=\"Item\"])[last()]/preceding-sibling::* ⇒ **/android.widget.TextView[`text == 'Item'`][-1]/<*[-1] ⇒ "
+  },
+  "W34|twins": {
+   "outcome": "SET",
+   "n": "3/1",
+   "xpath": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]",
+    "android.widget.LinearLayout||||[0,63][1080,2274]",
+    "android.widget.LinearLayout||||[0,63][1080,159]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "first": true,
+   "ran": "(//android.widget.Button)[2]/ancestor::android.widget.LinearLayout ⇒ **/android.widget.Button[2]/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W35|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.LinearLayout[2] ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W36|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.TextView[@text=\"Name\"])[1]/..//android.widget.TextView ⇒ **/android.widget.TextView[`text == 'Name'`][1]/../**/android.widget.TextView ⇒ "
+  },
+  "W37|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.LinearLayout)[2]/descendant::android.widget.TextView[3] ⇒ **/android.widget.LinearLayout[2]/**/android.widget.TextView[3] ⇒ "
+  },
+  "W38|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.Button | //android.widget.TextView)[4] ⇒ **/*[`class IN {'android.widget.Button', 'android.widget.TextView'}`][4] ⇒ "
+  },
+  "W39|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout/android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.Button/../.. ⇒ "
+  },
+  "W40|twins": {
+   "outcome": "EQUAL",
+   "n": "25/25",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[.//*] ⇒ **/android.widget.LinearLayout/*/.. ⇒ "
+  },
+  "W41|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout//android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout[$class == 'android.widget.Button'$]/.. ⇒ "
+  },
+  "W42|twins": {
+   "outcome": "EQUAL",
+   "n": "73/73",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.Button]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.Button/../android.widget.TextView ⇒ "
+  },
+  "W43|twins": {
+   "outcome": "EQUAL",
+   "n": "73/73",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.Button]//android.widget.TextView ⇒ **/android.widget.LinearLayout/android.widget.Button/../**/android.widget.TextView ⇒ "
+  },
+  "W44|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[android.widget.TextView[@text=\"Item\"] and android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.TextView[`text == 'Item'`]/../android.widget.Button/.. ⇒ "
+  },
+  "W45|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView[.//android.widget.Button]/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`][$class == 'android.widget.Button'$]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W46|twins": {
+   "outcome": "EQUAL",
+   "n": "3/3",
+   "first": true,
+   "ran": "//*/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W47|twins": {
+   "outcome": "EQUAL",
+   "n": "3/3",
+   "first": true,
+   "ran": "//*//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W48|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "/hierarchy/android.widget.FrameLayout/* ⇒ android.widget.FrameLayout/* ⇒ "
+  },
+  "W49|twins": {
+   "outcome": "EQUAL",
+   "n": "74/74",
+   "first": true,
+   "ran": "/hierarchy//android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.TextView ⇒ "
+  },
+  "W50|twins": {
+   "outcome": "EQUAL",
+   "n": "46/46",
+   "first": true,
+   "ran": "//*[@index=\"1\" or @index=\"2\"] ⇒ **/*[`index IN {1, 2}`] ⇒ "
+  },
+  "W51|twins": {
+   "outcome": "EQUAL",
+   "n": "115/115",
+   "first": true,
+   "ran": "//*[not(@index=(\"1\",\"2\"))] ⇒ **/*[`NOT index IN {1, 2}`] ⇒ "
+  },
+  "W52|twins": {
+   "outcome": "EQUAL",
+   "n": "161/161",
+   "first": true,
+   "ran": "//*[not(@text=\"Add\" or @text=\"Item\")] ⇒ **/*[`NOT text IN {'Add', 'Item'}`] ⇒ "
+  },
+  "W53|twins": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//*[string-length(@content-desc)>4] ⇒ **/*[`content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W54|twins": {
+   "outcome": "EQUAL",
+   "n": "159/159",
+   "first": true,
+   "ran": "//*[string-length(@content-desc)<5] ⇒ **/*[`NOT content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W55|twins": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView[contains(normalize-space(@text),\"o t\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)o[ \\t\\r\\n]+t(?s:.*)'`] ⇒ "
+  },
+  "W56|twins": {
+   "outcome": "EQUAL",
+   "n": "161/161",
+   "first": true,
+   "ran": "//*[@bounds!=\"[0,63][270,151]\"] ⇒ **/*[`NOT (bounds.left == 0 AND bounds.top == 63 AND bounds.right == 270 AND bounds.bottom == 151)`] ⇒ "
+  },
+  "W57|twins": {
+   "outcome": "EQUAL",
+   "n": "159/159",
+   "first": true,
+   "ran": "//*[lower-case(@text)!=\"ok\"] ⇒ **/*[`NOT text ==[c] 'ok'`] ⇒ "
+  },
+  "W58|twins": {
+   "outcome": "EQUAL",
+   "n": "159/159",
+   "first": true,
+   "ran": "//*[upper-case(@text)!=\"OK\"] ⇒ **/*[`NOT text MATCHES '[oO][kK]'`] ⇒ "
+  },
+  "W59|twins": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.widget.TextView[contains(upper-case(@text),\"OTA\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)[oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W60|twins": {
+   "outcome": "EQUAL",
+   "n": "7/7",
+   "first": true,
+   "ran": "//*[contains(translate(@text,\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\",\"abcdefghijklmnopqrstuvwxyz\"),\"tota\")] ⇒ **/*[`text MATCHES '(?s:.*)[tT][oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W61|twins": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.Button[@text=\"Add\"] | //android.widget.TextView[@text=\"Item\"] ⇒ **/*[`class == 'android.widget.Button' AND text == 'Add' OR class == 'android.widget.TextView' AND text == 'Item'`] ⇒ "
+  },
+  "W62|twins": {
+   "outcome": "EQUAL",
+   "n": "4/4",
+   "first": true,
+   "ran": "//android.view.View[@text=\"x\"] | //android.widget.TextView[@text=\"Total\"] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND text == 'x' OR class == 'android.widget.TextView' AND text == 'Total'`] ⇒ "
+  },
+  "W63|twins": {
+   "outcome": "EQUAL",
+   "n": "4/4",
+   "first": true,
+   "ran": "//*[@resource-id!=\"\"] ⇒ **/*[`resource-id != nil`] ⇒ "
+  },
+  "W64|twins": {
+   "outcome": "EQUAL",
+   "n": "132/132",
+   "first": true,
+   "ran": "//*[@index!=\"0\"] ⇒ **/*[`index != 0`] ⇒ "
+  },
+  "W65|twins": {
+   "outcome": "EQUAL",
+   "n": "152/152",
+   "first": true,
+   "ran": "//*[matches(@content-desc,\"^$|menu\")] ⇒ **/*[`content-desc MATCHES '(?d)(?s:.*)(?:^$|menu)(?s:.*)' OR content-desc == nil`] ⇒ "
+  },
+  "W66|twins": {
+   "outcome": "SET",
+   "n": "1/1",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "ran": "(//*)[2] ⇒ **/*[2] ⇒ "
+  },
+  "W67|twins": {
+   "outcome": "SET",
+   "n": "3/2",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "ran": "//*[.//android.widget.TextView]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[$class == 'android.widget.TextView'$]/android.widget.FrameLayout ⇒ "
+  },
+  "W68|twins": {
+   "outcome": "SET",
+   "n": "2/1",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "ran": "//android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/../*/android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ "
+  },
+  "W-A19|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@class=\"com.example.app.Outer$Inner\"] ⇒ **/*[`class == 'com.example.app.Outer$Inner'`] ⇒ "
+  },
+  "W-A23|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@class=\"android.view.View\"] ⇒ **/*[`class == 'android.view.View'`] ⇒ "
+  },
+  "W-D06|kin": {
+   "outcome": "EQUAL",
+   "n": "294/294",
+   "first": true,
+   "ran": "//*[not(contains(@content-desc,\"menu\"))] ⇒ **/*[`NOT content-desc CONTAINS 'menu'`] ⇒ "
+  },
+  "W-X05|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
+  },
+  "W01|kin": {
+   "outcome": "EQUAL",
+   "n": "30/30",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W02|kin": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/android.widget.FrameLayout ⇒ "
+  },
+  "W03|kin": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/android.view.ViewGroup//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/**/android.view.ViewGroup ⇒ "
+  },
+  "W04|kin": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W05|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView/android.widget.LinearLayout//android.widget.TextView[@text=\"Item\"] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Item'`] ⇒ "
+  },
+  "W06|kin": {
+   "outcome": "EQUAL",
+   "n": "30/30",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W07|kin": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/android.view.ViewGroup/**/android.widget.FrameLayout ⇒ "
+  },
+  "W08|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/android.widget.FrameLayout ⇒ "
+  },
+  "W09|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.ViewGroup//android.widget.FrameLayout/android.widget.LinearLayout[2] ⇒ **/android.view.ViewGroup/**/android.widget.FrameLayout/**/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W10|kin": {
+   "outcome": "EQUAL",
+   "n": "12/12",
+   "first": true,
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/../android.widget.TextView ⇒ **/android.widget.LinearLayout/**/android.widget.TextView/../android.widget.TextView[`text == 'Name'`]/../android.widget.TextView ⇒ "
+  },
+  "W11|kin": {
+   "outcome": "EQUAL",
+   "n": "6/6",
+   "first": true,
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/.. ⇒ **/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Name'`]/.. ⇒ "
+  },
+  "W12|kin": {
+   "outcome": "EQUAL",
+   "n": "30/30",
+   "first": true,
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.widget.FrameLayout//android.view.ViewGroup ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W13|kin": {
+   "outcome": "EQUAL",
+   "n": "10/10",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W14|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[3]/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[2]/>android.widget.LinearLayout[2]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[2]/android.widget.LinearLayout ⇒ "
+  },
+  "W15|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W16|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[2] ⇒ **/android.widget.TextView/<android.widget.TextView[-1]/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W17|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout/android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W18|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W19|kin": {
+   "outcome": "EQUAL",
+   "n": "10/10",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]//android.widget.TextView ⇒ **/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/**/android.widget.TextView ⇒ "
+  },
+  "W20|kin": {
+   "outcome": "EQUAL",
+   "n": "10/10",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/.. ⇒ **/*/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/.. ⇒ "
+  },
+  "W21|kin": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/following-sibling::android.view.ViewGroup[1] ⇒ **/android.view.ViewGroup/<android.widget.LinearLayout[1]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W22|kin": {
+   "outcome": "EQUAL",
+   "n": "9/9",
+   "first": true,
+   "ran": "//android.view.ViewGroup/ancestor::android.widget.FrameLayout/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`][$class == 'android.view.ViewGroup'$]/android.widget.LinearLayout ⇒ "
+  },
+  "W23|kin": {
+   "outcome": "EQUAL",
+   "n": "44/44",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]//android.widget.Button ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/**/android.widget.Button ⇒ "
+  },
+  "W24|kin": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]/android.widget.TextView[2] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W25|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView/ancestor::android.widget.LinearLayout[last()] ⇒ **/android.widget.TextView/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W26|kin": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/<android.widget.LinearLayout[1]/>android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ "
+  },
+  "W27|kin": {
+   "outcome": "EQUAL",
+   "n": "9/9",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup/following-sibling::android.view.ViewGroup ⇒ **/android.view.ViewGroup/<android.view.ViewGroup/<android.widget.LinearLayout[-1]/>android.view.ViewGroup/>android.view.ViewGroup ⇒ "
+  },
+  "W28|kin": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Name\"]/parent::*/following-sibling::*[1] ⇒ **/*/<*/android.widget.TextView[`text == 'Name'`]/../>*[1] ⇒ "
+  },
+  "W29|kin": {
+   "outcome": "EQUAL",
+   "n": "16/16",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/android.widget.ListView/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/<android.widget.ListView[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.ListView/>android.widget.LinearLayout ⇒ "
+  },
+  "W30|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Name\"]/../preceding-sibling::android.widget.TextView ⇒ **/android.widget.TextView/>*/android.widget.TextView[`text == 'Name'`]/../<android.widget.TextView[-1] ⇒ "
+  },
+  "W31|kin": {
+   "outcome": "EQUAL",
+   "n": "21/21",
+   "first": true,
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.TextView ⇒ "
+  },
+  "W32|kin": {
+   "outcome": "EQUAL",
+   "n": "19/19",
+   "first": true,
+   "ran": "(//android.widget.LinearLayout)[3]/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout[3]/>android.widget.LinearLayout ⇒ "
+  },
+  "W33|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.TextView[@text=\"Item\"])[last()]/preceding-sibling::* ⇒ **/android.widget.TextView[`text == 'Item'`][-1]/<*[-1] ⇒ "
+  },
+  "W34|kin": {
+   "outcome": "SET",
+   "n": "3/1",
+   "xpath": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]",
+    "android.widget.LinearLayout||||[0,63][1080,2274]",
+    "android.widget.LinearLayout||||[0,243][1080,288]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "first": true,
+   "ran": "(//android.widget.Button)[2]/ancestor::android.widget.LinearLayout ⇒ **/android.widget.Button[2]/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W35|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.LinearLayout[2] ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W36|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.TextView[@text=\"Name\"])[1]/..//android.widget.TextView ⇒ **/android.widget.TextView[`text == 'Name'`][1]/../**/android.widget.TextView ⇒ "
+  },
+  "W37|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.LinearLayout)[2]/descendant::android.widget.TextView[3] ⇒ **/android.widget.LinearLayout[2]/**/android.widget.TextView[3] ⇒ "
+  },
+  "W38|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.Button | //android.widget.TextView)[4] ⇒ **/*[`class IN {'android.widget.Button', 'android.widget.TextView'}`][4] ⇒ "
+  },
+  "W39|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout/android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.Button/../.. ⇒ "
+  },
+  "W40|kin": {
+   "outcome": "EQUAL",
+   "n": "62/62",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[.//*] ⇒ **/android.widget.LinearLayout/*/.. ⇒ "
+  },
+  "W41|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout//android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout[$class == 'android.widget.Button'$]/.. ⇒ "
+  },
+  "W42|kin": {
+   "outcome": "EQUAL",
+   "n": "14/14",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.Button]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.Button/../android.widget.TextView ⇒ "
+  },
+  "W43|kin": {
+   "outcome": "EQUAL",
+   "n": "16/16",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.Button]//android.widget.TextView ⇒ **/android.widget.LinearLayout/android.widget.Button/../**/android.widget.TextView ⇒ "
+  },
+  "W44|kin": {
+   "outcome": "EQUAL",
+   "n": "3/3",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.TextView[@text=\"Item\"] and android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.TextView[`text == 'Item'`]/../android.widget.Button/.. ⇒ "
+  },
+  "W45|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView[.//android.widget.Button]/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`][$class == 'android.widget.Button'$]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W46|kin": {
+   "outcome": "EQUAL",
+   "n": "26/26",
+   "first": true,
+   "ran": "//*/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W47|kin": {
+   "outcome": "EQUAL",
+   "n": "26/26",
+   "first": true,
+   "ran": "//*//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W48|kin": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "/hierarchy/android.widget.FrameLayout/* ⇒ android.widget.FrameLayout/* ⇒ "
+  },
+  "W49|kin": {
+   "outcome": "EQUAL",
+   "n": "57/57",
+   "first": true,
+   "ran": "/hierarchy//android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.TextView ⇒ "
+  },
+  "W50|kin": {
+   "outcome": "EQUAL",
+   "n": "72/72",
+   "first": true,
+   "ran": "//*[@index=\"1\" or @index=\"2\"] ⇒ **/*[`index IN {1, 2}`] ⇒ "
+  },
+  "W51|kin": {
+   "outcome": "EQUAL",
+   "n": "222/222",
+   "first": true,
+   "ran": "//*[not(@index=(\"1\",\"2\"))] ⇒ **/*[`NOT index IN {1, 2}`] ⇒ "
+  },
+  "W52|kin": {
+   "outcome": "EQUAL",
+   "n": "262/262",
+   "first": true,
+   "ran": "//*[not(@text=\"Add\" or @text=\"Item\")] ⇒ **/*[`NOT text IN {'Add', 'Item'}`] ⇒ "
+  },
+  "W53|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[string-length(@content-desc)>4] ⇒ **/*[`content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W54|kin": {
+   "outcome": "EQUAL",
+   "n": "294/294",
+   "first": true,
+   "ran": "//*[string-length(@content-desc)<5] ⇒ **/*[`NOT content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W55|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[contains(normalize-space(@text),\"o t\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)o[ \\t\\r\\n]+t(?s:.*)'`] ⇒ "
+  },
+  "W56|kin": {
+   "outcome": "EQUAL",
+   "n": "294/294",
+   "first": true,
+   "ran": "//*[@bounds!=\"[0,63][270,151]\"] ⇒ **/*[`NOT (bounds.left == 0 AND bounds.top == 63 AND bounds.right == 270 AND bounds.bottom == 151)`] ⇒ "
+  },
+  "W57|kin": {
+   "outcome": "EQUAL",
+   "n": "294/294",
+   "first": true,
+   "ran": "//*[lower-case(@text)!=\"ok\"] ⇒ **/*[`NOT text ==[c] 'ok'`] ⇒ "
+  },
+  "W58|kin": {
+   "outcome": "EQUAL",
+   "n": "294/294",
+   "first": true,
+   "ran": "//*[upper-case(@text)!=\"OK\"] ⇒ **/*[`NOT text MATCHES '[oO][kK]'`] ⇒ "
+  },
+  "W59|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[contains(upper-case(@text),\"OTA\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)[oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W60|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[contains(translate(@text,\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\",\"abcdefghijklmnopqrstuvwxyz\"),\"tota\")] ⇒ **/*[`text MATCHES '(?s:.*)[tT][oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W61|kin": {
+   "outcome": "EQUAL",
+   "n": "17/17",
+   "first": true,
+   "ran": "//android.widget.Button[@text=\"Add\"] | //android.widget.TextView[@text=\"Item\"] ⇒ **/*[`class == 'android.widget.Button' AND text == 'Add' OR class == 'android.widget.TextView' AND text == 'Item'`] ⇒ "
+  },
+  "W62|kin": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.View[@text=\"x\"] | //android.widget.TextView[@text=\"Total\"] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND text == 'x' OR class == 'android.widget.TextView' AND text == 'Total'`] ⇒ "
+  },
+  "W63|kin": {
+   "outcome": "EQUAL",
+   "n": "6/6",
+   "first": true,
+   "ran": "//*[@resource-id!=\"\"] ⇒ **/*[`resource-id != nil`] ⇒ "
+  },
+  "W64|kin": {
+   "outcome": "EQUAL",
+   "n": "155/155",
+   "first": true,
+   "ran": "//*[@index!=\"0\"] ⇒ **/*[`index != 0`] ⇒ "
+  },
+  "W65|kin": {
+   "outcome": "EQUAL",
+   "n": "294/294",
+   "first": true,
+   "ran": "//*[matches(@content-desc,\"^$|menu\")] ⇒ **/*[`content-desc MATCHES '(?d)(?s:.*)(?:^$|menu)(?s:.*)' OR content-desc == nil`] ⇒ "
+  },
+  "W66|kin": {
+   "outcome": "SET",
+   "n": "1/1",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "ran": "(//*)[2] ⇒ **/*[2] ⇒ "
+  },
+  "W67|kin": {
+   "outcome": "SET",
+   "n": "25/24",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,198][1080,243]",
+    "android.widget.FrameLayout||||[0,378][1080,423]",
+    "android.widget.FrameLayout||||[216,378][432,423]",
+    "android.widget.FrameLayout||||[0,423][1080,468]",
+    "android.widget.FrameLayout||||[0,558][1080,603]",
+    "android.widget.FrameLayout||||[864,738][1080,783]",
+    "android.widget.FrameLayout||||[0,783][1080,828]",
+    "android.widget.FrameLayout||||[0,828][1080,873]",
+    "android.widget.FrameLayout||||[0,1008][270,1053]",
+    "android.widget.FrameLayout||||[270,1008][540,1053]",
+    "android.widget.FrameLayout||||[0,1728][1080,1773]",
+    "android.widget.FrameLayout||||[540,1863][810,1908]",
+    "android.widget.FrameLayout||||[0,2133][1080,2178]",
+    "android.widget.FrameLayout||||[154,2133][308,2178]",
+    "android.widget.FrameLayout||||[308,2133][462,2155]",
+    "android.widget.FrameLayout||||[308,2155][462,2177]",
+    "android.widget.FrameLayout||||[616,2133][770,2178]",
+    "android.widget.FrameLayout||||[770,2133][924,2178]",
+    "android.widget.FrameLayout||||[924,2133][1078,2178]",
+    "android.widget.FrameLayout||||[0,2178][1080,2223]",
+    "android.widget.FrameLayout||||[270,2178][540,2223]",
+    "android.widget.FrameLayout||||[0,2223][1080,2268]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,198][1080,243]",
+    "android.widget.FrameLayout||||[0,378][1080,423]",
+    "android.widget.FrameLayout||||[0,423][1080,468]",
+    "android.widget.FrameLayout||||[0,558][1080,603]",
+    "android.widget.FrameLayout||||[0,783][1080,828]",
+    "android.widget.FrameLayout||||[0,828][1080,873]",
+    "android.widget.FrameLayout||||[0,1728][1080,1773]",
+    "android.widget.FrameLayout||||[0,2133][1080,2178]",
+    "android.widget.FrameLayout||||[0,2178][1080,2223]",
+    "android.widget.FrameLayout||||[0,2223][1080,2268]",
+    "android.widget.FrameLayout||||[216,378][432,423]",
+    "android.widget.FrameLayout||||[864,738][1080,783]",
+    "android.widget.FrameLayout||||[0,1008][270,1053]",
+    "android.widget.FrameLayout||||[270,1008][540,1053]",
+    "android.widget.FrameLayout||||[540,1863][810,1908]",
+    "android.widget.FrameLayout||||[154,2133][308,2178]",
+    "android.widget.FrameLayout||||[308,2133][462,2155]",
+    "android.widget.FrameLayout||||[308,2155][462,2177]",
+    "android.widget.FrameLayout||||[616,2133][770,2178]",
+    "android.widget.FrameLayout||||[770,2133][924,2178]",
+    "android.widget.FrameLayout||||[924,2133][1078,2178]",
+    "android.widget.FrameLayout||||[270,2178][540,2223]"
+   ],
+   "ran": "//*[.//android.widget.TextView]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[$class == 'android.widget.TextView'$]/android.widget.FrameLayout ⇒ "
+  },
+  "W68|kin": {
+   "outcome": "SET",
+   "n": "16/15",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,198][1080,243]",
+    "android.widget.FrameLayout||||[0,378][1080,423]",
+    "android.widget.FrameLayout||||[216,378][432,423]",
+    "android.widget.FrameLayout||||[0,423][1080,468]",
+    "android.widget.FrameLayout||||[0,558][1080,603]",
+    "android.widget.FrameLayout||||[0,783][1080,828]",
+    "android.widget.FrameLayout||||[0,828][1080,873]",
+    "android.widget.FrameLayout||||[0,1008][270,1053]",
+    "android.widget.FrameLayout||||[270,1008][540,1053]",
+    "android.widget.FrameLayout||||[0,1728][1080,1773]",
+    "android.widget.FrameLayout||||[0,2133][1080,2178]",
+    "android.widget.FrameLayout||||[0,2178][1080,2223]",
+    "android.widget.FrameLayout||||[270,2178][540,2223]",
+    "android.widget.FrameLayout||||[0,2223][1080,2268]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,198][1080,243]",
+    "android.widget.FrameLayout||||[0,378][1080,423]",
+    "android.widget.FrameLayout||||[0,423][1080,468]",
+    "android.widget.FrameLayout||||[0,558][1080,603]",
+    "android.widget.FrameLayout||||[0,783][1080,828]",
+    "android.widget.FrameLayout||||[0,828][1080,873]",
+    "android.widget.FrameLayout||||[0,1728][1080,1773]",
+    "android.widget.FrameLayout||||[0,2133][1080,2178]",
+    "android.widget.FrameLayout||||[0,2178][1080,2223]",
+    "android.widget.FrameLayout||||[0,2223][1080,2268]",
+    "android.widget.FrameLayout||||[216,378][432,423]",
+    "android.widget.FrameLayout||||[0,1008][270,1053]",
+    "android.widget.FrameLayout||||[270,1008][540,1053]",
+    "android.widget.FrameLayout||||[270,2178][540,2223]"
+   ],
+   "ran": "//android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/../*/android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ "
+  },
+  "W-A19|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@class=\"com.example.app.Outer$Inner\"] ⇒ **/*[`class == 'com.example.app.Outer$Inner'`] ⇒ "
+  },
+  "W-A23|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@class=\"android.view.View\"] ⇒ **/*[`class == 'android.view.View'`] ⇒ "
+  },
+  "W-D06|cover": {
+   "outcome": "EQUAL",
+   "n": "38/38",
+   "first": true,
+   "ran": "//*[not(contains(@content-desc,\"menu\"))] ⇒ **/*[`NOT content-desc CONTAINS 'menu'`] ⇒ "
+  },
+  "W-X05|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
+  },
+  "W01|cover": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W02|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/android.widget.FrameLayout ⇒ "
+  },
+  "W03|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.view.ViewGroup//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/**/android.view.ViewGroup ⇒ "
+  },
+  "W04|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W05|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView/android.widget.LinearLayout//android.widget.TextView[@text=\"Item\"] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Item'`] ⇒ "
+  },
+  "W06|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W07|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/android.view.ViewGroup/**/android.widget.FrameLayout ⇒ "
+  },
+  "W08|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/android.widget.FrameLayout ⇒ "
+  },
+  "W09|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.ViewGroup//android.widget.FrameLayout/android.widget.LinearLayout[2] ⇒ **/android.view.ViewGroup/**/android.widget.FrameLayout/**/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W10|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/../android.widget.TextView ⇒ **/android.widget.LinearLayout/**/android.widget.TextView/../android.widget.TextView[`text == 'Name'`]/../android.widget.TextView ⇒ "
+  },
+  "W11|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/.. ⇒ **/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Name'`]/.. ⇒ "
+  },
+  "W12|cover": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.widget.FrameLayout//android.view.ViewGroup ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W13|cover": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W14|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[3]/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[2]/>android.widget.LinearLayout[2]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[2]/android.widget.LinearLayout ⇒ "
+  },
+  "W15|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.ListView/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W16|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[2] ⇒ **/android.widget.TextView/<android.widget.TextView[-1]/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W17|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout/android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W18|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W19|cover": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]//android.widget.TextView ⇒ **/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/**/android.widget.TextView ⇒ "
+  },
+  "W20|cover": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/.. ⇒ **/*/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/.. ⇒ "
+  },
+  "W21|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[2]/following-sibling::android.view.ViewGroup[1] ⇒ **/android.view.ViewGroup/<android.widget.LinearLayout[1]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W22|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.view.ViewGroup/ancestor::android.widget.FrameLayout/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`][$class == 'android.view.ViewGroup'$]/android.widget.LinearLayout ⇒ "
+  },
+  "W23|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]//android.widget.Button ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/**/android.widget.Button ⇒ "
+  },
+  "W24|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]/android.widget.TextView[2] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W25|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView/ancestor::android.widget.LinearLayout[last()] ⇒ **/android.widget.TextView/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W26|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/<android.widget.LinearLayout[1]/>android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ "
+  },
+  "W27|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup/following-sibling::android.view.ViewGroup ⇒ **/android.view.ViewGroup/<android.view.ViewGroup/<android.widget.LinearLayout[-1]/>android.view.ViewGroup/>android.view.ViewGroup ⇒ "
+  },
+  "W28|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Name\"]/parent::*/following-sibling::*[1] ⇒ **/*/<*/android.widget.TextView[`text == 'Name'`]/../>*[1] ⇒ "
+  },
+  "W29|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.ListView/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/<android.widget.ListView[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.ListView/>android.widget.LinearLayout ⇒ "
+  },
+  "W30|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Name\"]/../preceding-sibling::android.widget.TextView ⇒ **/android.widget.TextView/>*/android.widget.TextView[`text == 'Name'`]/../<android.widget.TextView[-1] ⇒ "
+  },
+  "W31|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.TextView ⇒ "
+  },
+  "W32|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[3]/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout[3]/>android.widget.LinearLayout ⇒ "
+  },
+  "W33|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.TextView[@text=\"Item\"])[last()]/preceding-sibling::* ⇒ **/android.widget.TextView[`text == 'Item'`][-1]/<*[-1] ⇒ "
+  },
+  "W34|cover": {
+   "outcome": "SET",
+   "n": "2/1",
+   "xpath": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]",
+    "android.widget.LinearLayout||||[0,151][1080,1151]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "first": true,
+   "ran": "(//android.widget.Button)[2]/ancestor::android.widget.LinearLayout ⇒ **/android.widget.Button[2]/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W35|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.LinearLayout[2] ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W36|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.TextView[@text=\"Name\"])[1]/..//android.widget.TextView ⇒ **/android.widget.TextView[`text == 'Name'`][1]/../**/android.widget.TextView ⇒ "
+  },
+  "W37|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/descendant::android.widget.TextView[3] ⇒ **/android.widget.LinearLayout[2]/**/android.widget.TextView[3] ⇒ "
+  },
+  "W38|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.Button | //android.widget.TextView)[4] ⇒ **/*[`class IN {'android.widget.Button', 'android.widget.TextView'}`][4] ⇒ "
+  },
+  "W39|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout/android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.Button/../.. ⇒ "
+  },
+  "W40|cover": {
+   "outcome": "EQUAL",
+   "n": "7/7",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[.//*] ⇒ **/android.widget.LinearLayout/*/.. ⇒ "
+  },
+  "W41|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout//android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout[$class == 'android.widget.Button'$]/.. ⇒ "
+  },
+  "W42|cover": {
+   "outcome": "EQUAL",
+   "n": "4/4",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.Button]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.Button/../android.widget.TextView ⇒ "
+  },
+  "W43|cover": {
+   "outcome": "EQUAL",
+   "n": "4/4",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.Button]//android.widget.TextView ⇒ **/android.widget.LinearLayout/android.widget.Button/../**/android.widget.TextView ⇒ "
+  },
+  "W44|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[android.widget.TextView[@text=\"Item\"] and android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.TextView[`text == 'Item'`]/../android.widget.Button/.. ⇒ "
+  },
+  "W45|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.ListView[.//android.widget.Button]/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`][$class == 'android.widget.Button'$]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W46|cover": {
+   "outcome": "EQUAL",
+   "n": "7/7",
+   "first": true,
+   "ran": "//*/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W47|cover": {
+   "outcome": "EQUAL",
+   "n": "7/7",
+   "first": true,
+   "ran": "//*//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W48|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "/hierarchy/android.widget.FrameLayout/* ⇒ android.widget.FrameLayout/* ⇒ "
+  },
+  "W49|cover": {
+   "outcome": "EQUAL",
+   "n": "4/4",
+   "first": true,
+   "ran": "/hierarchy//android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.TextView ⇒ "
+  },
+  "W50|cover": {
+   "outcome": "EQUAL",
+   "n": "14/14",
+   "first": true,
+   "ran": "//*[@index=\"1\" or @index=\"2\"] ⇒ **/*[`index IN {1, 2}`] ⇒ "
+  },
+  "W51|cover": {
+   "outcome": "EQUAL",
+   "n": "24/24",
+   "first": true,
+   "ran": "//*[not(@index=(\"1\",\"2\"))] ⇒ **/*[`NOT index IN {1, 2}`] ⇒ "
+  },
+  "W52|cover": {
+   "outcome": "EQUAL",
+   "n": "38/38",
+   "first": true,
+   "ran": "//*[not(@text=\"Add\" or @text=\"Item\")] ⇒ **/*[`NOT text IN {'Add', 'Item'}`] ⇒ "
+  },
+  "W53|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[string-length(@content-desc)>4] ⇒ **/*[`content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W54|cover": {
+   "outcome": "EQUAL",
+   "n": "38/38",
+   "first": true,
+   "ran": "//*[string-length(@content-desc)<5] ⇒ **/*[`NOT content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W55|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[contains(normalize-space(@text),\"o t\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)o[ \\t\\r\\n]+t(?s:.*)'`] ⇒ "
+  },
+  "W56|cover": {
+   "outcome": "EQUAL",
+   "n": "36/36",
+   "first": true,
+   "ran": "//*[@bounds!=\"[0,63][270,151]\"] ⇒ **/*[`NOT (bounds.left == 0 AND bounds.top == 63 AND bounds.right == 270 AND bounds.bottom == 151)`] ⇒ "
+  },
+  "W57|cover": {
+   "outcome": "EQUAL",
+   "n": "38/38",
+   "first": true,
+   "ran": "//*[lower-case(@text)!=\"ok\"] ⇒ **/*[`NOT text ==[c] 'ok'`] ⇒ "
+  },
+  "W58|cover": {
+   "outcome": "EQUAL",
+   "n": "38/38",
+   "first": true,
+   "ran": "//*[upper-case(@text)!=\"OK\"] ⇒ **/*[`NOT text MATCHES '[oO][kK]'`] ⇒ "
+  },
+  "W59|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[contains(upper-case(@text),\"OTA\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)[oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W60|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[contains(translate(@text,\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\",\"abcdefghijklmnopqrstuvwxyz\"),\"tota\")] ⇒ **/*[`text MATCHES '(?s:.*)[tT][oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W61|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.Button[@text=\"Add\"] | //android.widget.TextView[@text=\"Item\"] ⇒ **/*[`class == 'android.widget.Button' AND text == 'Add' OR class == 'android.widget.TextView' AND text == 'Item'`] ⇒ "
+  },
+  "W62|cover": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.View[@text=\"x\"] | //android.widget.TextView[@text=\"Total\"] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND text == 'x' OR class == 'android.widget.TextView' AND text == 'Total'`] ⇒ "
+  },
+  "W63|cover": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//*[@resource-id!=\"\"] ⇒ **/*[`resource-id != nil`] ⇒ "
+  },
+  "W64|cover": {
+   "outcome": "EQUAL",
+   "n": "20/20",
+   "first": true,
+   "ran": "//*[@index!=\"0\"] ⇒ **/*[`index != 0`] ⇒ "
+  },
+  "W65|cover": {
+   "outcome": "EQUAL",
+   "n": "38/38",
+   "first": true,
+   "ran": "//*[matches(@content-desc,\"^$|menu\")] ⇒ **/*[`content-desc MATCHES '(?d)(?s:.*)(?:^$|menu)(?s:.*)' OR content-desc == nil`] ⇒ "
+  },
+  "W66|cover": {
+   "outcome": "SET",
+   "n": "1/1",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "ran": "(//*)[2] ⇒ **/*[2] ⇒ "
+  },
+  "W67|cover": {
+   "outcome": "SET",
+   "n": "7/6",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,63][270,151]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,63][270,151]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]"
+   ],
+   "ran": "//*[.//android.widget.TextView]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[$class == 'android.widget.TextView'$]/android.widget.FrameLayout ⇒ "
+  },
+  "W68|cover": {
+   "outcome": "SET",
+   "n": "3/2",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout||||[0,1737][1080,2274]",
+    "android.widget.FrameLayout||||[0,1737][1080,2274]"
+   ],
+   "ran": "//android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/../*/android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ "
+  },
+  "W-A19|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@class=\"com.example.app.Outer$Inner\"] ⇒ **/*[`class == 'com.example.app.Outer$Inner'`] ⇒ "
+  },
+  "W-A23|order": {
+   "outcome": "EQUAL",
+   "n": "11/11",
+   "first": true,
+   "ran": "//*[@class=\"android.view.View\"] ⇒ **/*[`class == 'android.view.View'`] ⇒ "
+  },
+  "W-D06|order": {
+   "outcome": "EQUAL",
+   "n": "191/191",
+   "first": true,
+   "ran": "//*[not(contains(@content-desc,\"menu\"))] ⇒ **/*[`NOT content-desc CONTAINS 'menu'`] ⇒ "
+  },
+  "W-X05|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
+  },
+  "W01|order": {
+   "outcome": "ORDER",
+   "n": "23/23",
+   "xpath": [
+    "android.view.ViewGroup||||[0,283][154,356]",
+    "android.view.ViewGroup||||[154,210][308,357]",
+    "android.view.ViewGroup||||[308,210][462,357]",
+    "android.view.ViewGroup||||[462,210][616,357]",
+    "android.view.ViewGroup||||[616,210][770,357]",
+    "android.view.ViewGroup||||[770,210][924,357]",
+    "android.view.ViewGroup||||[924,210][1078,357]",
+    "android.view.ViewGroup||||[0,357][1080,504]",
+    "android.view.ViewGroup||||[540,798][720,945]",
+    "android.view.ViewGroup||||[720,798][1080,945]",
+    "android.view.ViewGroup||||[0,945][216,1092]",
+    "android.view.ViewGroup||||[216,945][324,1092]",
+    "android.view.ViewGroup||||[324,945][432,1092]",
+    "android.view.ViewGroup||||[432,945][504,1092]",
+    "android.view.ViewGroup||||[576,945][648,1092]",
+    "android.view.ViewGroup||||[648,945][864,1092]",
+    "android.view.ViewGroup||||[0,1092][540,1239]",
+    "android.view.ViewGroup||||[540,1092][1080,1239]",
+    "android.view.ViewGroup||||[720,1092][900,1239]",
+    "android.view.ViewGroup||||[720,1092][780,1239]",
+    "android.view.ViewGroup||||[780,1092][840,1239]",
+    "android.view.ViewGroup||||[900,1092][1080,1239]",
+    "android.view.ViewGroup||||[0,2121][360,2268]"
+   ],
+   "chain": [
+    "android.view.ViewGroup||||[0,283][154,356]",
+    "android.view.ViewGroup||||[924,210][1078,357]",
+    "android.view.ViewGroup||||[154,210][308,357]",
+    "android.view.ViewGroup||||[308,210][462,357]",
+    "android.view.ViewGroup||||[462,210][616,357]",
+    "android.view.ViewGroup||||[616,210][770,357]",
+    "android.view.ViewGroup||||[770,210][924,357]",
+    "android.view.ViewGroup||||[0,357][1080,504]",
+    "android.view.ViewGroup||||[540,798][720,945]",
+    "android.view.ViewGroup||||[720,798][1080,945]",
+    "android.view.ViewGroup||||[0,945][216,1092]",
+    "android.view.ViewGroup||||[216,945][324,1092]",
+    "android.view.ViewGroup||||[324,945][432,1092]",
+    "android.view.ViewGroup||||[432,945][504,1092]",
+    "android.view.ViewGroup||||[576,945][648,1092]",
+    "android.view.ViewGroup||||[648,945][864,1092]",
+    "android.view.ViewGroup||||[0,1092][540,1239]",
+    "android.view.ViewGroup||||[540,1092][1080,1239]",
+    "android.view.ViewGroup||||[720,1092][900,1239]",
+    "android.view.ViewGroup||||[720,1092][780,1239]",
+    "android.view.ViewGroup||||[780,1092][840,1239]",
+    "android.view.ViewGroup||||[900,1092][1080,1239]",
+    "android.view.ViewGroup||||[0,2121][360,2268]"
+   ],
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W02|order": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/android.widget.FrameLayout ⇒ "
+  },
+  "W03|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.view.ViewGroup//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/**/android.view.ViewGroup ⇒ "
+  },
+  "W04|order": {
+   "outcome": "EQUAL",
+   "n": "6/6",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W05|order": {
+   "outcome": "EQUAL",
+   "n": "3/3",
+   "first": true,
+   "ran": "//android.widget.ListView/android.widget.LinearLayout//android.widget.TextView[@text=\"Item\"] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Item'`] ⇒ "
+  },
+  "W06|order": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W07|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/android.view.ViewGroup/**/android.widget.FrameLayout ⇒ "
+  },
+  "W08|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/android.widget.FrameLayout ⇒ "
+  },
+  "W09|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.ViewGroup//android.widget.FrameLayout/android.widget.LinearLayout[2] ⇒ **/android.view.ViewGroup/**/android.widget.FrameLayout/**/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W10|order": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/../android.widget.TextView ⇒ **/android.widget.LinearLayout/**/android.widget.TextView/../android.widget.TextView[`text == 'Name'`]/../android.widget.TextView ⇒ "
+  },
+  "W11|order": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/.. ⇒ **/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Name'`]/.. ⇒ "
+  },
+  "W12|order": {
+   "outcome": "EQUAL",
+   "n": "23/23",
+   "first": true,
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.widget.FrameLayout//android.view.ViewGroup ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W13|order": {
+   "outcome": "EQUAL",
+   "n": "10/10",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W14|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[3]/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[2]/>android.widget.LinearLayout[2]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[2]/android.widget.LinearLayout ⇒ "
+  },
+  "W15|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W16|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[2] ⇒ **/android.widget.TextView/<android.widget.TextView[-1]/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W17|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout/android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W18|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W19|order": {
+   "outcome": "EQUAL",
+   "n": "16/16",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]//android.widget.TextView ⇒ **/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/**/android.widget.TextView ⇒ "
+  },
+  "W20|order": {
+   "outcome": "EQUAL",
+   "n": "14/14",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[2]/.. ⇒ **/*/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/.. ⇒ "
+  },
+  "W21|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[2]/following-sibling::android.view.ViewGroup[1] ⇒ **/android.view.ViewGroup/<android.widget.LinearLayout[1]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W22|order": {
+   "outcome": "ORDER",
+   "n": "7/7",
+   "xpath": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]",
+    "android.widget.LinearLayout||||[0,210][154,357]",
+    "android.widget.LinearLayout||||[770,210][924,357]",
+    "android.widget.LinearLayout||||[924,210][1078,357]",
+    "android.widget.LinearLayout||||[0,2121][360,2268]",
+    "android.widget.LinearLayout||||[360,2121][720,2268]",
+    "android.widget.LinearLayout||||[720,2121][1080,2268]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]",
+    "android.widget.LinearLayout||||[0,210][154,357]",
+    "android.widget.LinearLayout||||[924,210][1078,357]",
+    "android.widget.LinearLayout||||[770,210][924,357]",
+    "android.widget.LinearLayout||||[0,2121][360,2268]",
+    "android.widget.LinearLayout||||[360,2121][720,2268]",
+    "android.widget.LinearLayout||||[720,2121][1080,2268]"
+   ],
+   "first": true,
+   "ran": "//android.view.ViewGroup/ancestor::android.widget.FrameLayout/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`][$class == 'android.view.ViewGroup'$]/android.widget.LinearLayout ⇒ "
+  },
+  "W23|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]//android.widget.Button ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/**/android.widget.Button ⇒ "
+  },
+  "W24|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]/android.widget.TextView[2] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W25|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView/ancestor::android.widget.LinearLayout[last()] ⇒ **/android.widget.TextView/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W26|order": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/<android.widget.LinearLayout[1]/>android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ "
+  },
+  "W27|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup/following-sibling::android.view.ViewGroup ⇒ **/android.view.ViewGroup/<android.view.ViewGroup/<android.widget.LinearLayout[-1]/>android.view.ViewGroup/>android.view.ViewGroup ⇒ "
+  },
+  "W28|order": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Name\"]/parent::*/following-sibling::*[1] ⇒ **/*/<*/android.widget.TextView[`text == 'Name'`]/../>*[1] ⇒ "
+  },
+  "W29|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.ListView/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/<android.widget.ListView[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.ListView/>android.widget.LinearLayout ⇒ "
+  },
+  "W30|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Name\"]/../preceding-sibling::android.widget.TextView ⇒ **/android.widget.TextView/>*/android.widget.TextView[`text == 'Name'`]/../<android.widget.TextView[-1] ⇒ "
+  },
+  "W31|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.TextView ⇒ "
+  },
+  "W32|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[3]/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout[3]/>android.widget.LinearLayout ⇒ "
+  },
+  "W33|order": {
+   "outcome": "SET",
+   "n": "4/1",
+   "xpath": [
+    "android.view.View||Item||[0,504][216,651]",
+    "android.widget.TextView||xItemx||[216,504][432,651]",
+    "android.widget.TextView||ITEM||[432,504][648,651]",
+    "android.widget.LinearLayout||||[648,504][864,651]"
+   ],
+   "chain": [
+    "android.view.View||Item||[0,504][216,651]"
+   ],
+   "first": true,
+   "ran": "(//android.widget.TextView[@text=\"Item\"])[last()]/preceding-sibling::* ⇒ **/android.widget.TextView[`text == 'Item'`][-1]/<*[-1] ⇒ "
+  },
+  "W34|order": {
+   "outcome": "SET",
+   "n": "2/1",
+   "xpath": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]",
+    "android.widget.LinearLayout||||[0,651][1080,798]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "first": true,
+   "ran": "(//android.widget.Button)[2]/ancestor::android.widget.LinearLayout ⇒ **/android.widget.Button[2]/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W35|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.LinearLayout[2] ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W36|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.TextView[@text=\"Name\"])[1]/..//android.widget.TextView ⇒ **/android.widget.TextView[`text == 'Name'`][1]/../**/android.widget.TextView ⇒ "
+  },
+  "W37|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/descendant::android.widget.TextView[3] ⇒ **/android.widget.LinearLayout[2]/**/android.widget.TextView[3] ⇒ "
+  },
+  "W38|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.Button | //android.widget.TextView)[4] ⇒ **/*[`class IN {'android.widget.Button', 'android.widget.TextView'}`][4] ⇒ "
+  },
+  "W39|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout/android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.Button/../.. ⇒ "
+  },
+  "W40|order": {
+   "outcome": "EQUAL",
+   "n": "52/52",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[.//*] ⇒ **/android.widget.LinearLayout/*/.. ⇒ "
+  },
+  "W41|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout//android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout[$class == 'android.widget.Button'$]/.. ⇒ "
+  },
+  "W42|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.Button]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.Button/../android.widget.TextView ⇒ "
+  },
+  "W43|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[android.widget.Button]//android.widget.TextView ⇒ **/android.widget.LinearLayout/android.widget.Button/../**/android.widget.TextView ⇒ "
+  },
+  "W44|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[android.widget.TextView[@text=\"Item\"] and android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.TextView[`text == 'Item'`]/../android.widget.Button/.. ⇒ "
+  },
+  "W45|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView[.//android.widget.Button]/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`][$class == 'android.widget.Button'$]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W46|order": {
+   "outcome": "EQUAL",
+   "n": "17/17",
+   "first": true,
+   "ran": "//*/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W47|order": {
+   "outcome": "EQUAL",
+   "n": "17/17",
+   "first": true,
+   "ran": "//*//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W48|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "/hierarchy/android.widget.FrameLayout/* ⇒ android.widget.FrameLayout/* ⇒ "
+  },
+  "W49|order": {
+   "outcome": "ORDER",
+   "n": "46/46",
+   "xpath": [
+    "android.widget.TextView||v||[0,210][154,283]",
+    "android.widget.TextView||v||[0,357][360,504]",
+    "android.widget.TextView||v||[360,357][720,504]",
+    "android.widget.TextView||v||[720,357][1080,504]",
+    "android.widget.TextView||xItemx||[216,504][432,651]",
+    "android.widget.TextView||ITEM||[432,504][648,651]",
+    "android.widget.TextView||Item||[648,504][864,651]",
+    "android.widget.TextView||Item||[864,504][1080,651]",
+    "android.widget.TextView||Name||[360,724][720,797]",
+    "android.widget.TextView||l||[0,798][360,945]",
+    "android.widget.TextView||l||[360,798][540,945]",
+    "android.widget.TextView||l||[504,945][576,1092]",
+    "android.widget.TextView||l||[864,945][1080,1092]",
+    "android.widget.TextView||l||[540,1092][720,1239]",
+    "android.widget.TextView||l||[840,1092][900,1239]",
+    "android.widget.TextView||1||[0,1386][270,1533]",
+    "android.widget.TextView||2||[270,1386][540,1533]",
+    "android.widget.TextView||1||[540,1386][630,1533]",
+    "android.widget.TextView||2||[630,1386][720,1533]",
+    "android.widget.TextView||3||[720,1386][810,1533]",
+    "android.widget.TextView||3||[810,1386][1080,1533]",
+    "android.widget.TextView||1||[270,1533][540,1680]",
+    "android.widget.TextView||2||[540,1533][675,1680]",
+    "android.widget.TextView||3||[675,1533][810,1680]",
+    "android.widget.TextView||2||[810,1533][1080,1680]",
+    "android.widget.TextView||1||[270,1680][540,1827]",
+    "android.widget.TextView||2||[540,1680][810,1827]",
+    "android.widget.TextView||3||[810,1680][1080,1827]",
+    "android.widget.TextView||1||[0,1827][270,1974]",
+    "android.widget.TextView||2||[270,1827][540,1974]",
+    "android.widget.TextView||1||[540,1827][630,1974]",
+    "android.widget.TextView||2||[630,1827][720,1974]",
+    "android.widget.TextView||3||[720,1827][810,1974]",
+    "android.widget.TextView||3||[810,1827][1080,1974]",
+    "android.widget.TextView||1||[0,1974][360,2121]",
+    "android.widget.TextView||1||[360,1974][480,2121]",
+    "android.widget.TextView||2||[480,1974][600,2121]",
+    "android.widget.TextView||3||[600,1974][720,2121]",
+    "android.widget.TextView||3||[720,1974][1080,2121]",
+    "android.widget.TextView||1||[0,2121][120,2268]",
+    "android.widget.TextView||2||[120,2121][240,2268]",
+    "android.widget.TextView||3||[240,2121][360,2268]",
+    "android.widget.TextView||1||[360,2121][480,2268]",
+    "android.widget.TextView||2||[480,2121][600,2268]",
+    "android.widget.TextView||3||[600,2121][720,2268]",
+    "android.widget.TextView||3||[720,2121][1080,2268]"
+   ],
+   "chain": [
+    "android.widget.TextView||v||[0,210][154,283]",
+    "android.widget.TextView||v||[0,357][360,504]",
+    "android.widget.TextView||v||[360,357][720,504]",
+    "android.widget.TextView||v||[720,357][1080,504]",
+    "android.widget.TextView||xItemx||[216,504][432,651]",
+    "android.widget.TextView||ITEM||[432,504][648,651]",
+    "android.widget.TextView||Item||[864,504][1080,651]",
+    "android.widget.TextView||Item||[648,504][864,651]",
+    "android.widget.TextView||Name||[360,724][720,797]",
+    "android.widget.TextView||l||[0,798][360,945]",
+    "android.widget.TextView||l||[360,798][540,945]",
+    "android.widget.TextView||l||[504,945][576,1092]",
+    "android.widget.TextView||l||[864,945][1080,1092]",
+    "android.widget.TextView||l||[540,1092][720,1239]",
+    "android.widget.TextView||l||[840,1092][900,1239]",
+    "android.widget.TextView||1||[0,1386][270,1533]",
+    "android.widget.TextView||2||[270,1386][540,1533]",
+    "android.widget.TextView||1||[540,1386][630,1533]",
+    "android.widget.TextView||2||[630,1386][720,1533]",
+    "android.widget.TextView||3||[720,1386][810,1533]",
+    "android.widget.TextView||3||[810,1386][1080,1533]",
+    "android.widget.TextView||1||[270,1533][540,1680]",
+    "android.widget.TextView||2||[540,1533][675,1680]",
+    "android.widget.TextView||3||[675,1533][810,1680]",
+    "android.widget.TextView||2||[810,1533][1080,1680]",
+    "android.widget.TextView||1||[270,1680][540,1827]",
+    "android.widget.TextView||2||[540,1680][810,1827]",
+    "android.widget.TextView||3||[810,1680][1080,1827]",
+    "android.widget.TextView||1||[0,1827][270,1974]",
+    "android.widget.TextView||2||[270,1827][540,1974]",
+    "android.widget.TextView||1||[540,1827][630,1974]",
+    "android.widget.TextView||2||[630,1827][720,1974]",
+    "android.widget.TextView||3||[720,1827][810,1974]",
+    "android.widget.TextView||3||[810,1827][1080,1974]",
+    "android.widget.TextView||1||[0,1974][360,2121]",
+    "android.widget.TextView||1||[360,1974][480,2121]",
+    "android.widget.TextView||2||[480,1974][600,2121]",
+    "android.widget.TextView||3||[600,1974][720,2121]",
+    "android.widget.TextView||3||[720,1974][1080,2121]",
+    "android.widget.TextView||1||[0,2121][120,2268]",
+    "android.widget.TextView||2||[120,2121][240,2268]",
+    "android.widget.TextView||3||[240,2121][360,2268]",
+    "android.widget.TextView||1||[360,2121][480,2268]",
+    "android.widget.TextView||2||[480,2121][600,2268]",
+    "android.widget.TextView||3||[600,2121][720,2268]",
+    "android.widget.TextView||3||[720,2121][1080,2268]"
+   ],
+   "first": true,
+   "ran": "/hierarchy//android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.TextView ⇒ "
+  },
+  "W50|order": {
+   "outcome": "EQUAL",
+   "n": "51/51",
+   "first": true,
+   "ran": "//*[@index=\"1\" or @index=\"2\"] ⇒ **/*[`index IN {1, 2}`] ⇒ "
+  },
+  "W51|order": {
+   "outcome": "EQUAL",
+   "n": "140/140",
+   "first": true,
+   "ran": "//*[not(@index=(\"1\",\"2\"))] ⇒ **/*[`NOT index IN {1, 2}`] ⇒ "
+  },
+  "W52|order": {
+   "outcome": "EQUAL",
+   "n": "187/187",
+   "first": true,
+   "ran": "//*[not(@text=\"Add\" or @text=\"Item\")] ⇒ **/*[`NOT text IN {'Add', 'Item'}`] ⇒ "
+  },
+  "W53|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[string-length(@content-desc)>4] ⇒ **/*[`content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W54|order": {
+   "outcome": "EQUAL",
+   "n": "191/191",
+   "first": true,
+   "ran": "//*[string-length(@content-desc)<5] ⇒ **/*[`NOT content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W55|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[contains(normalize-space(@text),\"o t\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)o[ \\t\\r\\n]+t(?s:.*)'`] ⇒ "
+  },
+  "W56|order": {
+   "outcome": "EQUAL",
+   "n": "191/191",
+   "first": true,
+   "ran": "//*[@bounds!=\"[0,63][270,151]\"] ⇒ **/*[`NOT (bounds.left == 0 AND bounds.top == 63 AND bounds.right == 270 AND bounds.bottom == 151)`] ⇒ "
+  },
+  "W57|order": {
+   "outcome": "EQUAL",
+   "n": "191/191",
+   "first": true,
+   "ran": "//*[lower-case(@text)!=\"ok\"] ⇒ **/*[`NOT text ==[c] 'ok'`] ⇒ "
+  },
+  "W58|order": {
+   "outcome": "EQUAL",
+   "n": "191/191",
+   "first": true,
+   "ran": "//*[upper-case(@text)!=\"OK\"] ⇒ **/*[`NOT text MATCHES '[oO][kK]'`] ⇒ "
+  },
+  "W59|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[contains(upper-case(@text),\"OTA\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)[oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W60|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[contains(translate(@text,\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\",\"abcdefghijklmnopqrstuvwxyz\"),\"tota\")] ⇒ **/*[`text MATCHES '(?s:.*)[tT][oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W61|order": {
+   "outcome": "EQUAL",
+   "n": "3/3",
+   "first": true,
+   "ran": "//android.widget.Button[@text=\"Add\"] | //android.widget.TextView[@text=\"Item\"] ⇒ **/*[`class == 'android.widget.Button' AND text == 'Add' OR class == 'android.widget.TextView' AND text == 'Item'`] ⇒ "
+  },
+  "W62|order": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.View[@text=\"x\"] | //android.widget.TextView[@text=\"Total\"] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND text == 'x' OR class == 'android.widget.TextView' AND text == 'Total'`] ⇒ "
+  },
+  "W63|order": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//*[@resource-id!=\"\"] ⇒ **/*[`resource-id != nil`] ⇒ "
+  },
+  "W64|order": {
+   "outcome": "EQUAL",
+   "n": "75/75",
+   "first": true,
+   "ran": "//*[@index!=\"0\"] ⇒ **/*[`index != 0`] ⇒ "
+  },
+  "W65|order": {
+   "outcome": "EQUAL",
+   "n": "191/191",
+   "first": true,
+   "ran": "//*[matches(@content-desc,\"^$|menu\")] ⇒ **/*[`content-desc MATCHES '(?d)(?s:.*)(?:^$|menu)(?s:.*)' OR content-desc == nil`] ⇒ "
+  },
+  "W66|order": {
+   "outcome": "SET",
+   "n": "1/1",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "ran": "(//*)[2] ⇒ **/*[2] ⇒ "
+  },
+  "W67|order": {
+   "outcome": "SET",
+   "n": "17/16",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,210][1080,357]",
+    "android.widget.FrameLayout||||[770,210][924,357]",
+    "android.widget.FrameLayout||||[0,357][1080,504]",
+    "android.widget.FrameLayout||||[540,798][720,945]",
+    "android.widget.FrameLayout||||[720,798][1080,945]",
+    "android.widget.FrameLayout||||[0,1533][1080,1680]",
+    "android.widget.FrameLayout||||[540,1533][810,1680]",
+    "android.widget.FrameLayout||||[0,1680][1080,1827]",
+    "android.widget.FrameLayout||||[0,1827][1080,1974]",
+    "android.widget.FrameLayout||||[540,1827][810,1974]",
+    "android.widget.FrameLayout||||[0,1974][1080,2121]",
+    "android.widget.FrameLayout||||[360,1974][720,2121]",
+    "android.widget.FrameLayout||||[0,2121][1080,2268]",
+    "android.widget.FrameLayout||||[360,2121][720,2268]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,210][1080,357]",
+    "android.widget.FrameLayout||||[0,1533][1080,1680]",
+    "android.widget.FrameLayout||||[0,1680][1080,1827]",
+    "android.widget.FrameLayout||||[0,1827][1080,1974]",
+    "android.widget.FrameLayout||||[0,1974][1080,2121]",
+    "android.widget.FrameLayout||||[0,2121][1080,2268]",
+    "android.widget.FrameLayout||||[770,210][924,357]",
+    "android.widget.FrameLayout||||[0,357][1080,504]",
+    "android.widget.FrameLayout||||[540,798][720,945]",
+    "android.widget.FrameLayout||||[720,798][1080,945]",
+    "android.widget.FrameLayout||||[540,1533][810,1680]",
+    "android.widget.FrameLayout||||[540,1827][810,1974]",
+    "android.widget.FrameLayout||||[360,1974][720,2121]",
+    "android.widget.FrameLayout||||[360,2121][720,2268]"
+   ],
+   "ran": "//*[.//android.widget.TextView]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[$class == 'android.widget.TextView'$]/android.widget.FrameLayout ⇒ "
+  },
+  "W68|order": {
+   "outcome": "SET",
+   "n": "13/12",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,210][1080,357]",
+    "android.widget.FrameLayout||||[770,210][924,357]",
+    "android.widget.FrameLayout||||[0,357][1080,504]",
+    "android.widget.FrameLayout||||[0,1533][1080,1680]",
+    "android.widget.FrameLayout||||[540,1533][810,1680]",
+    "android.widget.FrameLayout||||[0,1680][1080,1827]",
+    "android.widget.FrameLayout||||[0,1827][1080,1974]",
+    "android.widget.FrameLayout||||[540,1827][810,1974]",
+    "android.widget.FrameLayout||||[0,1974][1080,2121]",
+    "android.widget.FrameLayout||||[360,1974][720,2121]",
+    "android.widget.FrameLayout||||[0,2121][1080,2268]",
+    "android.widget.FrameLayout||||[360,2121][720,2268]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout||||[0,210][1080,357]",
+    "android.widget.FrameLayout||||[0,1533][1080,1680]",
+    "android.widget.FrameLayout||||[0,1680][1080,1827]",
+    "android.widget.FrameLayout||||[0,1827][1080,1974]",
+    "android.widget.FrameLayout||||[0,1974][1080,2121]",
+    "android.widget.FrameLayout||||[0,2121][1080,2268]",
+    "android.widget.FrameLayout||||[770,210][924,357]",
+    "android.widget.FrameLayout||||[0,357][1080,504]",
+    "android.widget.FrameLayout||||[540,1533][810,1680]",
+    "android.widget.FrameLayout||||[540,1827][810,1974]",
+    "android.widget.FrameLayout||||[360,1974][720,2121]",
+    "android.widget.FrameLayout||||[360,2121][720,2268]"
+   ],
+   "ran": "//android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/../*/android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ "
+  },
+  "W-A19|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@class=\"com.example.app.Outer$Inner\"] ⇒ **/*[`class == 'com.example.app.Outer$Inner'`] ⇒ "
+  },
+  "W-A23|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@class=\"android.view.View\"] ⇒ **/*[`class == 'android.view.View'`] ⇒ "
+  },
+  "W-D06|bare": {
+   "outcome": "EQUAL",
+   "n": "19/19",
+   "first": true,
+   "ran": "//*[not(contains(@content-desc,\"menu\"))] ⇒ **/*[`NOT content-desc CONTAINS 'menu'`] ⇒ "
+  },
+  "W-X05|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[self::android.widget.TextView or self::android.view.View][@text=\"x\"] ⇒ **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == 'x'`] ⇒ "
+  },
+  "W01|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W02|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/android.widget.FrameLayout ⇒ "
+  },
+  "W03|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.view.ViewGroup//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/**/android.view.ViewGroup ⇒ "
+  },
+  "W04|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout//android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1]/^android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/**/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W05|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView/android.widget.LinearLayout//android.widget.TextView[@text=\"Item\"] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Item'`] ⇒ "
+  },
+  "W06|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout//android.view.ViewGroup ⇒ **/android.view.ViewGroup/^android.widget.LinearLayout/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W07|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/^android.view.ViewGroup/..[`class == 'android.widget.LinearLayout'`]/^android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.widget.LinearLayout/android.view.ViewGroup/**/android.widget.FrameLayout ⇒ "
+  },
+  "W08|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.view.ViewGroup/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.view.ViewGroup/**/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/..[`class == 'android.widget.LinearLayout'`]/android.view.ViewGroup/android.widget.FrameLayout ⇒ "
+  },
+  "W09|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.ViewGroup//android.widget.FrameLayout/android.widget.LinearLayout[2] ⇒ **/android.view.ViewGroup/**/android.widget.FrameLayout/**/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W10|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/../android.widget.TextView ⇒ **/android.widget.LinearLayout/**/android.widget.TextView/../android.widget.TextView[`text == 'Name'`]/../android.widget.TextView ⇒ "
+  },
+  "W11|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout//android.widget.TextView[@text=\"Name\"]/.. ⇒ **/android.widget.LinearLayout/**/android.widget.TextView[`text == 'Name'`]/.. ⇒ "
+  },
+  "W12|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.FrameLayout//android.widget.LinearLayout/android.widget.FrameLayout//android.view.ViewGroup ⇒ **/android.widget.FrameLayout/**/android.widget.LinearLayout/**/android.widget.FrameLayout/..[`class == 'android.widget.LinearLayout'`]/android.widget.FrameLayout/**/android.view.ViewGroup ⇒ "
+  },
+  "W13|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W14|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[3]/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[2]/>android.widget.LinearLayout[2]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[2]/android.widget.LinearLayout ⇒ "
+  },
+  "W15|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W16|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView[2] ⇒ **/android.widget.TextView/<android.widget.TextView[-1]/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W17|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.FrameLayout/android.widget.LinearLayout/android.view.ViewGroup[2] ⇒ **/android.view.ViewGroup/<android.view.ViewGroup[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.FrameLayout'`]/android.widget.LinearLayout/android.view.ViewGroup/<android.view.ViewGroup[-1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W18|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.LinearLayout'`]/..[`class == 'android.widget.LinearLayout'`]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W19|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[2]//android.widget.TextView ⇒ **/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/**/android.widget.TextView ⇒ "
+  },
+  "W20|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[2]/.. ⇒ **/*/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/.. ⇒ "
+  },
+  "W21|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[2]/following-sibling::android.view.ViewGroup[1] ⇒ **/android.view.ViewGroup/<android.widget.LinearLayout[1]/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/>android.view.ViewGroup[1] ⇒ "
+  },
+  "W22|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.view.ViewGroup/ancestor::android.widget.FrameLayout/android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/..[`class == 'android.widget.FrameLayout'`][$class == 'android.view.ViewGroup'$]/android.widget.LinearLayout ⇒ "
+  },
+  "W23|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]//android.widget.Button ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/**/android.widget.Button ⇒ "
+  },
+  "W24|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Item\"]/ancestor::android.widget.LinearLayout[1]/android.widget.TextView[2] ⇒ **/android.widget.TextView[`text == 'Item'`]/^android.widget.LinearLayout[1]/android.widget.TextView/<android.widget.TextView[-1]/>android.widget.TextView[1] ⇒ "
+  },
+  "W25|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView/ancestor::android.widget.LinearLayout[last()] ⇒ **/android.widget.TextView/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W26|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[`class == 'android.view.ViewGroup'`]/<android.widget.LinearLayout[1]/>android.view.ViewGroup[1]/android.widget.FrameLayout ⇒ "
+  },
+  "W27|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/following-sibling::android.view.ViewGroup/following-sibling::android.view.ViewGroup ⇒ **/android.view.ViewGroup/<android.view.ViewGroup/<android.widget.LinearLayout[-1]/>android.view.ViewGroup/>android.view.ViewGroup ⇒ "
+  },
+  "W28|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Name\"]/parent::*/following-sibling::*[1] ⇒ **/*/<*/android.widget.TextView[`text == 'Name'`]/../>*[1] ⇒ "
+  },
+  "W29|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout/android.widget.ListView/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout/<android.widget.ListView[-1]/..[`class == 'android.widget.LinearLayout'`]/android.widget.ListView/>android.widget.LinearLayout ⇒ "
+  },
+  "W30|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[@text=\"Name\"]/../preceding-sibling::android.widget.TextView ⇒ **/android.widget.TextView/>*/android.widget.TextView[`text == 'Name'`]/../<android.widget.TextView[-1] ⇒ "
+  },
+  "W31|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.TextView ⇒ "
+  },
+  "W32|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[3]/following-sibling::android.widget.LinearLayout ⇒ **/android.widget.LinearLayout[3]/>android.widget.LinearLayout ⇒ "
+  },
+  "W33|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.TextView[@text=\"Item\"])[last()]/preceding-sibling::* ⇒ **/android.widget.TextView[`text == 'Item'`][-1]/<*[-1] ⇒ "
+  },
+  "W34|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.Button)[2]/ancestor::android.widget.LinearLayout ⇒ **/android.widget.Button[2]/^android.widget.LinearLayout[-1] ⇒ "
+  },
+  "W35|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/android.widget.LinearLayout/android.widget.LinearLayout[2] ⇒ **/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1] ⇒ "
+  },
+  "W36|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.TextView[@text=\"Name\"])[1]/..//android.widget.TextView ⇒ **/android.widget.TextView[`text == 'Name'`][1]/../**/android.widget.TextView ⇒ "
+  },
+  "W37|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "(//android.widget.LinearLayout)[2]/descendant::android.widget.TextView[3] ⇒ **/android.widget.LinearLayout[2]/**/android.widget.TextView[3] ⇒ "
+  },
+  "W38|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//android.widget.Button | //android.widget.TextView)[4] ⇒ **/*[`class IN {'android.widget.Button', 'android.widget.TextView'}`][4] ⇒ "
+  },
+  "W39|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout/android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.Button/../.. ⇒ "
+  },
+  "W40|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.LinearLayout[.//*] ⇒ **/android.widget.LinearLayout/*/.. ⇒ "
+  },
+  "W41|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[android.widget.LinearLayout//android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.LinearLayout[$class == 'android.widget.Button'$]/.. ⇒ "
+  },
+  "W42|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[android.widget.Button]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.Button/../android.widget.TextView ⇒ "
+  },
+  "W43|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[android.widget.Button]//android.widget.TextView ⇒ **/android.widget.LinearLayout/android.widget.Button/../**/android.widget.TextView ⇒ "
+  },
+  "W44|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.LinearLayout[android.widget.TextView[@text=\"Item\"] and android.widget.Button] ⇒ **/android.widget.LinearLayout/android.widget.TextView[`text == 'Item'`]/../android.widget.Button/.. ⇒ "
+  },
+  "W45|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.ListView[.//android.widget.Button]/android.widget.LinearLayout[2]/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/<android.widget.LinearLayout[-1]/..[`class == 'android.widget.ListView'`][$class == 'android.widget.Button'$]/android.widget.LinearLayout/<android.widget.LinearLayout[-1]/>android.widget.LinearLayout[1]/android.widget.TextView ⇒ "
+  },
+  "W46|bare": {
+   "outcome": "EQUAL",
+   "n": "4/4",
+   "first": true,
+   "ran": "//*/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W47|bare": {
+   "outcome": "EQUAL",
+   "n": "4/4",
+   "first": true,
+   "ran": "//*//android.widget.FrameLayout ⇒ **/android.widget.FrameLayout ⇒ "
+  },
+  "W48|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "/hierarchy/android.widget.FrameLayout/* ⇒ android.widget.FrameLayout/* ⇒ "
+  },
+  "W49|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "/hierarchy//android.widget.LinearLayout/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.widget.LinearLayout'`]/android.widget.TextView ⇒ "
+  },
+  "W50|bare": {
+   "outcome": "EQUAL",
+   "n": "6/6",
+   "first": true,
+   "ran": "//*[@index=\"1\" or @index=\"2\"] ⇒ **/*[`index IN {1, 2}`] ⇒ "
+  },
+  "W51|bare": {
+   "outcome": "EQUAL",
+   "n": "13/13",
+   "first": true,
+   "ran": "//*[not(@index=(\"1\",\"2\"))] ⇒ **/*[`NOT index IN {1, 2}`] ⇒ "
+  },
+  "W52|bare": {
+   "outcome": "EQUAL",
+   "n": "16/16",
+   "first": true,
+   "ran": "//*[not(@text=\"Add\" or @text=\"Item\")] ⇒ **/*[`NOT text IN {'Add', 'Item'}`] ⇒ "
+  },
+  "W53|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[string-length(@content-desc)>4] ⇒ **/*[`content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W54|bare": {
+   "outcome": "EQUAL",
+   "n": "19/19",
+   "first": true,
+   "ran": "//*[string-length(@content-desc)<5] ⇒ **/*[`NOT content-desc MATCHES '[\\\\s\\\\S]{5,}'`] ⇒ "
+  },
+  "W55|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[contains(normalize-space(@text),\"o t\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)o[ \\t\\r\\n]+t(?s:.*)'`] ⇒ "
+  },
+  "W56|bare": {
+   "outcome": "EQUAL",
+   "n": "18/18",
+   "first": true,
+   "ran": "//*[@bounds!=\"[0,63][270,151]\"] ⇒ **/*[`NOT (bounds.left == 0 AND bounds.top == 63 AND bounds.right == 270 AND bounds.bottom == 151)`] ⇒ "
+  },
+  "W57|bare": {
+   "outcome": "EQUAL",
+   "n": "19/19",
+   "first": true,
+   "ran": "//*[lower-case(@text)!=\"ok\"] ⇒ **/*[`NOT text ==[c] 'ok'`] ⇒ "
+  },
+  "W58|bare": {
+   "outcome": "EQUAL",
+   "n": "19/19",
+   "first": true,
+   "ran": "//*[upper-case(@text)!=\"OK\"] ⇒ **/*[`NOT text MATCHES '[oO][kK]'`] ⇒ "
+  },
+  "W59|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.TextView[contains(upper-case(@text),\"OTA\")] ⇒ **/android.widget.TextView[`text MATCHES '(?s:.*)[oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W60|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[contains(translate(@text,\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\",\"abcdefghijklmnopqrstuvwxyz\"),\"tota\")] ⇒ **/*[`text MATCHES '(?s:.*)[tT][oO][tT][aA](?s:.*)'`] ⇒ "
+  },
+  "W61|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.widget.Button[@text=\"Add\"] | //android.widget.TextView[@text=\"Item\"] ⇒ **/*[`class == 'android.widget.Button' AND text == 'Add' OR class == 'android.widget.TextView' AND text == 'Item'`] ⇒ "
+  },
+  "W62|bare": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//android.view.View[@text=\"x\"] | //android.widget.TextView[@text=\"Total\"] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND text == 'x' OR class == 'android.widget.TextView' AND text == 'Total'`] ⇒ "
+  },
+  "W63|bare": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//*[@resource-id!=\"\"] ⇒ **/*[`resource-id != nil`] ⇒ "
+  },
+  "W64|bare": {
+   "outcome": "EQUAL",
+   "n": "10/10",
+   "first": true,
+   "ran": "//*[@index!=\"0\"] ⇒ **/*[`index != 0`] ⇒ "
+  },
+  "W65|bare": {
+   "outcome": "EQUAL",
+   "n": "19/19",
+   "first": true,
+   "ran": "//*[matches(@content-desc,\"^$|menu\")] ⇒ **/*[`content-desc MATCHES '(?d)(?s:.*)(?:^$|menu)(?s:.*)' OR content-desc == nil`] ⇒ "
+  },
+  "W66|bare": {
+   "outcome": "SET",
+   "n": "1/1",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "chain": [
+    "android.widget.LinearLayout||||[0,0][1080,2400]"
+   ],
+   "ran": "(//*)[2] ⇒ **/*[2] ⇒ "
+  },
+  "W67|bare": {
+   "outcome": "SET",
+   "n": "4/3",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,63][270,151]"
+   ],
+   "chain": [
+    "android.widget.FrameLayout|android:id/content|||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,0][1080,2400]",
+    "android.widget.FrameLayout||||[0,63][270,151]"
+   ],
+   "ran": "//*[.//android.widget.TextView]/android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/..[$class == 'android.widget.TextView'$]/android.widget.FrameLayout ⇒ "
+  },
+  "W68|bare": {
+   "outcome": "SET",
+   "n": "1/0",
+   "xpath": [
+    "android.widget.FrameLayout||||[0,0][1080,2400]"
+   ],
+   "chain": [],
+   "ran": "//android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/../*/android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ "
+  },
+  "W-K11|traps-k": {
+   "outcome": "EQUAL",
+   "n": "5/5",
+   "first": true,
+   "ran": "//android.view.View[@resource-id=\"item\"][3] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`]/<*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2]/>*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2]/<*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][-1]/>*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2] ⇒ "
   }
  },
  "facts": {},
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "host": {
   "cpu": "Apple M1 Pro",
   "macOS": "26.6.2",
@@ -4389,7 +6827,8 @@
   "W01": {
    "expect": "close",
    "ok": true,
-   "shown": false
+   "kinds": "ORDER",
+   "differs": "order ORDER 23/23"
   },
   "W02": {
    "expect": "close",
@@ -4492,7 +6931,7 @@
    "expect": "close",
    "ok": true,
    "kinds": "ORDER",
-   "differs": "tree14 ORDER 9/9"
+   "differs": "tree14 ORDER 9/9, order ORDER 7/7"
   },
   "W23": {
    "expect": "close",
@@ -4546,13 +6985,13 @@
    "expect": "close",
    "ok": true,
    "kinds": "SET",
-   "differs": "nested SET 2/1"
+   "differs": "nested SET 2/1, order SET 4/1"
   },
   "W34": {
    "expect": "close",
    "ok": true,
    "kinds": "SET",
-   "differs": "attrs SET 3/1, tree SET 3/1, windows SET 3/1, nest SET 3/1, traps SET 3/1, nested SET 4/1"
+   "differs": "attrs SET 3/1, tree SET 3/1, windows SET 3/1, nest SET 3/1, traps SET 3/1, nested SET 4/1, twins SET 3/1, kin SET 3/1, cover SET 2/1, order SET 2/1"
   },
   "W35": {
    "expect": "exact",
@@ -4616,7 +7055,7 @@
    "expect": "close",
    "ok": true,
    "kinds": "ORDER",
-   "differs": "nested ORDER 9/9"
+   "differs": "nested ORDER 9/9, order ORDER 46/46"
   },
   "W50": {
    "expect": "exact",
@@ -4685,17 +7124,17 @@
   "W66": {
    "expect": "skip",
    "ok": true,
-   "differs": "attrs SET 1/1, tree SET 1/1, deep SET 1/1, windows SET 1/1, nest SET 1/1, traps SET 1/1, forms SET 1/1, nested SET 1/1, tree14 SET 1/1, tree133 SET 1/1"
+   "differs": "attrs SET 1/1, tree SET 1/1, deep SET 1/1, windows SET 1/1, nest SET 1/1, traps SET 1/1, forms SET 1/1, nested SET 1/1, tree14 SET 1/1, tree133 SET 1/1, twins SET 1/1, kin SET 1/1, cover SET 1/1, order SET 1/1, bare SET 1/1"
   },
   "W67": {
    "expect": "skip",
    "ok": true,
-   "differs": "attrs SET 3/2, tree SET 3/2, deep SET 3/2, windows SET 3/2, nest SET 3/2, traps SET 3/2, forms SET 3/2, nested SET 6/5"
+   "differs": "attrs SET 3/2, tree SET 3/2, deep SET 3/2, windows SET 3/2, nest SET 3/2, traps SET 3/2, forms SET 3/2, nested SET 6/5, twins SET 3/2, kin SET 25/24, cover SET 7/6, order SET 17/16, bare SET 4/3"
   },
   "W68": {
    "expect": "skip",
    "ok": true,
-   "differs": "attrs SET 2/1, tree SET 2/1, deep SET 2/1, windows SET 2/1, nest SET 2/1, traps SET 2/1, forms SET 2/1, nested SET 6/5, tree14 SET 8/7, tree133 SET 8/7"
+   "differs": "attrs SET 2/1, tree SET 2/1, deep SET 2/1, windows SET 2/1, nest SET 2/1, traps SET 2/1, forms SET 2/1, nested SET 6/5, tree14 SET 8/7, tree133 SET 8/7, twins SET 2/1, kin SET 16/15, cover SET 3/2, order SET 13/12, bare SET 1/0"
   },
   "W-K11": {
    "expect": "exact",

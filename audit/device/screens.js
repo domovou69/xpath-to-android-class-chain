@@ -10,6 +10,7 @@
 //            between and after them; null vs. "" for text and content-desc, ids, a range widget
 //   forms, nested   see below; tree14, tree133: random trees of nesting containers
 //   traps    near misses that kill the mutants of the S cases no other screen tells apart (run.js --mutants)
+//   twins, kin, cover, order, bare, traps-k   more of them, see below; traps-k is for the K cases
 'use strict';
 
 const P = 'com.example.app:id/';
@@ -227,11 +228,166 @@ const nested = {
   ]),
 };
 
+// ---- The second set of traps for the mutants (run.js --mutants). Near misses come in two kinds: `more` has the target's
+// value with something around it (CONTAINS), `other` has it in another case (==[c]). Class names are only strings for
+// the app, so a container can be called FrameLayoutX or ANDROID.WIDGET.FRAMELAYOUT.
+const AW = 'android.widget.';
+const more = c => `${c}X`, other = c => c.toUpperCase();
+const FL = `${AW}FrameLayout`, LL = `${AW}LinearLayout`, LV = `${AW}ListView`, VGR = 'android.view.ViewGroup', VW = 'android.view.View';
+const hold = (c, k, x = {}) => n(c, undefined, { k, ...x });
+const line = (c, k, x = {}) => hold(c, k, { row: true, ...x });
+// a target in two classes and twice, its text inside a longer one, its text in another case
+const twin = t => [TV(t), BTN(t), TV(`x${t}x`), TV(t.toUpperCase())];
+
+// Single steps: every target twice and in two classes, with its near misses
+const twins = {
+  name: 'twins',
+  root: grid([
+    ...['Sign in', 'Total', 'Say "hi"', 'C:\\Temp\\', "it's", 'a]b', 'a/b', 'Price: $5', 'a`b', 'Line 1\nLine 2', 'Gr\u00FC\u00DFe', 'a"b', '\uE163', 'Depth', 'Hidden'].flatMap(twin),
+    TV('Total'), TV('Tota'), TV('x Ad'), BTN('Grand USD'), TV('More USD'), BTN(' To tal '), TV('\tTo\ttal'), BTN('Total: 5'), BTN('-A-b'), TV('Dept'), TV('Hidde'), TV('Deep marke'),
+    // regexes: one part of the wrapping each
+    TV('xLine 1yLine 2'), BTN('Line 1yLine 2z'), TV('ok\r'), TV('AB\r'), TV('AB\n'),
+    ...['Open menu', ''].flatMap(d => [TV(undefined, { d }), BTN(undefined, { d })]), TV(undefined, { d: 'men' }),
+    ...['xB', 'b', 'B'].map(d => BTN(undefined, { d })), // X03
+    TV('B', { d: 'xc' }), TV('B', { d: 'C' }), BTN('B', { d: 'c' }), TV('xB', { d: 'c' }), TV('b', { d: 'c' }), BTN('A'), // D11
+    TV('Id 1', { id: `${P}login` }), TV('Id 2', { id: `${P}login` }), TV('Id 3', { id: `${P}logi` }),
+    ...[more, other].map(f => n(f(`${AW}EditText`), 'Field')), n('com.example.app.Butto', 'Class'), n('com.example.app.ImageViewer', 'Class'),
+    ...['com.example.app.Outer$Inner', 'com.example.app.Outer.Inner', 'com.example.app.my-view'].flatMap(c => [n(c, '1'), n(c, '2')]),
+    ...[more, other].map(f => n(f('com.example.app.my-view'), '3')),
+    n(null, 'x'), n(null, 'x'), n(more(VW), 'x'), n(other(VW), 'x'), TV('x'),
+    ...['Email', 'Email', 'Email!'].map(hint => n(`${AW}EditText`, 'typed', { hint })),
+    ...['checked', 'long-clickable', 'scrollable', 'selected', 'password'].flatMap(k => [TV(k, { b: { [k]: true } }), BTN(k, { b: { [k]: true } })]),
+    n(`${AW}CheckBox`, 'Off 1'), n(`${AW}CheckBox`, 'Off 2'),
+    n(`${AW}SeekBar`, undefined, { range: 50 }), n(`${AW}SeekBar`, undefined, { range: 50 }), n(`${AW}SeekBar`, '150.0'),
+    BTN('OK', { b: { clickable: true } }), BTN('OK', { b: { clickable: true } }), TV('A', { b: { clickable: true } }), BTN('B', { b: { clickable: true } }),
+  ], 6),
+};
+
+// Structure: rows of more than two of a kind with a row of the same kind between them, and a container of a near class,
+// or with a near miss in it, for every container a case names
+const kinds = c => [more(c), other(c)];
+const four = (c, inner) => [hold(c, [TV('1')]), line(inner, [hold(c, [TV('1')]), hold(c, [TV('2')]), hold(c, [TV('3')])]), hold(c, [TV('2')]), hold(c, [TV('3')]), hold(c, [TV('4')])];
+const three = () => ['1', '2', '3'].map(t => hold(LL, [TV(t)]));
+const kin = {
+  name: 'kin',
+  root: box([
+    // N10: near misses before the first TextView "Item", which is not straight inside a LinearLayout
+    line(LL, [BTN('Item')]), line(LL, [TV('xItemx')]), line(LL, [TV('item')]), line(FL, [TV('Item')]),
+    // E13, P03, E18
+    line(LL, [line(VGR, [BTN('b1'), line(VGR, [BTN('c1'), BTN('c2'), BTN('c3')]), BTN('b2'), BTN('b3'), BTN('b4')])]), line(VGR, [line(LL, [BTN('1'), BTN('2'), BTN('3')])]),
+    line(VGR, [TV('xAddx'), TV('ADD'), TV('Add'), TV('xAddx'), TV('ADD'), line(VGR, [TV('Add'), TV('Add'), TV('Add')]), BTN('Add'), TV('xAddx'), TV('ADD'), TV('Add'), TV('Add'), TV('xAddx')]),
+    // E14-E17, F02
+    line(FL, four(LL, FL)), line(FL, four(LL, VGR)), ...kinds(FL).map(c => line(c, four(LL, VGR))),
+    line(FL, [BTN('1'), line(FL, [BTN('1'), BTN('2'), BTN('3')]), BTN('2'), BTN('3')]),
+    // F01, F05
+    line(LV, [BTN('Item'), TV('Item')]), ...kinds(LL).map(c => line(c, [TV('Item')])),
+    line(LL, [TV('Item'), TV('xItemx'), TV('item'), BTN('Item'), line(FL, [TV('Item')])]),
+    // F03, F04
+    ...kinds(LL).map(c => line(FL, [hold(c, [hold(VGR, [TV('v')])])])), ...[...kinds(FL), VGR].map(c => line(c, [hold(LL, [hold(VGR, [TV('v')])])])),
+    line(VGR, [hold(FL, [hold(LL, [TV('v')])]), line(VGR, [hold(FL, [hold(LL, [TV('v')])])]), ...kinds(FL).map(c => hold(c, [hold(LL, [TV('v')])]))]),
+    // F06
+    ...[...kinds(LV), LL].map(c => line(c, [TV('6')], { id: `${P}second` })), line(LV, [TV('6')], { id: `${P}second_2` }), line(LV, [TV('6')], { id: `${P}Second` }),
+    // F10, F11, N08: one near miss for each half of each condition
+    ...[...kinds(`${AW}Button`).map(c => n(c, 'Add')), BTN('xAddx'), BTN('ADD'), TV('Add')].map(b => line(LL, [b, TV('Item')])),
+    ...[...kinds(`${AW}TextView`).map(c => n(c, 'Item')), TV('xItemx'), TV('item'), BTN('Item')].map(t => line(LL, [BTN('Add'), t])),
+    // F14, N01, N05, N06
+    ...[FL, ...kinds(LL)].map(c => line(c, [BTN('b'), TV('Name')])), line(LL, [BTN('b'), TV('Name'), line(FL, [BTN('deep'), TV('deep')]), TV('t')]),
+    ...[BTN('Name'), TV('xNamex'), TV('NAME')].map(t => line(LL, [BTN('b'), t, TV('t'), BTN('b')])),
+    line(VGR, [TV('out'), line(VGR, [TV('in'), TV('Name'), TV('in')])]),
+    // N13
+    line(VGR, [TV('0'), TV('Name'), BTN('1'), TV('2'), BTN('Name'), TV('3'), BTN('4')]),
+    // N07, N09, N11, N12, N16, N18
+    line(FL, [hold(LL, [TV('l')]), BTN('b', { k: [hold(FL, [TV('f')])] }), hold(VGR, [hold(FL, [TV('f')]), hold(FL, [TV('f')])]), hold(LL, [TV('l')]),
+      hold(VGR, [hold(LV, [hold(FL, [TV('f')])])]), hold(VGR, [hold(FL, [TV('f')])]), line(FL, [hold(VGR, [TV('v')]), hold(VGR, [TV('v')])])]),
+    line(FL, [hold(VGR, [TV('v')]), line(FL, [hold(LL, [TV('l')]), hold(VGR, [TV('v')]), hold(VGR, [TV('v')]), hold(VGR, [TV('v')])]), hold(VGR, [TV('v')]), hold(VGR, [TV('v')])]),
+    line(FL, [hold(LV, [hold(LL, [TV('l')])])]),
+  ]),
+};
+
+// The root is not a LinearLayout (P01), three Buttons in a row below it. A11: its first cell has the bounds of the case,
+// [0,63][270,151]; inside it are one with the same bounds and one with another left (another top: `bare`). The heights are
+// weights: 88 px of the 2211 px between the system bars, a quarter of the width.
+const cover = {
+  name: 'cover',
+  root: hold(LV, [
+    line(VGR, [hold(FL, [line(VGR, [TV('left'), TV('right')])]), TV('2'), TV('3'), TV('4')], { w: 88 }),
+    line(LL, [TV('t'), BTN('1'), BTN('2'), BTN('3')], { w: 1000 }), line(LL, [TV('t'), BTN('1'), BTN('2'), BTN('3'), BTN('4')], { w: 586 }),
+    // P01-P03: the path from the window root once more, further down; P02 finds nothing on this screen
+    hold(FL, [hold(LL, [hold(FL, [hold(FL, [hold(LL, [line(LL, [TV('t'), BTN('1'), BTN('2'), BTN('3')]), line(LL, [TV('t'), BTN('1'), BTN('2')])])])])])], { w: 537 }),
+  ]),
+};
+
+// The order alone gives a mutant away: a container nested in one of the same kind holds the first match in the document,
+// and a wrong way up reaches the outer container first. In each block the outer one's own match comes last.
+const order = {
+  name: 'order',
+  root: hold(LV, [
+    line(TV().c, [hold(VW, [hold(TV().c, [BTN('Name'), TV('t')])], { t: 'Name' }), TV('t')]), // N05
+    // F03: five wrong ways up before the inner match
+    line(FL, [hold(LL, [TV('v'), hold(LV, [hold(VGR, [TV('v')])])]), hold(LV, [hold(LL, [hold(VGR, [TV('v')])])]), ...[LV, ...kinds(LL)].map(c => hold(c, [hold(VGR, [TV('v')])])),
+      hold(FL, [hold(LL, [hold(VGR, [TV('v')])])]), hold(LL, [hold(VGR, [TV('v')])])]),
+    line(VGR, [line(VW, [line(FL, [...kinds(FL).map(c => hold(c, [hold(LL, [TV('v')])])), hold(LL, [TV('v')])])])]), // F04
+    line(LL, [hold(VW, [TV('Item')], { t: 'Item' }), TV('xItemx'), TV('ITEM'), hold(LL, [TV('Item')]), TV('Item')]), // F05
+    line(LL, [hold(VW, [BTN('b')]), hold(LL, [BTN('b'), TV('Name')]), BTN('b')]), // F14
+    line(VW, [hold(LL, [TV('l')]), line(VW, [hold(LL, [TV('l')]), hold(VGR, [hold(FL, [TV('f')])])]), hold(VGR, [hold(FL, [TV('f')])])]), // N11, N18
+    // N07
+    line(LV, [hold(VGR, [TV('v')]), line(VW, [hold(VGR, [TV('v')]), hold(VGR, [TV('v')])]), line(VW, [hold(VGR, [TV('v')]), hold(LL, [TV('l')]), hold(VGR, [TV('v')])]), hold(VGR, [TV('v')]), hold(LL, [TV('l')])]),
+    line(LV, [hold(VGR, [TV('v')]), line(VGR, [hold(LL, [TV('l')]), line(VGR, [hold(VGR, [TV('v')]), hold(VGR, [TV('v')]), hold(LL, [TV('l')])]), hold(VGR, [TV('v')])])]),
+    line(VW, [TV('Name'), BTN('1')]), // N13
+    // E14, E15, E16
+    line(VW, [hold(LL, [TV('1')]), hold(LL, [TV('2')]), line(VW, three()), hold(LL, [TV('3')])]),
+    line(FL, [TV('0'), hold(LL, [TV('1')]), line(FL, three().slice(1)), hold(LL, [TV('2')])]), line(FL, [TV('0'), ...three()]),
+    line(FL, [hold(LL, [TV('1')]), hold(LL, [TV('2')]), line(FL, three()), hold(LL, [TV('3')])]),
+    line(FL, [hold(LL, [TV('1')]), line(LL, [line(FL, three())]), hold(LL, [TV('3')])]),
+    line(FL, [line(LL, [line(VGR, three())]), line(LL, [line(FL, three())]), hold(LL, [TV('3')])]),
+  ]),
+};
+
+// No LinearLayout but the window's own (E07), no TextView "Item" but its near misses next to a Button (F13)
+const bare = {
+  name: 'bare',
+  root: hold(LV, [
+    line(VGR, [hold(FL, [TV('top'), TV('bottom')]), TV('2'), TV('3'), TV('4')], { w: 88 }), // A11
+    line(LV, [BTN('Open'), ...kinds(`${AW}TextView`).map(c => n(c, 'Item')), TV('xItemx'), TV('item'), BTN('Item')], { w: 2123 }),
+  ]),
+};
+
+// The K cases without Compose: the same ids, texts and classes as in ComposeActivity.kt, with near misses
+const near3 = id => [id, `x${id}x`, id.toUpperCase()];
+const views = [VW, null, more(VW), other(VW), TV().c];
+const items = [[VW, 'xitemx'], [VW, 'ITEM'], [`${AW}TextView`, 'item'], [more(VW), 'item'], [other(VW), 'item'], [null, 'item'], [VW, 'item'], [VW, 'other']].map(([c, id]) => n(c, 'i', { id }));
+const trapsK = {
+  name: 'traps-k',
+  root: hold(LV, [
+    // near misses before the first match (K08), the order as on the screen `order` (K07, K10, K11, K13, K14)
+    line(FL, [n(VW, 'i', { id: 'xitemx' }), n(VW, 'i', { id: 'ITEM' })]),
+    line(null, [hold(FL, [TV('t')]), hold(VW, [TV('t')]), TV('t')]), ...views.slice(1, 4).map(c => line(c, [TV('t')])),
+    line(FL, [TV('Press'), line(FL, [TV('Press'), BTN('1')]), BTN('2')]), line(FL, [line(FL, [TV('Inner text')]), TV('Inner text')]),
+    line(FL, [null, VW, null].map(c => n(c, 'i', { id: 'item' }))),
+    line(FL, [n(VW, 'i', { id: 'item' }), n(VW, 'i', { id: 'item' }), n(VW, 'i', { id: 'xitemx' }), n(VW, 'i', { id: 'ITEM' }), ...kinds(VW).map(c => n(c, 'i', { id: 'item' })), line(FL, [null, null, null].map(c => n(c, 'i', { id: 'item' })), { id: 'item' }), n(VW, 'i', { id: 'item' })]),
+    line(FL, [line(FL, [BTN('1'), line(FL, [BTN('1'), BTN('2')], { id: 'tagged_button' })]), BTN('2')], { id: 'tagged_button' }),
+    line(FL, [...near3('tagged_text').flatMap(id => [TV('1', { id }), BTN('2', { id })]), TV('3', { id: 'untagged_tex' }), ...near3('untagged_text').slice(1).map(id => TV('3', { id }))]),
+    ...views.map(c => line(c, near3('merged_row').map(id => n(c, 'r', { id })))), line(FL, [null, null, VW, VW].map(c => n(c, 'r', { id: 'merged_row' }))),
+    ...[...near3('merged_row'), 'x'].map(id => line(FL, [line(FL, [TV('Second'), BTN('Second'), TV('xSecondx'), TV('SECOND')])], { id })),
+    line(FL, near3('Compose icon').flatMap(d => [TV(undefined, { d }), TV(undefined, { d })])),
+    line(FL, [TV('Press'), BTN('1'), BTN('2'), TV('Press'), hold(FL, [TV('x')]), BTN('3'), BTN('4')]),
+    ...[BTN('Press'), TV('Other'), TV('xPressx'), TV('PRESS')].map(t => line(FL, [BTN('0'), t, BTN('1'), BTN('2')])),
+    line(FL, [TV('Item 2'), TV('xItem 20x'), TV('ITEM 20')]),
+    line(FL, [...items, line(FL, [...items, ...items, ...items]), ...items, ...items, ...items, ...items]),
+    ...[...kinds(`${AW}TextView`), `${AW}ImageView`].map(c => line(FL, [n(c, 'c')], { b: { clickable: true } })), line(FL, [TV('c')], { b: { clickable: true } }),
+    ...[...near3('tagged_button'), 'x'].map(id => line(FL, [BTN('1'), line(FL, [TV('1'), BTN('2'), TV('3')]), TV('2'), BTN('3'), TV('4')], { id })),
+    ...[BTN('Inner text'), TV('Inner text'), TV('xInner textx'), TV('INNER TEXT')].map(t => line(FL, [t])),
+  ]),
+};
+
 const treeA = randomTree(14), treeB = randomTree(133);
 
-const SCREENS = [attrs, tree, deep, windows, nest, traps, forms, nested, treeA, treeB];
+const SCREENS = [attrs, tree, deep, windows, nest, traps, forms, nested, treeA, treeB, twins, kin, cover, order, bare];
 
-// The Compose screen is not JSON: ComposeActivity.kt builds it. Only the K cases run on it (audit/spec/cases.js).
+// The Compose screen is not JSON: ComposeActivity.kt builds it. Only the K cases run on it and on traps-k
+// (audit/spec/cases.js).
 const COMPOSE = { name: 'compose', activity: '.ComposeActivity' };
 
-module.exports = { SCREENS, COMPOSE, randomTree };
+const K_SCREENS = [COMPOSE, trapsK];
+
+module.exports = { SCREENS, K_SCREENS, randomTree };

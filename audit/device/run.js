@@ -10,14 +10,23 @@
 //   skip   the XPath does what `finds` says; `tried` differs from the XPath on some screen
 //   node audit/device/run.js [--forms] [--resume] [--only A01,K02] [--screens attrs,tree] [--summary]
 //   → audit/device/results/s.json, with --forms (audit/spec/forms.js instead of the S cases) forms.json
+//
+// --mutants: the wrong class chains of mutants.js instead of the right ones. A mutant is killed when on some screen it
+// returns what the XPath does not (for a close case: what the warning does not cover) or the server refuses it; after
+// that it runs nowhere else. A survivor needs a reason in survivors.js (`explained`), otherwise the run fails. A lost
+// session or connection kills nothing: the mutant is `not run`, --resume tries again.
+//   node audit/device/run.js --mutants [--plan] [--resume] [--only A01] [--screens attrs] [--summary]
+//   → audit/device/results/mutants.json
 'use strict';
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { wd, CC, Session, launch, requirePower, device, stack, sleep } = require('./wd');
-const { SCREENS, COMPOSE } = require('./screens');
+const { wd, CC, FINGERPRINT, Session, launch, requirePower, device, stack, sleep } = require('./wd');
+const { SCREENS, K_SCREENS } = require('./screens');
 const spec = require('../spec/cases');
 const forms = require('../spec/forms');
+const { planMutants, nameOf, killedByCount, judgeMutant, verdictOf } = require('./mutants');
+const { REASONS } = require('./survivors');
 
 const args = process.argv.slice(2);
 const FORMS = args.includes('--forms');
@@ -116,7 +125,162 @@ function summarize(doc) {
   return { t, bad };
 }
 
-(async () => {
+// ---- mutants
+
+const MUTANTS_OUT = path.join(__dirname, 'results', 'mutants.json');
+// the screens that tell the most apart come first: a killed mutant does not run on the rest
+const FIRST = ['attrs', 'tree', 'traps', 'nest', 'nested', 'forms'];
+const rank = s => (FIRST.includes(s.name) ? FIRST.indexOf(s.name) : FIRST.length);
+const PAIRS_PER_MIN = 8000 / 68; // the device fuzz; a mutant pair does less, so this is on the slow side
+
+// The fewest pairs to expect: every mutant dies on the first screen where the XPath finds something (s.json)
+function fewestPairs(plan) {
+  const { runs } = JSON.parse(fs.readFileSync(path.join(__dirname, 'results', 's.json'), 'utf8'));
+  let n = 0;
+  for (const m of plan.mutants.values()) {
+    const names = Object.keys(m.screens), at = names.findIndex(s => parseInt(runs[`${m.id}|${s}`]?.n, 10) > 0);
+    n += at < 0 ? names.length : at + 1;
+  }
+  return n;
+}
+
+function summarizeMutants(doc, plan) {
+  const totals = {}, kinds = {}, open = [];
+  doc.verdicts = {};
+  for (const m of plan.mutants.values()) {
+    const v = verdictOf(m, doc.runs[m.key]);
+    const name = nameOf(m), reason = REASONS.get(name);
+    if (v.verdict === 'survived' && reason) Object.assign(v, { verdict: 'explained', why: reason });
+    doc.verdicts[m.key] = { id: m.id, kind: m.kind, ...v };
+    totals[v.verdict] = (totals[v.verdict] || 0) + 1;
+    kinds[m.kind] = { ...kinds[m.kind], [v.verdict]: (kinds[m.kind]?.[v.verdict] || 0) + 1 };
+    if (['survived', 'not run'].includes(v.verdict)) open.push(`${v.verdict}: ${name}`);
+    if (v.verdict === 'killed' && reason) open.push(`has a reason in survivors.js but ${v.by} kills it: ${name}`);
+  }
+  Object.assign(doc, { totals, kinds });
+  return open;
+}
+
+async function runMutants() {
+  if (FORMS) throw new Error('--mutants works on the S cases, not on --forms');
+  const plan = planMutants([...[...SCREENS].sort((a, b) => rank(a) - rank(b)).map(screen => ({ screen, cases: CASES })), ...K_SCREENS.map(screen => ({ screen, cases: K_CASES }))]);
+  const min = n => Math.round(n / PAIRS_PER_MIN);
+  if (args.includes('--plan')) {
+    const kinds = {}; for (const m of plan.mutants.values()) kinds[m.kind] = (kinds[m.kind] || 0) + 1;
+    const least = fewestPairs(plan);
+    console.log(`${plan.mutants.size} mutants of ${new Set([...plan.mutants.values()].map(m => m.id)).size} cases`, kinds);
+    console.log(`pairs: ${least} (≈${min(least)} min) when each dies where its XPath first finds something, ${plan.pairs} (≈${min(plan.pairs)} min) when none dies`);
+    return;
+  }
+  const keep = args.some(a => ['--resume', '--summary', '--only', '--screens'].includes(a)) && fs.existsSync(MUTANTS_OUT);
+  const doc = keep ? JSON.parse(fs.readFileSync(MUTANTS_OUT, 'utf8')) : { runs: {} };
+  // what is no longer planned, and what ran on another screen or case text, goes away
+  for (const [k, runs] of Object.entries(doc.runs)) {
+    const m = plan.mutants.get(k);
+    for (const [s, r] of Object.entries(runs)) if (m?.screens[s] !== r.ran) delete runs[s];
+    if (!Object.keys(runs).length) delete doc.runs[k];
+  }
+  const save = () => {
+    const open = summarizeMutants(doc, plan), { runs, verdicts, ...head } = doc;
+    const lines = o => `{\n${Object.entries(o).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n }`;
+    fs.writeFileSync(MUTANTS_OUT, `${JSON.stringify(head, null, 1).slice(0, -2)},\n "verdicts": ${lines(verdicts)},\n "runs": ${lines(runs)}\n}\n`);
+    return open;
+  };
+  const report = () => {
+    const open = save();
+    console.log(doc.totals, doc.kinds);
+    for (const o of open.slice(0, 60)) console.log(o);
+    if (open.length > 60) console.log(`… ${open.length - 60} more in ${path.relative(process.cwd(), MUTANTS_OUT)}`);
+    process.exitCode = open.length ? 1 : 0;
+  };
+  if (args.includes('--summary')) { report(); return; }
+
+  const todoOn = (screen, row) => (only && !only.includes(row.c.id) ? [] : row.keys.filter(k => {
+    if (onScreens) return true;
+    return !doc.runs[k]?.[screen.name] && verdictOf(plan.mutants.get(k), doc.runs[k]).verdict !== 'killed';
+  }));
+  const host = requirePower();
+  const open = () => Session.open({ 'appium:adbExecTimeout': 120000, 'appium:uiautomator2ServerInstallTimeout': 120000, 'appium:uiautomator2ServerLaunchTimeout': 120000 });
+  let s = await open(), pairs = 0, lostPairs = 0;
+  Object.assign(doc, { date: new Date().toISOString().slice(0, 10), host, device: device(), stack: stack(s) });
+  const t0 = Date.now(), minutes = () => ((Date.now() - t0) / 6e4).toFixed(1);
+  try {
+    for (const { screen, rows } of plan.screens) {
+      if (onScreens && !onScreens.includes(screen.name)) continue;
+      const work = rows.map(r => ({ c: r.c, keys: todoOn(screen, r) })).filter(r => r.keys.length);
+      if (!work.length) continue;
+      let lost = 0, dead = 0;
+      try {
+        await launch(screen, screen.toast ? 4500 : 500); // the toast goes away first: it would differ between two reads
+        const f = new StrictFinder(s);
+        for (const [i, { c, keys }] of work.entries()) {
+          const got = await mutantsOfCase(f, c, keys, k => plan.mutants.get(k).chain);
+          for (const k of keys) {
+            if (!got[k]) { lost++; continue; }
+            (doc.runs[k] ||= {})[screen.name] = { ...got[k], ran: plan.mutants.get(k).screens[screen.name] };
+            pairs++;
+          }
+          if (i % 25 === 24) { save(); console.log(`${screen.name}: ${i + 1}/${work.length} cases · ${minutes()} min`); }
+          dead = keys.some(k => got[k]) ? 0 : dead + 1;
+          if (dead === 3) break; // the session is gone; a new one for the next screen
+        }
+      } catch (e) { lost++; console.log(`${screen.name}: ${e.message.split('\n')[0].slice(0, 160)}`); }
+      if (lost) { lostPairs += lost; await s.close(); s = await open(); }
+      save();
+      console.log(`${screen.name} done · ${pairs} pairs, ${lostPairs} lost · ${JSON.stringify(doc.totals)} · ${minutes()} min`);
+    }
+  } finally { save(); await s.close(); }
+  report();
+}
+
+// Like Finder, but an attribute that cannot be read is an error, not "": a lost session must not look like a difference.
+class StrictFinder {
+  constructor(s) { this.s = s; this.seen = new Map(); }
+  async read(id) {
+    if (!this.seen.has(id)) {
+      const v = await Promise.all(FINGERPRINT.map(a => this.s.attr(id, a)));
+      this.seen.set(id, v.map(x => (x == null || x === 'null' ? '' : String(x))).join('|'));
+    }
+    return this.seen.get(id);
+  }
+  // ids or { error }
+  async ids(using, value, from) {
+    try { return (await wd('POST', this.s.url(from ? `/element/${from}/elements` : '/elements'), { using, value })).map(e => e[ELEMENT]); }
+    catch (e) { return { error: e.message.split('\n')[0].slice(0, 300) }; }
+  }
+  async list(ids) {
+    if (ids.error) return ids;
+    try { const out = []; for (const id of ids) out.push(await this.read(id)); return out; }
+    catch (e) { return { error: `not read: ${e.message.split('\n')[0].slice(0, 200)}` }; }
+  }
+}
+
+// → { key: { killed, n } or null when it did not run }
+async function mutantsOfCase(f, c, keys, chainOf) {
+  let from;
+  if (c.from) {
+    const r = await f.ids('xpath', c.from);
+    if (r.error) return {};
+    if (!r.length) return Object.fromEntries(keys.map(k => [k, { killed: null, n: 'no start' }]));
+    from = r[0];
+  }
+  const want = await f.list(await f.ids('xpath', c.xpath, from));
+  if (want.error) return {};
+  const out = {};
+  for (const k of keys) {
+    const ids = await f.ids(CC, chainOf(k), from);
+    const enough = ids.error || killedByCount(c, want.length, ids.length);
+    out[k] = judgeMutant(c, want, enough ? ids : await f.list(ids));
+  }
+  // the right chain last: when it fails too, the screen has changed and the kills prove nothing
+  const right = judgeMutant(c, want, await f.list(await f.ids(CC, c.chain, from)));
+  if (!right || right.killed) { console.log(`${c.id}: the right chain fails here: ${right ? `${right.killed} ${right.n}` : 'not run'}`); return {}; }
+  return out;
+}
+
+if (require.main !== module) module.exports = { mutantsOfCase, summarizeMutants };
+else if (args.includes('--mutants')) runMutants().catch(e => { console.error(e); process.exit(1); });
+else (async () => {
   const keep = args.some(a => ['--resume', '--summary', '--only', '--screens'].includes(a)) && fs.existsSync(OUT);
   const doc = keep ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { runs: {}, facts: {} };
   const report = () => { const { t, bad } = summarize(doc); fs.writeFileSync(OUT, JSON.stringify(doc, null, 1) + '\n'); console.log(t); for (const b of bad) console.log(b); return bad.length; };
@@ -128,9 +292,9 @@ function summarize(doc) {
   Object.assign(doc, { date: new Date().toISOString().slice(0, 10), host, device: device(), stack: stack(s) });
   const t0 = Date.now();
   try {
-    for (const sc of [...SCREENS, COMPOSE]) {
+    for (const sc of [...SCREENS, ...K_SCREENS]) {
       if (onScreens && !onScreens.includes(sc.name)) continue;
-      const wanted = (sc === COMPOSE ? K_CASES : CASES).filter(c => (only ? only.includes(c.id) : true));
+      const wanted = (K_SCREENS.includes(sc) ? K_CASES : CASES).filter(c => (only ? only.includes(c.id) : true));
       const todo = wanted.filter(c => onScreens || only || doc.runs[`${c.id}|${sc.name}`]?.ran !== what(c));
       const facts = sc.name === 'attrs' && !only ? [...REJECTED, ...FACTS] : [];
       if (!todo.length) continue;

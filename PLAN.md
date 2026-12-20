@@ -100,7 +100,10 @@ Not proposed: `llm-benchmark` (no model comparison in this plan), third-party pl
 | 3 | `(//A//B)[n]` looked exact in the source, the device said no | a correction round | every form with a position or an axis gets a device case before the converter |
 | 4 | Rules written as "case-insensitive", "no flags" from memory of the API | wrong reference rows, fixed after the fuzz | rows cite file and line at the server tag, then the device |
 | 5 | Client support assumed (stage 0 of this project: ".NET also has the names") | wrong for released .NET and for WebdriverIO | client table above; stage 4 checks each call against the released client |
-| 6 | Random fuzz screens killed 62 % of the mutants | matrix screens and a rerun | matrix screens from the first fuzz run |
+| 6a | Docs | [README](README.md) as the npm page, [docs/reference.md](docs/reference.md), [docs/results.md](docs/results.md); examples checked against the converter, commands against the packed package in a clean folder | ≈20 min | ≈4 % | Opus 5.5 medium | done 2026-12-20 |
+| 6b | Upstream watch and package | a quarterly workflow (the 7th of January, April, July, October) that opens an issue on a new npm latest of Appium or the driver; `files`, `keywords`, `homepage` in `package.json`; `npm pack` checked | ≈15 min | ≈3 % | Sonnet 5.5 medium | planned |
+| 6c | Playground | GitHub Pages page from the library's own modules, parity check on all S cases, link in the README | ≈25 min | ≈5 % | Sonnet 5.5 medium | planned |
+| 6d | Release 1.0.0 | after 6c, so that the npm page has the playground link: version PR (README: badge instead of "Not on npm yet"), tag, `npm publish` by the user, `npx` check in a clean folder, GitHub release | ≈10 min | ≈2 % | Sonnet 5.5 low | planned |
 
 ## Scope
 
@@ -160,6 +163,8 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-19 | Client calls are checked against the latest releases, not the first ones with the strategy; the first ones are only the minimum versions in the README | users upgrade to the current client | user |
 | 2026-12-19 | Close locators are rewritten with a warning; `--exact` leaves them alone | the preview shows the warning before anything is written | Claude, stage 4 |
 | 2026-12-19 | The remaining stages run on Opus 5.5 medium; stage 5 is split into two windows (fuzz, then mutants) | cost and context use | user |
+| 2026-12-20 | The upstream watch runs once a quarter, on the 7th of January, April, July and October, as in the sibling converters | one schedule for all converters, chosen to match the Sauce Labs image updates; this project still targets npm latest, because the Sauce image is behind for now | user |
+| 2026-12-20 | Physical phones and other Android versions are not checked; the README says so and asks for issues | cost | user |
 
 ## Risks and limits
 

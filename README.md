@@ -1,10 +1,9 @@
 # xpath-to-android-class-chain
 
+[![npm](https://img.shields.io/npm/v/xpath-to-android-class-chain)](https://www.npmjs.com/package/xpath-to-android-class-chain)
+
 Rewrites Appium XPath locators in Android tests as UiAutomator2 class chains (`-android class chain`), the call and the
 string together. A locator with no class chain that finds the same elements is left alone, with the reason.
-
-**Not on npm yet.** Until 1.0.0 is published, clone the repository and run `node xpath-to-android-class-chain.js` in
-place of `npx xpath-to-android-class-chain`.
 
 ## Try it
 

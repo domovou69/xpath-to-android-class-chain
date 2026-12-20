@@ -1,7 +1,6 @@
 {
   "name": "xpath-to-android-class-chain",
-  "version": "0.0.0",
-  "private": true,
+  "version": "1.0.0",
   "description": "XPath to Android class chain converter for Appium (UiAutomator2): rewrites locators in test code",
   "license": "MIT",
   "keywords": [

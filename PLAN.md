@@ -121,7 +121,10 @@ xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from t
 | 2 | Edge cases and oracle | [211 S cases](audit/spec/cases.js) (155 exact, 18 close, 38 skip; one skip added in stage 3) and 18 chain facts, all confirmed on the device; `spec:check`; [R list](audit/corpus/r-list.json) frozen: 1610 distinct Android XPaths, 1308 exact, 96 close, 206 skip | ≈2 h | ≈24 % | Opus 5.5 medium | done |
 | 3 | Converter core | [lib/converter.js](lib/converter.js): XPath → exact, close with warnings (and whether findElement is right) or skip with a reason; [offline model](audit/model.js) of both engines with a fuzz; [73 forms](audit/spec/forms.js) confirmed on the device. S 94.8, R 96.3 (against the labels), C 87.4; on S 0 wrong, 0 missed; on R 1 missed | ≈3 h | ≈36 % | **Opus 5.5 high** | done |
 | 4 | Scanner and strategy rewrite | [lib/scanner.js](lib/scanner.js) and the [command line](xpath-to-android-class-chain.js): Java, Kotlin, Python, Ruby rewritten; C#, JS/TS, data files reported; preview, `--write`, `--exact`, `--json`. On the [20 corpus projects](audit/corpus/scan.json): 3634 locators, 1101 changed in 191 files (65 close), 1754 reported, 779 skipped, 0 files damaged. No Ruby in the corpus: fixtures only | ≈2 h | ≈24 % | Opus 5.5 medium | done |
-| 5 | Device fuzz and mutants | every converted real-world XPath on random and matrix screens, mutants per S case; 0 wrong | ≈2.5 h | ≈30 % | Opus 5.5 medium, two windows | planned |
+| 5a-1 | Fuzz run | `audit/device/fuzz.js`: every converted XPath of R on random, matrix and witness screens, differences only counted; then a short speed check of the long forms (3 passes) while the emulator is up | ≈10 min + 1–2 h in the background | ≈3 % | Sonnet 5.5 low | done 2026-12-20: 7998 pairs, 0 wrong, 0 not run, 68 vacuous (of 1403 XPaths); long forms: results/speed-long.json |
+| 5a-2 | Differences | cause of each wrong or vacuous pair, fixes, only the affected pairs again; 0 wrong. Skipped when 5a-1 finds none | ≈40 min | ≈8 % | Opus 5.5 medium | done 2026-12-20: all 68 vacuous came from the screens, not the converter (54 paths from the window root built 3 levels too deep, 9 steps after `(…)[n]`, 5 child steps with `@index`); 295 pairs run again; now 8073 pairs, 1403 of 1403 XPaths confirmed, 0 wrong, 0 vacuous |
+| 5a-3 | Score and PR | R wrong count from the device in `audit/score.js`, one review round, PR | ≈30 min | ≈6 % | Opus 5.5 medium | done 2026-12-20: S 94.8, R 96.3 (0 wrong, from the device), C 87.4, the same as before; a converted R locator without a current device verdict is now an error |
+| 5b | Mutants | mutants per S case; split before the start if over 40 min | estimate at the start | – | Opus 5.5 medium | planned |
 | 6 | Docs, upstream watch, release | reference for users, watch on npm latest, npm 1.0.0 (published by the user), playground | ≈1.5 h | ≈18 % | Opus 5.5 medium | planned |
 | | Total | | ≈12.5 h over 6 sessions | ≈150 % of one window | | |
 
@@ -160,10 +163,11 @@ recorded reason; 6, `npx` works in a clean folder.
 
 - The strategy is weeks old and the driver ships several times a week: pins stay fixed within a stage and move between
   stages, with the S cases re-run.
-- The order and first-element forms are long (`//A/B` goes up and down again). Their speed was not measured; check it in
-  stage 5 on a large screen.
+- The order and first-element forms are long (`//A/B` goes up and down again). Measured on two large screens
+  (`audit/device/results/speed-long.json`): findElements is 60-80 ms slower than the XPath for `[n]` and following-sibling
+  on a flat list of 400 elements, about equal elsewhere.
 - The R labels come from [r-list.js](audit/spec/r-list.js), which reads the reference rows, not from the device. Stage 5
-  runs every converted one; a label the device refutes is reported, the list stays as frozen. The converter already differs from 10 labels (`node audit/score.js --list`).
+  ran every converted one and found no wrong conversion; the list stays as frozen. The converter already differs from 10 labels (`node audit/score.js --list`).
 - 22 of the 29 close forms and the S case P02 never differed from the XPath on the test screens (`shown: false` in
   `audit/device/results/forms.json`): their warning follows from the reference rows, not from a seen difference.
 

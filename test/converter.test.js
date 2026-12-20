@@ -48,6 +48,11 @@ test('S has no wrong, missed or unproven case', () => {
   assert.deepStrictEqual({ wrongS, missedS, notRunS }, { wrongS: [], missedS: [], notRunS: [] });
 });
 
+test('every converted locator of R has a current device verdict, none is wrong', () => {
+  const { wrongR, notRunR } = score();
+  assert.deepStrictEqual({ wrongR, notRunR }, { wrongR: [], notRunR: [] });
+});
+
 test('the model of both engines finds no wrong form', () => {
   for (const [seed, root] of [[1, false], [2, true]]) assert.deepStrictEqual(fuzz(seed, 1500, root, 60).bad, []);
 });

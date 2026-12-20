@@ -25,7 +25,7 @@ status of each stage are in [PLAN.md](PLAN.md).
   descendant steps, per element on axes. Results are not sorted into document order.
 - `audit/feasibility/` is a record. Change it only to keep the scripts running.
 - No script may read a neighbouring checkout.
-- README.md will be the npm page: short; details go to `docs/`.
+- README.md is the npm page: short; details go to `docs/`.
 
 ## Commands
 

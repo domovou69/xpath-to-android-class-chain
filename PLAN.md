@@ -100,10 +100,6 @@ Not proposed: `llm-benchmark` (no model comparison in this plan), third-party pl
 | 3 | `(//A//B)[n]` looked exact in the source, the device said no | a correction round | every form with a position or an axis gets a device case before the converter |
 | 4 | Rules written as "case-insensitive", "no flags" from memory of the API | wrong reference rows, fixed after the fuzz | rows cite file and line at the server tag, then the device |
 | 5 | Client support assumed (stage 0 of this project: ".NET also has the names") | wrong for released .NET and for WebdriverIO | client table above; stage 4 checks each call against the released client |
-| 6a | Docs | [README](README.md) as the npm page, [docs/reference.md](docs/reference.md), [docs/results.md](docs/results.md); examples checked against the converter, commands against the packed package in a clean folder | ≈20 min | ≈4 % | Opus 5.5 medium | done 2026-12-20 |
-| 6b | Upstream watch and package | a quarterly workflow (the 7th of January, April, July, October) that opens an issue on a new npm latest of Appium or the driver; `files`, `keywords`, `homepage` in `package.json`; `npm pack` checked | ≈15 min | ≈3 % | Sonnet 5.5 medium | done 2026-12-20: `upstream-schedule.yml` + `audit/upstream/check.js` (tested on same, new and duplicate cases); `files` cuts the package from 114 files / 748 kB to 12 files / 38 kB; packed archive installed and run in a clean folder; `stage0/` moved to `audit/feasibility/` |
-| 6c | Playground | GitHub Pages page from the library's own modules, parity check on all S cases, link in the README | ≈25 min | ≈5 % | Sonnet 5.5 medium | done 2026-12-20 (PR #12): `site/` builds `lib/converter.js` + `xpath.js` + `predicate.js` into one browser script, `site/check.js` (in `npm test` and before each deploy) matches the page with the library on 211 S cases, `pages.yml`, [docs/playground.md](docs/playground.md); live, Pages enabled |
-| 6d | Release 1.0.0 | after 6c, so that the npm page has the playground link: version PR (README: badge instead of "Not on npm yet"), tag, `npm publish` by the user, `npx` check in a clean folder, GitHub release | ≈10 min | ≈2 % | Sonnet 5.5 low | done 2026-12-20: [1.0.0 on npm](https://www.npmjs.com/package/xpath-to-android-class-chain), tag `v1.0.0`, [GitHub release](https://github.com/domovou69/xpath-to-android-class-chain/releases/tag/v1.0.0); `npx` in a clean folder prints 1.0.0 and converts a test XPath. CI moved to Node 24 and 26 in the same session (PR #14) |
 
 ## Scope
 
@@ -130,7 +126,11 @@ xpath-to-uiselector (≈12 % per hour), not measured here. Wall times are from t
 | 5b-1 | Mutant generator | `audit/device/mutants.js`: wrong class chains for each of the 173 converted S cases; `run.js --mutants` with the verdict; tests; no emulator | ≈20 min | ≈5 % | Opus 5.5 medium | done 2026-12-20: 1965 mutants, 17247 pairs at most; a killed mutant does not run again, so 35–60 min expected at the fuzz speed (147 min if none died) |
 | 5b-2 | Mutant run | `run.js --mutants` on the emulator, survivors only counted; then `speed-long.js` again (3 passes) | ≈10 min + about 1 h in the background | ≈3 % | Sonnet 5.5 low | done 2026-12-20: 1479 of 1965 mutants killed, 486 survived, 0 not run; 6797 pairs, 0 lost, 6 min. findElement times confirmed |
 | 5b-3 | Survivors and PR | a trap or a recorded reason for every surviving mutant, the affected cases again, one review round, PR | ≈40 min | ≈8 % | Opus 5.5 medium | done 2026-12-20: of 1965 mutants 1855 killed, 110 survive with a [recorded reason](audit/device/survivors.js), 0 without; six new trap screens, all 211 S cases confirmed on them, converter unchanged; S 94.8, R 96.3, C 87.4 as before |
-| 6 | Docs, upstream watch, release | reference for users, watch on npm latest, npm 1.0.0 (published by the user), playground | ≈1.5 h | ≈18 % | Opus 5.5 medium | planned |
+| 6a | Docs | [README](README.md) as the npm page, [docs/reference.md](docs/reference.md), [docs/results.md](docs/results.md); examples checked against the converter, commands against the packed package in a clean folder | ≈20 min | ≈4 % | Opus 5.5 medium | done 2026-12-20 |
+| 6b | Upstream watch and package | a quarterly workflow (the 7th of January, April, July, October) that opens an issue on a new npm latest of Appium or the driver; `files`, `keywords`, `homepage` in `package.json`; `npm pack` checked | ≈15 min | ≈3 % | Sonnet 5.5 medium | done 2026-12-20: `upstream-schedule.yml` + `audit/upstream/check.js` (tested on same, new and duplicate cases); `files` cuts the package from 114 files / 748 kB to 12 files / 38 kB; packed archive installed and run in a clean folder; `stage0/` moved to `audit/feasibility/` |
+| 6c | Playground | GitHub Pages page from the library's own modules, parity check on all S cases, link in the README | ≈25 min | ≈5 % | Sonnet 5.5 medium | done 2026-12-20 (PR #12): `site/` builds `lib/converter.js` + `xpath.js` + `predicate.js` into one browser script, `site/check.js` (in `npm test` and before each deploy) matches the page with the library on 211 S cases, `pages.yml`, [docs/playground.md](docs/playground.md); live, Pages enabled |
+| 6d | Release 1.0.0 | after 6c, so that the npm page has the playground link: version PR (README: badge instead of "Not on npm yet"), tag, `npm publish` by the user, `npx` check in a clean folder, GitHub release | ≈10 min | ≈2 % | Sonnet 5.5 low | done 2026-12-20: [1.0.0 on npm](https://www.npmjs.com/package/xpath-to-android-class-chain), tag `v1.0.0`, [GitHub release](https://github.com/domovou69/xpath-to-android-class-chain/releases/tag/v1.0.0); `npx` in a clean folder prints 1.0.0 and converts a test XPath. CI moved to Node 24 and 26 in the same session (PR #14) |
+| 6 | Docs, upstream watch, release | reference for users, watch on npm latest, npm 1.0.0 (published by the user), playground | ≈1.5 h | ≈18 % | Opus 5.5 medium | done 2026-12-20: 6a–6d below, 1.0.0 on npm |
 | | Total | | ≈12.5 h over 6 sessions | ≈150 % of one window | | |
 
 Cheaper path: drop the playground (≈30 min) and the Compose cases (≈20 min); ship Java, Kotlin and Python only in
@@ -143,7 +143,7 @@ recorded reason; 6, `npx` works in a clean folder.
 
 ## After the release
 
-- WebdriverIO: a PR that adds the `-android class chain` prefix. Starts only after the converter is on npm (stage 6).
+- WebdriverIO: a PR that adds the `-android class chain` prefix. The converter is on npm (1.0.0), so this is the next task, outside the stages.
   Until a WebdriverIO release has the prefix, JS/TS is reported, not written.
 
 ## Decisions
@@ -165,6 +165,7 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-19 | The remaining stages run on Opus 5.5 medium; stage 5 is split into two windows (fuzz, then mutants) | cost and context use | user |
 | 2026-12-20 | The upstream watch runs once a quarter, on the 7th of January, April, July and October, as in the sibling converters | one schedule for all converters, chosen to match the Sauce Labs image updates; this project still targets npm latest, because the Sauce image is behind for now | user |
 | 2026-12-20 | Physical phones and other Android versions are not checked; the README says so and asks for issues | cost | user |
+| 2026-12-20 | CI on Node 24 and 26 only, `engines.node >=24`, actions at their current majors (PR #14, same change in the sibling converters) | Node 20 and 22 are end of life and the actions forced Node 24; customers are not affected | user |
 
 ## Risks and limits
 

@@ -6,7 +6,7 @@ How the project is kept correct when Appium changes: six steps, two loops. Adapt
 
 ```mermaid
 flowchart LR
-  W["1 Watch<br/>CI (stage 6)"] --> A["2 Analyse<br/>Claude"]
+  W["1 Watch<br/>CI"] --> A["2 Analyse<br/>Claude"]
   A --> C["3 Check<br/>emulator"]
   C --> R["4 Review<br/>fresh context"]
   R --> P["5 PR + merge<br/>maintainer"]
@@ -25,7 +25,7 @@ flowchart LR
 | 5 PR + merge | maintainer | merged PR, closed issue |
 | 6 Release | maintainer publishes | npm version, tag, GitHub release |
 
-## 1. Watch *(stage 6)*
+## 1. Watch
 
 Target: the **latest npm release** of `appium-uiautomator2-driver` and the server it pins. The watched files are the ones
 the reference rows cite: the server's `utils/classchain/`, `utils/predicate/`, the attribute reads and the page

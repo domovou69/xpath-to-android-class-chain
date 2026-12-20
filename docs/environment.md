@@ -34,7 +34,7 @@ version here changes, the affected results are re-run.
 | Item | Value |
 | --- | --- |
 | Machine | Apple M1 Pro, 16 GB |
-| Node | CI runs 20, 22, 24 and 26; Appium itself needs 22.22.2 or newer |
+| Node | CI runs 24 and 26; the package needs Node 24 or newer |
 | JDK, Android SDK | JDK bundled with Android Studio, `~/Library/Android/sdk`; Appium needs `ANDROID_HOME` and `JAVA_HOME` exported |
 
 ## Oracle app

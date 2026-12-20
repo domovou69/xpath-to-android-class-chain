@@ -13,7 +13,7 @@ const ADB = SDK ? `${SDK}/platform-tools/adb` : 'adb';
 const PKG = 'io.github.domovou69.locatorlab';
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const CC = '-android class chain';
-const UI = '-android uiautomator'; // only for speed comparisons (stage0/speed.js)
+const UI = '-android uiautomator'; // only for speed comparisons (audit/feasibility/speed.js)
 // attributes that identify an element in a result list; bounds tell apart nodes with equal attributes
 const FINGERPRINT = ['class', 'resource-id', 'text', 'content-desc', 'bounds'];
 

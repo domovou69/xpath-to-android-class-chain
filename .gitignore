@@ -1,5 +1,5 @@
 node_modules/
-stage0/pilot/runs/*.tmp
+audit/feasibility/llm-pilot/runs/*.tmp
 
 # npm pack output
 *.tgz

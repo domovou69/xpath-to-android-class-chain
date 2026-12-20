@@ -11,7 +11,7 @@ and EPL-2.0 (PsychoPath).
 | [predicate.md](predicate.md) | predicate syntax, operators, `nil`, case folding, `MATCHES` | `PR-…` |
 | [attributes.md](attributes.md) | how a class chain and the XPath page source read the same attribute | `AT-…` |
 | [xpath.md](xpath.md) | PsychoPath XPath 2.0 as the server runs it | `XP-…` |
-| [changes-since-11.5.0.md](changes-since-11.5.0.md) | what changed since the server of stage 0 | |
+| [changes-since-11.5.0.md](changes-since-11.5.0.md) | what changed since the server of the feasibility run | |
 
 Paths are shortened:
 
@@ -30,7 +30,7 @@ how the row was first established:
 - **source**: read only.
 - **JVM**: the server's own parser and evaluator also ran on a computer, with a fake tree. This proves what the code
   does, not what Android reports.
-- **stage 0**: seen on the device with server 11.5.0.
+- **feasibility run**: seen on the device with server 11.5.0.
 - **device**: measured or corrected in stage 2 on the pinned stack (S cases, `audit/device/order-probe.js`).
 
 The JVM comparison ran 38 pairs of XPath and class chain on 4000 random trees (three class names, six levels) against

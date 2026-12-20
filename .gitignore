@@ -9,3 +9,6 @@ audit/feasibility/llm-pilot/runs/*.tmp
 
 # Local-only values (device ids, paths)
 .env.local
+
+# Playground build
+_site/

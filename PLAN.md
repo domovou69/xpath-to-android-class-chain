@@ -143,8 +143,10 @@ recorded reason; 6, `npx` works in a clean folder.
 
 ## After the release
 
-- WebdriverIO: a PR that adds the `-android class chain` prefix. The converter is on npm (1.0.0), so this is the next task, outside the stages.
-  Until a WebdriverIO release has the prefix, JS/TS is reported, not written.
+- WebdriverIO: an issue instead of a PR, the maintainers write the code:
+  [webdriverio#16648](https://github.com/webdriverio/webdriverio/issues/16648) (2026-12-21) asks for
+  `-android class chain` in `DIRECT_SELECTOR_REGEXP`. Until a WebdriverIO release has the prefix, JS/TS is reported,
+  not written; the upstream watch tells when the prefix appears.
 
 ## Decisions
 
@@ -166,6 +168,7 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-20 | The upstream watch runs once a quarter, on the 7th of January, April, July and October, as in the sibling converters | one schedule for all converters, chosen to match the Sauce Labs image updates; this project still targets npm latest, because the Sauce image is behind for now | user |
 | 2026-12-20 | Physical phones and other Android versions are not checked; the README says so and asks for issues | cost | user |
 | 2026-12-20 | CI on Node 24 and 26 only, `engines.node >=24`, actions at their current majors (PR #14, same change in the sibling converters) | Node 20 and 22 are end of life and the actions forced Node 24; customers are not affected | user |
+| 2026-12-21 | WebdriverIO: an issue ([#16648](https://github.com/webdriverio/webdriverio/issues/16648)), not a PR | the prefix is a one-line change the maintainers can make; an issue asks without pushing | user |
 
 ## Risks and limits
 

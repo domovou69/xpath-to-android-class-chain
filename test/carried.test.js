@@ -27,7 +27,7 @@ test('every Android literal of the corpus decodes and parses, or is rejected wit
 });
 
 test('the screen generator runs with any converter', () => {
-  // a stand-in converter: single-step text tests only, so no long absolute path reaches generate()
+  // a stand-in converter: single-step text tests only
   const convert = e => {
     const d = decodeEntry(e);
     if (!d || !/^\/\/[\w.]+\[@text="[^"]*"\]$/.test(d.value)) return { outcome: 'skip' };
@@ -40,6 +40,15 @@ test('the screen generator runs with any converter', () => {
   assert.deepStrictEqual(a, b);
   assert.deepStrictEqual(a.nogen, []);
   for (const batch of a.batches) for (const sc of batch.screens) assert.ok(stats(sc).b64kb <= 100);
+});
+
+test('a long path from the window root is left out, it does not stop the screen generator', () => {
+  const step = c => `/android.widget.${c}Layout`;
+  const items = [`/hierarchy${[...'FLFLFLFLFL'].map(c => step(c === 'F' ? 'Frame' : 'Linear')).join('')}`, '//android.widget.TextView[@text="a"]']
+    .map((xpath, i) => ({ key: `k${i}`, xpath }));
+  const g = generate(items);
+  assert.deepStrictEqual(g.nogen, [{ key: 'k0', reason: 'from the window root' }]);
+  assert.deepStrictEqual(g.batches.flatMap(b => b.items), ['k1']);
 });
 
 test('edge-case screens have distinct names', () => {

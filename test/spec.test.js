@@ -26,3 +26,12 @@ test('the R list is frozen: the labels still follow from r-list.js', () => {
   const frozen = JSON.parse(readFileSync(OUT, 'utf8'));
   assert.deepStrictEqual(JSON.parse(JSON.stringify(build())), frozen);
 });
+
+test('the score counts a difference that a close warning does not cover as wrong', () => {
+  const { isWrong } = require('../audit/score');
+  const close = { outcome: 'close', findElement: false, warnings: ['findElements may return the elements in another order'] };
+  assert.strictEqual(isWrong(close, { outcome: 'ORDER', xpath: ['a', 'b'], chain: ['b', 'a'] }), false);
+  assert.strictEqual(isWrong(close, { outcome: 'SET', xpath: ['a'], chain: ['a', 'c'] }), true);
+  assert.strictEqual(isWrong(close, { outcome: 'SET', xpath: [], chain: ['c'] }), true);
+  assert.strictEqual(isWrong(close, { outcome: 'SET', xpath: ['a', 'b'], chain: ['a'] }), true);
+});

@@ -114,7 +114,7 @@ function fuzz(seed, count, rootClass = false, trees = 100) {
   return { distinct: seen.size, outcomes, bad };
 }
 
-module.exports = { fuzz };
+module.exports = { fuzz, judge };
 if (require.main === module) {
   const n = process.argv.slice(2).filter(a => /^\d+$/.test(a)).map(Number);
   const { distinct, outcomes, bad } = fuzz(n[0] ?? 1, n[1] ?? 10000, process.argv.includes('--root'));

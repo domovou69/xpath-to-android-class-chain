@@ -23,7 +23,8 @@
 // Screens are generated once and kept in results/r-fuzz-screens.json; a fix to the converter changes the
 // locators, never the screens. Items that convert only after a fix go into a new batch (`extend`).
 //
-// Known issue: generate() never returns on a long absolute path (docs/known-issues.md).
+// An XPath from the window root (/hierarchy/A/…) never matches inside a cell, and one too long for a cell of its own
+// makes every batch too small: both are left out with a reason (`nogen`); witness.js builds their screens.
 'use strict';
 
 const crypto = require('node:crypto');
@@ -86,7 +87,7 @@ function currentItems(convertEntry, seed = SEED) {
     const it = by.get(r.xpath);
     if (it) { it.ids.push(e.id); it.projects.add(e.project); it.count += e.count; continue; }
     by.set(r.xpath, { key: sha(r.xpath).slice(0, 12), ids: [e.id], projects: new Set([e.project]), count: e.count,
-      outcome: r.outcome, warnings: r.warnings, raw: r.xpath, rawLocator: r.locator, placeholders: r.placeholders, decrement: r.decrement });
+      outcome: r.outcome, findElement: r.findElement, warnings: r.warnings, raw: r.xpath, rawLocator: r.locator, placeholders: r.placeholders, decrement: r.decrement });
   }
   return [...by.values()].map(it => finish(it, seed)).sort((a, b) => (a.key < b.key ? -1 : 1));
 }
@@ -116,8 +117,8 @@ function finish(it, seed) {
     xpath = xpath.replaceAll(pkg, PKG);
     locator = locator.replaceAll(pkg, PKG).replaceAll(pkg.replace(/\./g, '\\.'), PKG.replace(/\./g, '\\.'));
   }
-  return { key: it.key, ids: it.ids, projects: [...it.projects], count: it.count, outcome: it.outcome, warnings: it.warnings,
-    xpath, locator, ...(Object.keys(values).length ? { runtime: values } : {}), ...(pkg ? { package: pkg } : {}) };
+  return { key: it.key, ids: it.ids, projects: [...it.projects], count: it.count, outcome: it.outcome, findElement: it.findElement, warnings: it.warnings,
+    raw: it.rawLocator, xpath, locator, ...(Object.keys(values).length ? { runtime: values } : {}), ...(pkg ? { package: pkg } : {}) };
 }
 
 // ---------------------------------------------------------------------------
@@ -565,22 +566,44 @@ const form = x => x.replace(/"[^"]*"|'[^']*'/g, 'S').replace(/\b(?:android|andro
 
 // items → { batches: [{ id, items: [key], screens: [screen] }] }, starting at batch number `from`; screens are
 // named <prefix><batch>s<screen>
-// opts.matrix: cells with the trap matrix (matrixCell) instead of random misses
+// opts.matrix: cells with the trap matrix (matrixCell) instead of random misses; opts.alone: see roomy()
 function generate(items, seed = SEED, from = 0, prefix = 'b', opts = {}) {
   const ok = [], nogenItems = [];
   for (const it of items) {
-    try { it.shape = shape(it.xpath); ok.push(it); } catch (e) { if (e instanceof NoGen) nogenItems.push({ key: it.key, reason: e.message }); else throw e; }
+    try {
+      it.shape = shape(it.xpath);
+      if (fromRoot(it.xpath)) nogen('from the window root');
+      if (!roomy(it, seed, prefix, opts)) nogen('too long for a cell');
+      ok.push(it);
+    } catch (e) { if (e instanceof NoGen) nogenItems.push({ key: it.key, reason: e.message }); else throw e; }
   }
-  for (let nb = Math.max(1, Math.ceil(ok.length / BATCH)); ; nb++) {
+  for (let nb = Math.max(1, Math.ceil(ok.length / BATCH)); nb <= Math.max(1, ok.length); nb++) {
     const batches = cut(ok, nb, seed, from, prefix, opts);
-    if (batches.every(b => b.screens.every(sc => b64(sc) <= MAX_B64 && fits(sc)))) {
+    if (batches.every(b => b.screens.every(fitsScreen))) {
       for (const it of ok) delete it.shape;
       return { batches, nogen: nogenItems };
     }
   }
+  throw new Error('no batch size gives screens that fit');
 }
 
-const fits = sc => { const m = minSize(sc.root, AREA.w, AREA.h); return m.w >= MIN_PX && m.h >= MIN_PX; };
+// a path with a child step from <hierarchy>
+function fromRoot(xpath) {
+  const at = e => (e.type === 'filter' ? at(e.expr) : e.type === 'union' ? e.items.some(at)
+    : e.root === '/' && e.steps.slice(0, 2).every(s => s.axis === 'child' && s.sep !== '//'));
+  return at(parseXPath(xpath));
+}
+
+// Does the item fit into one tile of a 4-column grid with 5 rows (opts.alone: a screen of its own)? One long item would
+// make every batch small.
+const roomy = (it, seed, prefix, opts) => cut([it], 1, seed, 0, prefix, opts)[0].screens
+  .every(sc => {
+    if (opts.alone) return fitsScreen(sc);
+    const m = minSize(sc.root, AREA.w / 4, AREA.h / 5);
+    return b64(sc) <= MAX_B64 / 4 && m.w >= MIN_PX && m.h >= MIN_PX;
+  });
+
+const fitsScreen = sc => { const m = minSize(sc.root, AREA.w, AREA.h); return b64(sc) <= MAX_B64 && m.w >= MIN_PX && m.h >= MIN_PX; };
 const b64 = sc => Buffer.from(JSON.stringify(sc), 'utf8').toString('base64').length;
 
 function cut(ok, nb, seed, from, prefix, opts) {
@@ -611,7 +634,7 @@ function poolsOf(items) {
       }
     }
   }
-  return { classes: [...classes].sort(), strings: [...strings].sort(), ids: ids.size ? [...ids].sort() : ['a:id/b'] };
+  return { classes: [...classes].sort(), strings: strings.size ? [...strings].sort() : ['x'], ids: ids.size ? [...ids].sort() : ['a:id/b'] };
 }
 
 // cells in a grid of 4 columns
@@ -628,4 +651,4 @@ function stats(sc) {
     b64kb: Math.round(b64(sc) / 102.4) / 10, min: minSize(sc.root, AREA.w, AREA.h) };
 }
 
-module.exports = { SEED, currentItems, generate, stats, shape, form, unescaped };
+module.exports = { SEED, currentItems, generate, stats, shape, form, unescaped, rng, finalize, fitsScreen };

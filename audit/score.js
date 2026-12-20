@@ -6,6 +6,7 @@
 'use strict';
 
 const { convert } = require('../lib/converter');
+const { judge } = require('./model');
 const { CASES, K_CASES } = require('./spec/cases');
 const { decodeEntry } = require('./corpus/decode');
 const corpus = require('./corpus/android-locators.json');
@@ -18,13 +19,16 @@ const round = n => Math.round(n * 10) / 10;
 // the start element of a case with `from`, as the scanner will pass it
 const startOf = c => (c.from ? /([\w.]+)\)?(?:\[\d+\])?$/.exec(c.from)[1] : undefined);
 
+// A stored run of a conversion: a difference a close warning does not cover is as wrong as one of an exact form; a toast
+// is the README's limit
+const isWrong = (r, v, toast) => v.outcome === 'CHAIN_ERROR' || (!!r.findElement && v.first === false) || (['SET', 'ORDER'].includes(v.outcome) && !toast && !!judge(r, v.xpath, v.chain));
+
 // A conversion against the device runs of this XPath and chain: 'wrong' | 'not run' | the outcome
 function onDevice(c, r) {
   if (r.outcome === 'skip') return 'skip';
   const ran = runs.filter(([, v]) => v.ran === [c.xpath, r.locator, c.from || ''].join(' ⇒ ')).map(([, v]) => v);
   if (!ran.length) return 'not run';
-  const bad = v => v.outcome === 'CHAIN_ERROR' || (r.findElement && v.first === false) || (r.outcome === 'exact' && ['SET', 'ORDER'].includes(v.outcome) && !c.toast);
-  return ran.some(bad) ? 'wrong' : r.outcome;
+  return ran.some(v => isWrong(r, v, c.toast)) ? 'wrong' : r.outcome;
 }
 
 function score() {
@@ -58,7 +62,7 @@ function score() {
   };
 }
 
-module.exports = { score, startOf };
+module.exports = { score, startOf, isWrong };
 if (require.main === module) {
   const { differ, ...t } = score();
   console.log(t);

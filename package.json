@@ -37,7 +37,7 @@
     "xpath-to-android-class-chain.js"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "scripts": {
     "test": "node --test",

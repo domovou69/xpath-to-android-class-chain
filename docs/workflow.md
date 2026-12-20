@@ -73,7 +73,7 @@ One review round per change set, in a fresh context.
 
 ## 5. PR and merge
 
-CI runs the unit tests on Node 20, 22, 24 and 26, and once with the parsers of the changed languages installed. The maintainer merges.
+CI runs the unit tests on Node 24 and 26, and once with the parsers of the changed languages installed. The maintainer merges.
 
 ## 6. Release
 

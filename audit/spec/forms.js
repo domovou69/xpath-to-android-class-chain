@@ -3,7 +3,7 @@
 // They are not S cases: the S score keeps its 173 cases with a form.
 //
 //   exact, close   as in cases.js; a close form may show no difference on these screens (`shown: false` in the results)
-//   skip           `tried` is the chain one would guess, the device shows that it is wrong
+//   unsupported           `tried` is the chain one would guess, the device shows that it is wrong
 // `W-A19` is the S case A19 with the chain of the converter.
 'use strict';
 
@@ -13,7 +13,7 @@ const x = s => s.replace(/\{(F|L|G|T|B|V|LV)\}/g, (m, k) => NAMES[k]);
 
 const exact = (id, xpath, chain) => ({ id, xpath: x(xpath), expect: 'exact', chain: x(chain) });
 const close = (id, xpath, chain, first) => ({ id, xpath: x(xpath), expect: 'close', chain: x(chain), first });
-const skip = (id, xpath, reason, tried) => ({ id, xpath: x(xpath), expect: 'skip', finds: 'elements', reason, tried: x(tried) });
+const unsupported = (id, xpath, reason, tried) => ({ id, xpath: x(xpath), expect: 'unsupported', finds: 'elements', reason, tried: x(tried) });
 
 const FORMS = [
   // S cases the converter writes in another way than the hand-written chain
@@ -95,9 +95,9 @@ const FORMS = [
   exact('W64', '//*[@index!="0"]', "**/*[`index != 0`]"),
   exact('W65', '//*[matches(@content-desc,"^$|menu")]', "**/*[`content-desc MATCHES '(?d)(?s:.*)(?:^$|menu)(?s:.*)' OR content-desc == nil`]"),
   // <hierarchy> is a step and is counted in an XPath, but never returned
-  skip('W66', '(//*)[2]', 'the XPath counts <hierarchy>', '**/*[2]'),
-  skip('W67', '//*[.//{T}]/{F}', 'the parent can be <hierarchy>', "**/{F}/..[$class == '{T}'$]/{F}"),
-  skip('W68', '//{L}/../../{F}', 'the parent can be <hierarchy>', '**/{F}/../*/{L}/../../{F}'),
+  unsupported('W66', '(//*)[2]', 'the XPath counts <hierarchy>', '**/*[2]'),
+  unsupported('W67', '//*[.//{T}]/{F}', 'the parent can be <hierarchy>', "**/{F}/..[$class == '{T}'$]/{F}"),
+  unsupported('W68', '//{L}/../../{F}', 'the parent can be <hierarchy>', '**/{F}/../*/{L}/../../{F}'),
 ];
 
 // on the Compose screen only

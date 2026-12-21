@@ -8,7 +8,7 @@
 'use strict';
 
 const { parseXPath } = require('../lib/xpath');
-const { convert } = require('./legacy');
+const { convert } = require('../lib/converter');
 
 const ROOT = 'android.widget.FrameLayout';
 
@@ -75,7 +75,7 @@ function classChain(chain, root) {
 
 // What is wrong with a conversion on one tree, or null
 function judge(r, want, got) {
-  if (r.outcome === 'exact') return want.join() === got.join() ? null : 'exact, but the lists differ';
+  if (r.status === 'exact') return want.join() === got.join() ? null : 'exact, but the lists differ';
   if (r.findElement && want[0] !== got[0]) return 'the first element differs';
   if (got.some(o => !want.includes(o))) return 'finds an element the XPath does not';
   if (want.length !== got.length && !r.warnings.some(w => /returns one element/.test(w))) return 'loses an element without a warning';
@@ -97,14 +97,14 @@ function fuzz(seed, count, rootClass = false, trees = 100) {
     return s;
   };
   const screens = Array.from({ length: trees }, () => tree(rnd, classes));
-  const seen = new Set(), outcomes = { exact: 0, close: 0, skip: 0 }, bad = [];
+  const seen = new Set(), outcomes = { exact: 0, close: 0, unsupported: 0 }, bad = [];
   for (let i = 0; i < count; i++) {
     const x = generate();
     if (seen.has(x)) continue;
     seen.add(x);
     const r = convert(x);
-    outcomes[r.outcome]++;
-    if (r.outcome === 'skip') continue;
+    outcomes[r.status]++;
+    if (r.status === 'unsupported') continue;
     const ast = parseXPath(x);
     for (const root of screens) {
       const want = xpath(ast, root), got = classChain(r.locator, root), why = judge(r, want, got);

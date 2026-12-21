@@ -15,7 +15,7 @@ const { createHash } = require('node:crypto');
 const { wd, CC, Session, launch, requirePower, device, stack } = require('./wd');
 const { SEED, currentItems, generate } = require('./fuzz-screens');
 const { rebase, witnessScreens } = require('./witness');
-const { convert } = require('../legacy');
+const { convert } = require('../../lib/converter');
 const { decodeEntry } = require('../corpus/decode');
 const { judge } = require('../model');
 
@@ -31,7 +31,7 @@ const LOOSE = /\)\[\d+\]\/|[^/]\/[^/]*@index\b/;
 function plan() {
   const items = currentItems(e => {
     const d = decodeEntry(e);
-    return d ? { ...convert(d.value, { placeholders: d.placeholders }), xpath: d.value, placeholders: d.placeholders } : { outcome: 'skip' };
+    return d ? { ...convert(d.value, { placeholders: d.placeholders }), xpath: d.value, placeholders: d.placeholders } : { status: 'unsupported' };
   });
   const byKey = new Map(items.map(i => [i.key, i])), screens = [];
   const left = new Set();
@@ -51,7 +51,7 @@ function plan() {
     const it = byKey.get(k), xpath = rebase(it.xpath);
     if (xpath === it.xpath) continue;
     const r = convert(xpath);
-    if (r.outcome !== it.outcome) throw new Error(`another outcome after rebase: ${it.xpath}`);
+    if (r.status !== it.outcome) throw new Error(`another outcome after rebase: ${it.xpath}`);
     Object.assign(it, { xpath, locator: r.locator });
   }
   const w = witnessScreens([...left].map(k => byKey.get(k)));

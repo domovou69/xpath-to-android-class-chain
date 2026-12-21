@@ -212,7 +212,7 @@ function planMutants(screens) {
 
 // ---- the verdict
 
-const claim = c => ({ outcome: c.expect, findElement: c.first, warnings: c.warning ? [c.warning] : [] });
+const claim = c => ({ status: c.expect, findElement: c.first, warnings: c.warning ? [c.warning] : [] });
 
 // Only the server's own answer about the locator is a refusal; a lost session, a timeout or a proxy error is not.
 const refused = error => /^invalid selector\b/i.test(error);

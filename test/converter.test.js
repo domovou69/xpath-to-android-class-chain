@@ -5,7 +5,6 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { readFileSync } = require('node:fs');
 const { convert: contract } = require('../lib/converter');
-const { convert: legacy } = require('../audit/legacy');
 const { checkResult } = require('../contract/check');
 const { parseXPath } = require('../lib/xpath');
 const { CASES, K_CASES } = require('../audit/spec/cases');
@@ -13,10 +12,10 @@ const { FORMS, K_FORMS } = require('../audit/spec/forms');
 const { startOf, score } = require('../audit/score');
 const { fuzz } = require('../audit/model');
 
-// The cases below speak of outcome 'skip' and reason text (audit/legacy.js); each result is also checked against the contract
+// Each result is also checked against the contract
 const convert = (xpath, opts) => {
   assert.deepStrictEqual(checkResult(contract(xpath, opts)), [], xpath);
-  return legacy(xpath, opts);
+  return contract(xpath, opts);
 };
 
 const forms = [...FORMS, ...K_FORMS];
@@ -25,8 +24,8 @@ const form = id => forms.find(f => f.id === id);
 test('every S case gives its outcome and a chain proven on the device', () => {
   for (const c of [...CASES, ...K_CASES]) {
     const r = convert(c.xpath, { start: startOf(c) });
-    assert.strictEqual(r.outcome, c.expect, `${c.id}: ${r.reason || r.warnings}`);
-    if (r.outcome === 'skip') { assert.ok(r.reason, c.id); continue; }
+    assert.strictEqual(r.status, c.expect, `${c.id}: ${r.reason?.message || r.warnings}`);
+    if (r.status === 'unsupported') { assert.ok(r.reason, c.id); continue; }
     assert.strictEqual(r.locator, (form(`W-${c.id}`) || c).chain, c.id);
     if (c.expect === 'exact') continue;
     assert.strictEqual(r.findElement, c.first, c.id);
@@ -37,7 +36,7 @@ test('every S case gives its outcome and a chain proven on the device', () => {
 test('every form gives its outcome and chain', () => {
   for (const f of forms) {
     const r = convert(f.xpath);
-    assert.strictEqual(r.outcome, f.expect, `${f.id}: ${r.reason || r.warnings}`);
+    assert.strictEqual(r.status, f.expect, `${f.id}: ${r.reason?.message || r.warnings}`);
     assert.strictEqual(r.locator, f.chain, f.id);
     if (f.expect === 'close') assert.strictEqual(r.findElement, f.first, f.id);
   }
@@ -65,7 +64,7 @@ test('the model of both engines finds no wrong form', () => {
   for (const [seed, root] of [[1, false], [2, true]]) assert.deepStrictEqual(fuzz(seed, 1500, root, 60).bad, []);
 });
 
-const outcome = (xpath, opts) => { const r = convert(xpath, opts); return r.locator || r.reason; };
+const outcome = (xpath, opts) => { const r = convert(xpath, opts); return r.locator || r.reason.message; };
 
 test('runtime values', () => {
   const H = '\uF8FF', opts = { placeholders: new Map([[H, '${x}']]) };
@@ -75,34 +74,34 @@ test('runtime values', () => {
   assert.strictEqual(outcome(`//*[@index='${H}']`, opts), `**/*[\`index == ${H}\`]`);
   assert.strictEqual(outcome(`//*[not(@checked='${H}')]`, opts), `**/*[\`checked != ${H}\`]`);
   assert.strictEqual(outcome(`(//a.B)[${H}]`, opts), `**/a.B[${H}]`);
-  for (const x of [`//a.B[${H}]`, `//${H}`, `//*[@${H}="x"]`, `//*[matches(@text,"${H}")]`, `//*[normalize-space(@text)="${H}"]`]) assert.strictEqual(convert(x, opts).outcome, 'skip', x);
+  for (const x of [`//a.B[${H}]`, `//${H}`, `//*[@${H}="x"]`, `//*[matches(@text,"${H}")]`, `//*[normalize-space(@text)="${H}"]`]) assert.strictEqual(convert(x, opts).status, 'unsupported', x);
   const lower = convert(`//*[lower-case(@text)="${H}"]`, opts);
-  assert.deepStrictEqual([lower.outcome, lower.findElement], ['close', false]);
-  assert.strictEqual(convert(`//*[lower-case(@text)=lower-case("${H}")]`, opts).outcome, 'exact');
+  assert.deepStrictEqual([lower.status, lower.findElement], ['close', false]);
+  assert.strictEqual(convert(`//*[lower-case(@text)=lower-case("${H}")]`, opts).status, 'exact');
   // without the list the same character is an icon font glyph
   assert.strictEqual(outcome(`//*[@text="${H}"]`), "**/*[`text == '\\uF8FF'`]");
 });
 
 test('a search from an element of an unknown class is close, the first element can differ', () => {
   const r = convert('.//a.B', { start: true });
-  assert.deepStrictEqual([r.outcome, r.findElement], ['close', false]);
-  assert.strictEqual(convert('.//a.B/..', { start: true }).outcome, 'skip');
+  assert.deepStrictEqual([r.status, r.findElement], ['close', false]);
+  assert.strictEqual(convert('.//a.B/..', { start: true }).status, 'unsupported');
 });
 
-test('a skip says why', () => {
+test('an unsupported result says why', () => {
   for (const [x, why] of [
     ['//a.B[contains(text(),"a") or @text="a"]', /no text nodes/],
     ['/a.B/a.C', /hierarchy/], ['//a.B[0]', /whole number/], ['//a.B[@data-testid="x"]', /never true/], ['foo(', /unexpected end/],
     ['//a.B[1]/a.C', /first child of every parent/], ['//a.B[last()]', /last child of every parent/], ['//a.B/text()', /not an element/],
-  ]) { const r = convert(x); assert.strictEqual(r.outcome, 'skip', x); assert.match(r.reason, why, x); }
+  ]) { const r = convert(x); assert.strictEqual(r.status, 'unsupported', x); assert.match(r.reason.message, why, x); }
 });
 
 test('an attribute of the page source without a proven rule is never dropped', () => {
-  for (const x of ['@text="a" or @heading="false"', '@text="a" and not(@showing-hint="true")', '@text="a" or @pane-title', '@text="a" or contains(@error,"b")']) assert.match(convert(`//*[${x}]`).reason, /not supported yet/, x);
-  assert.match(convert('//a.B[@text="a"] | //a.B[@heading="true"]').reason, /not supported yet/);
+  for (const x of ['@text="a" or @heading="false"', '@text="a" and not(@showing-hint="true")', '@text="a" or @pane-title', '@text="a" or contains(@error,"b")']) assert.match(convert(`//*[${x}]`).reason.message, /not supported yet/, x);
+  assert.match(convert('//a.B[@text="a"] | //a.B[@heading="true"]').reason.message, /not supported yet/);
   // the server has no @label: the test is never true
-  assert.strictEqual(convert('//*[@text="a" or @label="a"]').outcome, 'exact');
-  assert.match(convert('//*[contains(@class,"Toast")]').reason, /toasts/);
+  assert.strictEqual(convert('//*[@text="a" or @label="a"]').status, 'exact');
+  assert.match(convert('//*[contains(@class,"Toast")]').reason.message, /toasts/);
 });
 
 test('the parser reads a path after a filter and last()-n', () => {

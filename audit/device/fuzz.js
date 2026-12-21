@@ -15,7 +15,7 @@ const { createHash } = require('node:crypto');
 const { wd, CC, Session, launch, requirePower, device, stack } = require('./wd');
 const { SEED, currentItems, generate } = require('./fuzz-screens');
 const { rebase, witnessScreens } = require('./witness');
-const { convert } = require('../../lib/converter');
+const { convert } = require('../legacy');
 const { decodeEntry } = require('../corpus/decode');
 const { judge } = require('../model');
 

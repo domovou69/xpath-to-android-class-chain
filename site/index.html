@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xpath-to-android-class-chain — online</title>
-<meta name="description" content="Paste an Appium XPath, get the Android class chain, whether it is exact, close or skipped, and why.">
+<meta name="description" content="Paste an Appium XPath, get the Android class chain, whether it is exact, close or unsupported, and why.">
 <style>
-  :root { --bg: #fff; --fg: #1b1f24; --muted: #59636e; --line: #d1d9e0; --card: #f6f8fa; --exact: #1a7f37; --close: #9a6700; --skip: #cf222e; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --card: #151b23; --exact: #3fb950; --close: #d29922; --skip: #f85149; } }
+  :root { --bg: #fff; --fg: #1b1f24; --muted: #59636e; --line: #d1d9e0; --card: #f6f8fa; --exact: #1a7f37; --close: #9a6700; --unsupported: #cf222e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --card: #151b23; --exact: #3fb950; --close: #d29922; --unsupported: #f85149; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
   main { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
@@ -15,8 +15,8 @@
   textarea { width: 100%; min-height: 120px; padding: 10px; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; }
   pre { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .row { border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 10px 0; overflow-wrap: anywhere; }
-  .exact { border-left: 4px solid var(--exact); } .close { border-left: 4px solid var(--close); } .skip { border-left: 4px solid var(--skip); }
-  .exact strong { color: var(--exact); } .close strong { color: var(--close); } .skip strong { color: var(--skip); }
+  .exact { border-left: 4px solid var(--exact); } .close { border-left: 4px solid var(--close); } .unsupported { border-left: 4px solid var(--unsupported); }
+  .exact strong { color: var(--exact); } .close strong { color: var(--close); } .unsupported strong { color: var(--unsupported); }
   .muted, footer { color: var(--muted); font-size: 14px; }
   button { font: inherit; padding: 4px 10px; }
 </style>

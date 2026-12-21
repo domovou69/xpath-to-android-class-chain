@@ -12,52 +12,52 @@ Without flags it shows what would change and writes nothing. Java, Kotlin, Pytho
 and the string; C#, JavaScript, TypeScript and data files are only reported, with the class chain ready.
 
   --write     save the changes in place; run it on a clean git tree
-  --exact     change only the locators that are exact; close ones are reported
+  --loose     also change the locators that are close; by default only exact ones are changed
   --json      print the report as JSON
   --help      show this help
   --version   show the version
 
 Every locator is one of
-  exact   the class chain finds the same elements in the same order
-  close   it can differ, the warning says how
-  skip    no class chain finds the same elements, the reason says why
+  exact        the class chain finds the same elements in the same order
+  close        it can differ, the warning says how
+  unsupported  no class chain finds the same elements, the reason says why
+  ignored      not an Android XPath locator, left out of the percentages
+
+A locator that is not changed has a blocked code: needs-loose, no-call, call-not-supported, client-not-supported or
+string-not-writable.
 
 Exit code: 0 done, 1 wrong arguments, 2 some files could not be read or written.`;
 
-const FLAGS = new Set(['--write', '--exact', '--json', '--help', '-h', '--version']);
+const FLAGS = new Set(['--write', '--loose', '--json', '--help', '-h', '--version']);
 
 function fail(message) {
   console.error(`${message}\nRun with --help to see the usage.`);
   process.exit(1);
 }
 
-function text({ files, records, errors }, write) {
+function text({ mode, files, summary, records, errors }) {
   const out = [];
   let file = null;
   for (const r of records) {
     if (r.file !== file) { file = r.file; out.push('', file); }
-    out.push(`  ${r.line}  ${r.outcome}${{ change: '', report: ', not changed', skip: '' }[r.action]}`);
-    out.push(r.action === 'change' ? `    - ${r.strategy}  ${r.xpath}` : `    ${r.xpath}`);
-    if (r.action === 'change') out.push(`    + ${r.newStrategy}  ${r.newText}`);
-    else if (r.classChain) out.push(`    class chain: ${r.classChain}`);
+    const state = r.edit ? (mode === 'write' ? ', changed' : ', would change') : r.blocked ? ', not changed' : '';
+    out.push(`  ${r.line}  ${r.status}${state}`);
+    out.push(r.edit ? `    - ${r.edit.call?.from ?? 'xpath'}  ${r.xpath}` : `    ${r.xpath}`);
+    if (r.edit) out.push(`    + ${r.edit.call?.to ?? 'class chain'}  ${r.edit.string}`);
+    else if (r.locator) out.push(`    class chain: ${r.locator}`);
     for (const w of r.warnings || []) out.push(`    warning: ${w}`);
-    if (r.reason) out.push(`    reason: ${r.reason}`);
+    if (r.reason) out.push(`    reason: ${r.reason.message}`);
+    if (r.blocked) out.push(`    ${r.blocked.code}: ${r.blocked.message}`);
     if (r.hint) out.push(`    hint: ${r.hint}`);
   }
-  const { exact, close, report, skip } = count(records);
   out.push('', `${files} files read, ${records.length} XPath locators found`,
-    `  ${write ? 'changed' : 'would change'}: ${exact + close} (exact ${exact}, close ${close})`,
-    `  class chain only in this report: ${report}`, `  skipped: ${skip}`);
-  if (!write && exact + close) out.push('Nothing was written. Add --write to save the changes.');
+    `  exact ${summary.exact}, close ${summary.close}, unsupported ${summary.unsupported}, ignored ${summary.ignored}`,
+    `  ${mode === 'write' ? 'changed' : 'would change'}: ${summary.edits}`, `  class chain only in this report: ${summary.blocked}`);
+  if (mode === 'preview' && summary.edits) out.push('Nothing was written. Add --write to save the changes.');
+  if (summary.blocked && records.some(r => r.blocked?.code === 'needs-loose')) out.push('Close locators are changed with --loose.');
   for (const e of errors) out.push(`not processed: ${e.file}: ${e.error}`);
   return out.join('\n').trimStart();
 }
-
-const count = records => {
-  const n = { exact: 0, close: 0, report: 0, skip: 0 };
-  for (const r of records) n[r.action === 'change' ? r.outcome : r.action]++;
-  return n;
-};
 
 function main(argv) {
   const flags = new Set(argv.filter(a => a.startsWith('-'))), paths = argv.filter(a => !a.startsWith('-'));
@@ -68,10 +68,9 @@ function main(argv) {
   if (paths.length !== 1) fail(paths.length ? 'Only one file or folder at a time.' : 'Name the file or folder with the tests.');
   if (!fs.existsSync(paths[0])) fail(`Not found: ${paths[0]}`);
 
-  const write = flags.has('--write');
-  const result = scanPath(paths[0], { write, exact: flags.has('--exact') });
-  console.log(flags.has('--json') ? JSON.stringify({ mode: write ? 'write' : 'preview', summary: count(result.records), ...result }, null, 2) : text(result, write));
-  if (result.errors.length) process.exitCode = 2;
+  const report = scanPath(paths[0], { write: flags.has('--write'), loose: flags.has('--loose') });
+  console.log(flags.has('--json') ? JSON.stringify(report, null, 2) : text(report));
+  if (report.errors.length) process.exitCode = 2;
 }
 
 if (require.main === module) main(process.argv.slice(2));

@@ -28,10 +28,10 @@ function check() {
         assert.deepStrictEqual(plain(browser.convert(c.xpath, opts)), want, `${c.id}: bundle differs`);
         if (/\n/.test(c.xpath)) continue; // the page reads one XPath per line (docs/known-issues.md)
         const [row] = page.convertLines(c.xpath, browser.convert, opts);
-        assert.strictEqual(row.kind, want.outcome, `${c.id}: page kind`);
+        assert.strictEqual(row.kind, want.status, `${c.id}: page kind`);
         assert.strictEqual(row.output, want.locator || null, `${c.id}: page chain`);
         assert.deepStrictEqual(plain(row.warnings), want.warnings || [], `${c.id}: page warnings`);
-        assert.strictEqual(row.reason, want.reason || null, `${c.id}: page reason`);
+        assert.strictEqual(row.reason, want.reason?.message ?? null, `${c.id}: page reason`);
       }
     }
     for (const e of page.EXAMPLES) {

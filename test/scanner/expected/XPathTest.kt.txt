@@ -50,5 +50,7 @@ class XPathTest : UITest() {
     }
 
 }
-=== REPORT ===
-42 | exact | report | android.widget.FrameLayout/android.widget.LinearLayout | no XPath call around the string: change the strategy where the string is used
+=== REPORT, --loose ===
+42 | exact | no-call | android.widget.FrameLayout/android.widget.LinearLayout | no XPath call around the string: change the strategy where the string is used
+=== REPORT, the lines that differ without --loose ===
+

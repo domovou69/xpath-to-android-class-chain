@@ -23,18 +23,21 @@ def calls(name)
   exists { find_element(:xpath, '//div[1]') } unless text
 end
 
-=== REPORT ===
-4 | exact | change
-5 | exact | report | **/a.Text[`text == 'Title'`] | the code that reads the strategy name xpath is not known
-6 | exact | change | TOAST
-9 | exact | change | find_element
-10 | close | change | find_elements | findElements may return the elements in another order when the parents are nested in each other
-11 | exact | change | find_element
-12 | exact | change | find_element
-13 | exact | change | find_element
-14 | exact | change | find_element
-15 | exact | change | find_element
-17 | close | change | find_element | the search starts from an element: the XPath can return that element too, the class chain never does
-18 | skip | skip | joined with a value outside the string
-19 | exact | change | find_element
-23 | skip | skip | the name is not an Android class, so the XPath matches nothing
+=== REPORT, --loose ===
+4 | exact | edit
+5 | exact | call-not-supported | **/a.Text[`text == 'Title'`] | the code that reads the strategy name xpath is not known
+6 | exact | edit | TOAST
+9 | exact | find_element | edit
+10 | close | find_elements | edit | findElements may return the elements in another order when the parents are nested in each other
+11 | exact | find_element | edit
+12 | exact | find_element | edit
+13 | exact | find_element | edit
+14 | exact | find_element | edit
+15 | exact | find_element | edit
+17 | close | find_element | edit | the search starts from an element: the XPath can return that element too, the class chain never does
+18 | unsupported | joined with a value outside the string
+19 | exact | find_element | edit
+23 | unsupported | the name is not an Android class, so the XPath matches nothing
+=== REPORT, the lines that differ without --loose ===
+10 | close | find_elements | needs-loose | **/a.Row/..[`class == 'a.List'`]/a.Row | close: the class chain can differ from the XPath; add --loose to write it | findElements may return the elements in another order when the parents are nested in each other
+17 | close | find_element | needs-loose | **/a.Cell | close: the class chain can differ from the XPath; add --loose to write it | the search starts from an element: the XPath can return that element too, the class chain never does

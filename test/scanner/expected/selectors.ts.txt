@@ -147,18 +147,20 @@ export const testIdWithinPrefix = (prefix: string, testId: string): string => {
         return '//android.widget.Button[@text="VOVAWEDO"]';
       }
 
-=== REPORT ===
-10 | exact | report | **/*[`resource-id CONTAINS "${testId}"`] | WebdriverIO has no Android class chain prefix yet
-20 | exact | report | **/*[`text == "${text}" OR content-desc == "${text}"`] | WebdriverIO has no Android class chain prefix yet
-32 | exact | report | **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == "${text}"`] | WebdriverIO has no Android class chain prefix yet
-42 | exact | report | **/*[`text CONTAINS "${text}" OR content-desc CONTAINS "${text}"`] | WebdriverIO has no Android class chain prefix yet
-64 | exact | report | **/*[`content-desc CONTAINS "${label}"`] | WebdriverIO has no Android class chain prefix yet
-75 | skip | skip | a test on the descendant-or-self axis
-85 | exact | report | **/*[`resource-id == "${testId}"`] | WebdriverIO has no Android class chain prefix yet
-95 | exact | report | **/*[`resource-id BEGINSWITH "${prefix}"`]/**/*[`resource-id == "${testId}"`] | WebdriverIO has no Android class chain prefix yet
-109 | exact | report | **/android.widget.FrameLayout[`resource-id == 'android:id/content'`]/**/android.widget.ScrollView | WebdriverIO has no Android class chain prefix yet
-117 | exact | report | **/android.widget.TextView[`resource-id == 'android:id/alertTitle'`] | WebdriverIO has no Android class chain prefix yet
-124 | exact | report | **/android.widget.TextView[`resource-id == 'android:id/message'`] | WebdriverIO has no Android class chain prefix yet
-132 | exact | report | **/android.widget.Button[`text == "${label}"`] | WebdriverIO has no Android class chain prefix yet
-141 | exact | report | **/android.widget.Button[`text == 'GURIZI'`] | WebdriverIO has no Android class chain prefix yet
-147 | exact | report | **/android.widget.Button[`text == 'VOVAWEDO'`] | WebdriverIO has no Android class chain prefix yet
+=== REPORT, --loose ===
+10 | exact | client-not-supported | **/*[`resource-id CONTAINS "${testId}"`] | WebdriverIO has no Android class chain prefix yet
+20 | exact | client-not-supported | **/*[`text == "${text}" OR content-desc == "${text}"`] | WebdriverIO has no Android class chain prefix yet
+32 | exact | client-not-supported | **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == "${text}"`] | WebdriverIO has no Android class chain prefix yet
+42 | exact | client-not-supported | **/*[`text CONTAINS "${text}" OR content-desc CONTAINS "${text}"`] | WebdriverIO has no Android class chain prefix yet
+64 | exact | client-not-supported | **/*[`content-desc CONTAINS "${label}"`] | WebdriverIO has no Android class chain prefix yet
+75 | unsupported | a test on the descendant-or-self axis
+85 | exact | client-not-supported | **/*[`resource-id == "${testId}"`] | WebdriverIO has no Android class chain prefix yet
+95 | exact | client-not-supported | **/*[`resource-id BEGINSWITH "${prefix}"`]/**/*[`resource-id == "${testId}"`] | WebdriverIO has no Android class chain prefix yet
+109 | exact | client-not-supported | **/android.widget.FrameLayout[`resource-id == 'android:id/content'`]/**/android.widget.ScrollView | WebdriverIO has no Android class chain prefix yet
+117 | exact | client-not-supported | **/android.widget.TextView[`resource-id == 'android:id/alertTitle'`] | WebdriverIO has no Android class chain prefix yet
+124 | exact | client-not-supported | **/android.widget.TextView[`resource-id == 'android:id/message'`] | WebdriverIO has no Android class chain prefix yet
+132 | exact | client-not-supported | **/android.widget.Button[`text == "${label}"`] | WebdriverIO has no Android class chain prefix yet
+141 | exact | client-not-supported | **/android.widget.Button[`text == 'GURIZI'`] | WebdriverIO has no Android class chain prefix yet
+147 | exact | client-not-supported | **/android.widget.Button[`text == 'VOVAWEDO'`] | WebdriverIO has no Android class chain prefix yet
+=== REPORT, the lines that differ without --loose ===
+

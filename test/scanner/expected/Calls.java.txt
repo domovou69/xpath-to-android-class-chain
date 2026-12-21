@@ -57,36 +57,43 @@ public class Calls {
   }
 }
 
-=== REPORT ===
-8 | exact | change
-9 | exact | change
-10 | exact | report | **/android.widget.Button[`text == 'constant'`] | no XPath call around the string: change the strategy where the string is used
-12 | exact | change | findElement
-15 | close | change | findElements | findElements may return the elements in another order when the parents are nested in each other
-18 | exact | change | findElements
-18 | close | change | findElements | the search starts from an element: the XPath can return that element too, the class chain never does
-21 | skip | skip | an iOS locator
-24 | exact | change | findElement | TOAST
-27 | exact | report | findElement | **/a.Button[`text == 'Selenium'`] | @FindBy has no class chain: use @AndroidFindBy(androidClassChain = …)
-31 | exact | change | findElement
-32 | close | change | findElements | findElements may return the elements in another order when the parents are nested in each other
-33 | exact | change | findElement
-34 | exact | change | visibilityOfElementLocated
-35 | close | change | findElement | the search starts from an element: the XPath can return that element too, the class chain never does
-37 | skip | skip | a path that does not start with / or //
-38 | close | change | findElement | the search starts from an element: the XPath can return that element too, the class chain never does
-39 | close | change | findElement | if item is an element and not the driver: the XPath can return that element too, the class chain never does
-40 | exact | change | findElement
-41 | exact | change | findElement
-43 | exact | change | findElement
-44 | skip | skip | joined with a value outside the string
-45 | exact | change | findElement
-46 | exact | report | findElement | **/a.Cell[`text == '%s'`]/..[`class == 'a.Row' AND text == '%s'`]/a.Cell[`text == '%s'`] | the class chain needs the format arguments in another order or more than once
-47 | exact | report | findElement | **/a.Row[`text == '%s'`] | the string is only a part of the argument
-48 | exact | report | findElement | **/a.Row[`text == 'NAME'`] | the string is only a part of the argument
-49 | exact | report | **/a.Row | no XPath call around the string: change the strategy where the string is used
-49 | exact | report | **/a.Cell | no XPath call around the string: change the strategy where the string is used
-50 | exact | report | **/a.Row | findElementByXPath has no class chain form: use findElement(AppiumBy.androidClassChain(…))
-51 | exact | change | findElement
-52 | skip | skip | the name is not an Android class, so the XPath matches nothing
-57 | exact | change | findElements | TOAST
+=== REPORT, --loose ===
+8 | exact | edit
+9 | exact | edit
+10 | exact | no-call | **/android.widget.Button[`text == 'constant'`] | no XPath call around the string: change the strategy where the string is used
+12 | exact | findElement | edit
+15 | close | findElements | edit | findElements may return the elements in another order when the parents are nested in each other
+18 | exact | findElements | edit
+18 | close | findElements | edit | the search starts from an element: the XPath can return that element too, the class chain never does
+21 | ignored | an iOS locator
+24 | exact | findElement | edit | TOAST
+27 | exact | findElement | call-not-supported | **/a.Button[`text == 'Selenium'`] | @FindBy has no class chain: use @AndroidFindBy(androidClassChain = …)
+31 | exact | findElement | edit
+32 | close | findElements | edit | findElements may return the elements in another order when the parents are nested in each other
+33 | exact | findElement | edit
+34 | exact | visibilityOfElementLocated | edit
+35 | close | findElement | edit | the search starts from an element: the XPath can return that element too, the class chain never does
+37 | unsupported | a path that does not start with / or //
+38 | close | findElement | edit | the search starts from an element: the XPath can return that element too, the class chain never does
+39 | close | findElement | edit | if item is an element and not the driver: the XPath can return that element too, the class chain never does
+40 | exact | findElement | edit
+41 | exact | findElement | edit
+43 | exact | findElement | edit
+44 | unsupported | joined with a value outside the string
+45 | exact | findElement | edit
+46 | exact | findElement | string-not-writable | **/a.Cell[`text == '%s'`]/..[`class == 'a.Row' AND text == '%s'`]/a.Cell[`text == '%s'`] | the class chain needs the format arguments in another order or more than once
+47 | exact | findElement | string-not-writable | **/a.Row[`text == '%s'`] | the string is only a part of the argument
+48 | exact | findElement | string-not-writable | **/a.Row[`text == 'NAME'`] | the string is only a part of the argument
+49 | exact | no-call | **/a.Row | no XPath call around the string: change the strategy where the string is used
+49 | exact | no-call | **/a.Cell | no XPath call around the string: change the strategy where the string is used
+50 | exact | call-not-supported | **/a.Row | findElementByXPath has no class chain form: use findElement(AppiumBy.androidClassChain(…))
+51 | exact | findElement | edit
+52 | unsupported | the name is not an Android class, so the XPath matches nothing
+57 | exact | findElements | edit | TOAST
+=== REPORT, the lines that differ without --loose ===
+15 | close | findElements | needs-loose | **/a.Row/..[`class == 'a.List'`]/a.Row | close: the class chain can differ from the XPath; add --loose to write it | findElements may return the elements in another order when the parents are nested in each other
+18 | close | findElements | needs-loose | **/a.Row | close: the class chain can differ from the XPath; add --loose to write it | the search starts from an element: the XPath can return that element too, the class chain never does
+32 | close | findElements | needs-loose | **/a.Row/..[`class == 'a.List'`]/a.Row | close: the class chain can differ from the XPath; add --loose to write it | findElements may return the elements in another order when the parents are nested in each other
+35 | close | findElement | needs-loose | **/a.Row | close: the class chain can differ from the XPath; add --loose to write it | the search starts from an element: the XPath can return that element too, the class chain never does
+38 | close | findElement | needs-loose | **/a.Row | close: the class chain can differ from the XPath; add --loose to write it | the search starts from an element: the XPath can return that element too, the class chain never does
+39 | close | findElement | needs-loose | **/a.Row | close: the class chain can differ from the XPath; add --loose to write it | if item is an element and not the driver: the XPath can return that element too, the class chain never does

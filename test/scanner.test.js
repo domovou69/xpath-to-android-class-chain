@@ -9,6 +9,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { scanText } = require('../lib/scanner');
+const { checkReport } = require('../contract/check');
 const { lex } = require('../lib/lexer');
 
 const DIR = path.join(__dirname, 'scanner'), CONTEXTS = path.join(__dirname, '..', 'audit', 'corpus', 'contexts');
@@ -20,11 +21,14 @@ const FILES = [
 const expectedFile = f => path.join(DIR, 'expected', path.basename(f));
 const read = f => fs.readFileSync(f, 'utf8');
 
-// The new text, then one line per locator
+// The new text with --loose, then one line per locator, and the lines that are different without --loose
 function report(file) {
-  const { records, output } = scanText(read(file), path.extname(file));
-  const lines = records.map(r => [r.line, r.outcome, r.action, r.call, r.action === 'change' ? null : r.classChain, r.reason, ...(r.warnings || []), r.hint && 'TOAST'].filter(Boolean).join(' | '));
-  return { output, text: `${output}\n=== REPORT ===\n${lines.join('\n')}\n` };
+  const ext = path.extname(file);
+  const { records, output } = scanText(read(file), ext, { loose: true });
+  const line = r => [r.line, r.status, r.call, r.edit ? 'edit' : r.blocked?.code, r.edit ? null : r.locator, (r.blocked || r.reason)?.message, ...(r.warnings || []), r.hint && 'TOAST'].filter(Boolean).join(' | ');
+  const plain = scanText(read(file), ext).records;
+  const differ = plain.filter((r, i) => line(r) !== line(records[i])).map(line);
+  return { output, text: `${output}\n=== REPORT, --loose ===\n${records.map(line).join('\n')}\n=== REPORT, the lines that differ without --loose ===\n${differ.join('\n')}\n` };
 }
 
 if (process.argv.includes('--update')) {
@@ -39,7 +43,7 @@ for (const f of FILES) {
   });
   test(`${path.basename(f)}: a second run changes nothing`, () => {
     const { output } = report(f);
-    assert.strictEqual(scanText(output, path.extname(f)).output, output);
+    assert.strictEqual(scanText(output, path.extname(f), { loose: true }).output, output);
   });
 }
 
@@ -69,15 +73,16 @@ test('C#, JavaScript, TypeScript and data files are reported with the class chai
   ]) {
     const { records, output } = scanText(content, ext);
     assert.strictEqual(output, content);
-    assert.deepStrictEqual(records.map(r => [r.outcome, r.action, r.classChain]), [['exact', 'report', "**/a.Row[`text == 'x'`]"]], ext);
-    assert.ok(records[0].reason);
+    assert.deepStrictEqual(records.map(r => [r.status, r.locator]), [['exact', "**/a.Row[`text == 'x'`]"]], ext);
+    assert.ok(records[0].blocked && !records[0].edit);
   }
 });
 
 test('URLs, paths and iOS locators are not Android XPaths', () => {
   assert.deepStrictEqual(one('a("//cdn.x.com/lib.js"); b("https://x.com//a[1]"); c("//")', '.js'), []);
-  assert.deepStrictEqual(one("x = { ios: '//*[@name=\"x\"]', android: '//a.Row[@text=\"x\"]' }", '.js').map(r => r.reason), ['an iOS locator', 'WebdriverIO has no Android class chain prefix yet']);
-  assert.strictEqual(one('By.xpath("//XCUIElementTypeButton");', '.java')[0].reason, 'an iOS locator');
+  assert.deepStrictEqual(one("x = { ios: '//*[@name=\"x\"]', android: '//a.Row[@text=\"x\"]' }", '.js').map(r => (r.reason || r.blocked).message), ['an iOS locator', 'WebdriverIO has no Android class chain prefix yet']);
+  const ios = one('By.xpath("//XCUIElementTypeButton");', '.java')[0];
+  assert.deepStrictEqual([ios.status, ios.reason.code], ['ignored', 'other-platform']);
 });
 
 test('a toast hint needs the name and a test on the text', () => {
@@ -100,24 +105,35 @@ test('a search from an element is never exact', () => {
     ['.java', `By TITLE = By.xpath(${X});`],
     ['.py', `WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(ROW)).find_element(AppiumBy.XPATH, ${X})`],
     ['.kt', `driver.findElements(ROWS).last().findElement(By.xpath(${X}))`],
-  ]) assert.deepStrictEqual(one(code, ext).map(r => r.outcome), ['skip'], code);
+  ]) assert.deepStrictEqual(one(code, ext).map(r => r.status), ['unsupported'], code);
   for (const driver of ['driver', 'getDriver()', 'Driver.get()', 'DriverManager.getInstance().getDriver()', 'this.androidDriver']) {
-    assert.strictEqual(one(`${driver}.findElement(By.xpath("//a.Row"));`, '.java')[0].outcome, 'exact', driver);
+    assert.strictEqual(one(`${driver}.findElement(By.xpath("//a.Row"));`, '.java')[0].status, 'exact', driver);
   }
-  assert.strictEqual(one('driver_card.findElement(By.xpath("//a.Row"));', '.java')[0].outcome, 'close');
+  assert.strictEqual(one('driver_card.findElement(By.xpath("//a.Row"));', '.java')[0].status, 'close');
 });
 
 test('a Python template that is formatted later keeps its fields', () => {
-  const action = x => one(`ROW = (AppiumBy.XPATH, "${x}")`, '.py')[0].action;
-  assert.strictEqual(action("//a.List/*[@text='{}']"), 'report');
-  assert.strictEqual(action("//*[@text='{}' and (@index='1' or @content-desc='a' or @content-desc='b')]"), 'report');
+  const action = x => { const r = one(`ROW = (AppiumBy.XPATH, "${x}")`, '.py', { loose: true })[0]; return r.edit ? 'change' : r.blocked.code; };
+  assert.strictEqual(action("//a.List/*[@text='{}']"), 'string-not-writable');
+  assert.strictEqual(action("//*[@text='{}' and (@index='1' or @content-desc='a' or @content-desc='b')]"), 'string-not-writable');
   assert.strictEqual(action("//a.Row[@text='{}']"), 'change');
   assert.strictEqual(action("//a.List/*[@text='{name}']"), 'change');
 });
 
-test('--exact leaves close locators alone', () => {
+test('close locators are changed only with --loose', () => {
   const code = 'driver.findElements(By.xpath("//a.List/a.Row")); driver.findElement(By.xpath("//a.List/a.Row"));';
-  assert.deepStrictEqual(one(code, '.java', { exact: true }).map(r => r.action), ['report', 'change']);
+  const show = opts => scanText(code, '.java', opts).records.map(r => [r.status, r.edit ? 'edit' : r.blocked.code]);
+  assert.deepStrictEqual(show(), [['close', 'needs-loose'], ['exact', 'edit']]);
+  assert.deepStrictEqual(show({ loose: true }), [['close', 'edit'], ['exact', 'edit']]);
+});
+
+test('needs-loose is given only when nothing else blocks the record', () => {
+  // close, and a Selenium 3 method that has no class chain form
+  const code = 'driver.findElementsByXPath("//a.List/a.Row");';
+  for (const loose of [false, true]) {
+    const [r] = one(code, '.java', { loose });
+    assert.deepStrictEqual([r.status, r.blocked.code], ['close', 'call-not-supported'], `loose ${loose}`);
+  }
 });
 
 test('the lexer keeps the length and the lines, and sees strings only', () => {
@@ -147,11 +163,13 @@ test('the command line: preview, --write, --json, errors', t => {
 
   const preview = run(dir);
   assert.strictEqual(preview.status, 0);
-  assert.match(preview.stdout, /would change: 1 \(exact 1, close 0\)[^]*Nothing was written/);
+  assert.match(preview.stdout, /would change: 1[^]*Nothing was written/);
   assert.strictEqual(read(file), java);
 
   const json = JSON.parse(run(dir, '--json', '--write').stdout);
-  assert.deepStrictEqual([json.mode, json.files, json.summary, json.records[0].file], ['write', 1, { exact: 1, close: 0, report: 0, skip: 0 }, 'A.java']);
+  assert.deepStrictEqual(checkReport(json), []);
+  assert.deepStrictEqual([json.format, json.mode, json.options, json.files, json.summary, json.records[0].file],
+    [1, 'write', { loose: false }, 1, { exact: 1, close: 0, unsupported: 0, ignored: 0, edits: 1, blocked: 0 }, 'A.java']);
   assert.strictEqual(read(file), 'By a = io.appium.java_client.AppiumBy.androidClassChain("**/a.Row");\r\n');
   assert.strictEqual(fs.statSync(file).mode & 0o777, 0o640);
   assert.deepStrictEqual(fs.readdirSync(dir).sort(), ['A.java', 'node_modules']);
@@ -169,6 +187,6 @@ test('the command line: preview, --write, --json, errors', t => {
   assert.match(bad.stdout, /latin\.java: not valid UTF-8/);
   assert.deepStrictEqual(fs.readFileSync(path.join(dir, 'latin.java')), latin);
 
-  for (const args of [[], ['--wirte', dir], [path.join(dir, 'none')], [dir, dir]]) assert.strictEqual(run(...args).status, 1, args.join(' '));
-  assert.match(execFileSync(process.execPath, [CLI, '--help'], { encoding: 'utf8' }), /--write/);
+  for (const args of [[], ['--wirte', dir], ['--exact', dir], [path.join(dir, 'none')], [dir, dir]]) assert.strictEqual(run(...args).status, 1, args.join(' '));
+  assert.match(execFileSync(process.execPath, [CLI, '--help'], { encoding: 'utf8' }), /--write[^]*--loose/);
 });

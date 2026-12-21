@@ -59,5 +59,7 @@ public final class LoginPage extends ScreenActions {
   }
 }
 
-=== REPORT ===
-27 | exact | change | findElement
+=== REPORT, --loose ===
+27 | exact | findElement | edit
+=== REPORT, the lines that differ without --loose ===
+

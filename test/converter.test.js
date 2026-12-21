@@ -4,12 +4,20 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { readFileSync } = require('node:fs');
-const { convert } = require('../lib/converter');
+const { convert: contract } = require('../lib/converter');
+const { convert: legacy } = require('../audit/legacy');
+const { checkResult } = require('../contract/check');
 const { parseXPath } = require('../lib/xpath');
 const { CASES, K_CASES } = require('../audit/spec/cases');
 const { FORMS, K_FORMS } = require('../audit/spec/forms');
 const { startOf, score } = require('../audit/score');
 const { fuzz } = require('../audit/model');
+
+// The cases below speak of outcome 'skip' and reason text (audit/legacy.js); each result is also checked against the contract
+const convert = (xpath, opts) => {
+  assert.deepStrictEqual(checkResult(contract(xpath, opts)), [], xpath);
+  return legacy(xpath, opts);
+};
 
 const forms = [...FORMS, ...K_FORMS];
 const form = id => forms.find(f => f.id === id);
@@ -103,4 +111,13 @@ test('the parser reads a path after a filter and last()-n', () => {
   assert.deepStrictEqual(a.steps.map(s => s.sep + s.test.name), ['/a.C']);
   assert.throws(() => parseXPath('//a.B[last()+1]'), { kind: 'unsupported' });
   assert.throws(() => parseXPath('"x"/a.B'), { kind: 'unsupported' });
+});
+
+test('convert() gives the contract: strategy, status and a reason with a code', () => {
+  assert.deepStrictEqual(contract("//a.B[@text='x']"), { status: 'exact', strategy: '-android class chain', locator: "**/a.B[`text == 'x'`]", warnings: [], findElement: true });
+  const close = contract('//a.A/a.B');
+  assert.deepStrictEqual([close.status, close.findElement, close.warnings.length], ['close', true, 1]);
+  assert.deepStrictEqual(Object.keys(contract('//a.B[last()]')), ['status', 'reason']);
+  assert.strictEqual(contract('//a.B[last()]').reason.code, 'no-equivalent');
+  assert.strictEqual(contract('foo(').reason.code, 'invalid-xpath');
 });

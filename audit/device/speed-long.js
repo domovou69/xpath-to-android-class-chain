@@ -11,7 +11,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { wd, CC, Session, adb, launch, requirePower, device, stack, sleep } = require('./wd');
-const { convert } = require('../legacy');
+const { convert } = require('../../lib/converter');
 
 const PASSES = Number(process.argv[process.argv.indexOf('--passes') + 1]) || 7;
 const T = 'android.widget.TextView', L = 'android.widget.LinearLayout', B = 'android.widget.Button', S = 'android.widget.ScrollView';
@@ -55,7 +55,7 @@ const median = a => { const b = [...a].sort((x, y) => x - y); return b.length % 
   } finally { await s.close(); }
   for (const [k, m] of Object.entries(all)) {
     const [name, x] = k.split('|'), ms = a => Math.round(median(a));
-    (doc.screens[name] ||= []).push({ xpath: x, chain: m.r.locator, outcome: m.r.outcome, n: `${m.xpathN}/${m.chainN}`, findElements: { xpath: ms(m.xpath), chain: ms(m.chain) }, findElement: { xpath: ms(m.xpathOne), chain: ms(m.chainOne) } });
+    (doc.screens[name] ||= []).push({ xpath: x, chain: m.r.locator, outcome: m.r.status, n: `${m.xpathN}/${m.chainN}`, findElements: { xpath: ms(m.xpath), chain: ms(m.chain) }, findElement: { xpath: ms(m.xpathOne), chain: ms(m.chainOne) } });
   }
   fs.writeFileSync(path.join(__dirname, 'results', 'speed-long.json'), JSON.stringify(doc, null, 1) + '\n');
   const short = v => v.replace(/android\.widget\./g, '').replace(/com\.example\.app:id\//g, '');

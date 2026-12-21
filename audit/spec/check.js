@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks the S cases against reference/ without a device: every reference row is cited by a case, every cited row
-// exists, ids are unique, a close case has a warning, a skip a reason, chains and XPaths are well formed enough.
+// exists, ids are unique, a close case has a warning, an unsupported case a reason, chains and XPaths are well formed enough.
 'use strict';
 
 const fs = require('node:fs');
@@ -22,9 +22,9 @@ function check() {
   }
   for (const c of S) {
     const bad = m => errors.push(`${c.id}: ${m}`);
-    if (c.expect === 'skip') {
-      if (!c.reason) bad('skip without a reason');
-      if (c.chain) bad('skip with a chain');
+    if (c.expect === 'unsupported') {
+      if (!c.reason) bad('unsupported without a reason');
+      if (c.chain) bad('unsupported with a chain');
       if (!['elements', 'nothing', 'error'].includes(c.finds)) bad(`finds: ${c.finds}`);
     } else {
       if (!c.chain) bad('no chain');

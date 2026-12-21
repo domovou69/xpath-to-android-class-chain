@@ -77,17 +77,17 @@ const nogen = m => { throw new NoGen(m); };
 // Items: the converted R literals, one per distinct XPath
 // ---------------------------------------------------------------------------
 
-// convertEntry(corpus entry) → { outcome, xpath, locator, warnings, placeholders, decrement }
+// convertEntry(corpus entry) → { status, xpath, locator, warnings, placeholders, decrement }; the item keeps the stored field `outcome`
 function currentItems(convertEntry, seed = SEED) {
   const by = new Map();
   for (const e of corpus) {
     if (e.kind !== 'xpath' && e.kind !== 'xpath-dynamic') continue;
     const r = convertEntry(e);
-    if (r.outcome !== 'exact' && r.outcome !== 'close') continue;
+    if (r.status !== 'exact' && r.status !== 'close') continue;
     const it = by.get(r.xpath);
     if (it) { it.ids.push(e.id); it.projects.add(e.project); it.count += e.count; continue; }
     by.set(r.xpath, { key: sha(r.xpath).slice(0, 12), ids: [e.id], projects: new Set([e.project]), count: e.count,
-      outcome: r.outcome, findElement: r.findElement, warnings: r.warnings, raw: r.xpath, rawLocator: r.locator, placeholders: r.placeholders, decrement: r.decrement });
+      outcome: r.status, findElement: r.findElement, warnings: r.warnings, raw: r.xpath, rawLocator: r.locator, placeholders: r.placeholders, decrement: r.decrement });
   }
   return [...by.values()].map(it => finish(it, seed)).sort((a, b) => (a.key < b.key ? -1 : 1));
 }

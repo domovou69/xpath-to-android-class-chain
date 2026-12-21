@@ -30,8 +30,8 @@ test('the screen generator runs with any converter', () => {
   // a stand-in converter: single-step text tests only
   const convert = e => {
     const d = decodeEntry(e);
-    if (!d || !/^\/\/[\w.]+\[@text="[^"]*"\]$/.test(d.value)) return { outcome: 'skip' };
-    return { outcome: 'exact', xpath: d.value, locator: `L ${d.value}`, warnings: [], placeholders: d.placeholders };
+    if (!d || !/^\/\/[\w.]+\[@text="[^"]*"\]$/.test(d.value)) return { status: 'unsupported' };
+    return { status: 'exact', xpath: d.value, locator: `L ${d.value}`, warnings: [], placeholders: d.placeholders };
   };
   const items = currentItems(convert);
   assert.ok(items.length > 50);

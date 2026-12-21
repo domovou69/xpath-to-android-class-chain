@@ -29,7 +29,7 @@ test('the R list is frozen: the labels still follow from r-list.js', () => {
 
 test('the score counts a difference that a close warning does not cover as wrong', () => {
   const { isWrong } = require('../audit/score');
-  const close = { outcome: 'close', findElement: false, warnings: ['findElements may return the elements in another order'] };
+  const close = { status: 'close', findElement: false, warnings: ['findElements may return the elements in another order'] };
   assert.strictEqual(isWrong(close, { outcome: 'ORDER', xpath: ['a', 'b'], chain: ['b', 'a'] }), false);
   assert.strictEqual(isWrong(close, { outcome: 'SET', xpath: ['a'], chain: ['a', 'c'] }), true);
   assert.strictEqual(isWrong(close, { outcome: 'SET', xpath: [], chain: ['c'] }), true);
@@ -38,11 +38,11 @@ test('the score counts a difference that a close warning does not cover as wrong
 
 test('the R score takes wrong from the device; a missing or outdated verdict is not a pass', () => {
   const { onFuzz } = require('../audit/score');
-  const exact = { outcome: 'exact', locator: '**/a.A', findElement: true }, close = { outcome: 'close', locator: '**/a.A', findElement: true };
+  const exact = { status: 'exact', locator: '**/a.A', findElement: true }, close = { status: 'close', locator: '**/a.A', findElement: true };
   const item = (verdict, x = {}) => ({ outcome: 'exact', locator: '**/a.A', verdict, ...x });
   assert.strictEqual(onFuzz(item('confirmed'), exact), 'exact');
   assert.strictEqual(onFuzz(item('wrong'), exact), 'wrong');
-  assert.strictEqual(onFuzz(undefined, { outcome: 'skip' }), 'skip');
+  assert.strictEqual(onFuzz(undefined, { status: 'unsupported' }), 'unsupported');
   for (const [i, r] of [[undefined, exact], [item('confirmed', { locator: '**/a.B' }), exact], [item('confirmed'), close],
     [item('confirmed', { outcome: 'close', findElement: false }), close], [item('not run'), exact], [item('vacuous'), exact]]) assert.ok(onFuzz(i, r).not);
 });

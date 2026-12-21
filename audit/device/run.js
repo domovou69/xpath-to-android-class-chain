@@ -7,7 +7,7 @@
 //   close  the set or the order differs on some screen (otherwise it is exact) and, with `first`, findElement always
 //          agrees
 //   empty  neither finds anything, on purpose
-//   skip   the XPath does what `finds` says; `tried` differs from the XPath on some screen
+//   unsupported   the XPath does what `finds` says; `tried` differs from the XPath on some screen
 //   node audit/device/run.js [--forms] [--resume] [--only A01,K02] [--screens attrs,tree] [--summary]
 //   → audit/device/results/s.json, with --forms (audit/spec/forms.js instead of the S cases) forms.json
 //
@@ -91,7 +91,7 @@ function verdict(c, rows) {
   const differs = rows.filter(r => ['SET', 'ORDER'].includes(r.outcome) && !(c.toast && c.expect === 'exact' && toastOnly(r)));
   const kinds = [...new Set(differs.map(r => r.outcome))].join('+'), where = differs.map(r => `${r.screen} ${r.outcome} ${r.n}`).join(', ');
   if (err.length) return { ok: false, why: `the server rejects the chain: ${rows.find(r => r.outcome === 'CHAIN_ERROR').chain.error}` };
-  if (c.expect === 'skip') {
+  if (c.expect === 'unsupported') {
     const did = xerr.length ? 'error' : found ? 'elements' : 'nothing';
     if (did !== c.finds) return { ok: false, why: `the XPath: ${did}, expected ${c.finds}` };
     if (c.tried && !differs.length) return { ok: false, why: 'the tried chain never differs' };

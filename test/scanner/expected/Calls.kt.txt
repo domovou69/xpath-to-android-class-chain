@@ -26,17 +26,19 @@ class Calls : Base() {
     }
 }
 
-=== REPORT ===
-7 | exact | change | findElement
-10 | close | change | findElements | findElements may return the elements in another order when the parents are nested in each other
-13 | exact | change
-14 | exact | change
-15 | exact | report | **/a.Text[$class == 'a.Cell' AND text == 'raw'$] | the class chain cannot be written in this kind of string
-16 | exact | change
-18 | exact | change | findElement
-21 | exact | change | findElement
-22 | exact | change | TOAST
-23 | exact | report | **/a.Row | no XPath call around the string: change the strategy where the string is used
-23 | exact | report | **/a.Cell | no XPath call around the string: change the strategy where the string is used
-24 | exact | change | findElement
-25 | exact | report | findElement | **/a.Row[`text == 'x'`] | the string is only a part of the argument
+=== REPORT, --loose ===
+7 | exact | findElement | edit
+10 | close | findElements | edit | findElements may return the elements in another order when the parents are nested in each other
+13 | exact | edit
+14 | exact | edit
+15 | exact | string-not-writable | **/a.Text[$class == 'a.Cell' AND text == 'raw'$] | the class chain cannot be written in this kind of string
+16 | exact | edit
+18 | exact | findElement | edit
+21 | exact | findElement | edit
+22 | exact | edit | TOAST
+23 | exact | no-call | **/a.Row | no XPath call around the string: change the strategy where the string is used
+23 | exact | no-call | **/a.Cell | no XPath call around the string: change the strategy where the string is used
+24 | exact | findElement | edit
+25 | exact | findElement | string-not-writable | **/a.Row[`text == 'x'`] | the string is only a part of the argument
+=== REPORT, the lines that differ without --loose ===
+10 | close | findElements | needs-loose | **/a.Row/..[`class == 'a.List'`]/a.Row | close: the class chain can differ from the XPath; add --loose to write it | findElements may return the elements in another order when the parents are nested in each other

@@ -14,6 +14,8 @@ npx xpath-to-android-class-chain ./tests            # shows the changes, writes 
 npx xpath-to-android-class-chain ./tests --write    # saves them in place; run it on a clean git tree
 ```
 
+`--write` changes the exact locators. Add `--loose` to change the close ones too.
+
 ```diff
 - driver.findElement(AppiumBy.xpath("//android.widget.Button[@text='OK']"))
 + driver.findElement(AppiumBy.androidClassChain("**/android.widget.Button[`text == 'OK'`]"))
@@ -22,8 +24,9 @@ npx xpath-to-android-class-chain ./tests --write    # saves them in place; run i
 Every locator is reported as:
 
 - **exact**: the class chain finds the same elements in the same order;
-- **close**: rewritten too, with a warning that says what can differ (`--exact` leaves these alone);
-- **skip**: left as it is, with the reason.
+- **close**: there is a class chain, with a warning that says what can differ; written only with `--loose`;
+- **unsupported**: left as it is, with the reason;
+- **ignored**: not an Android XPath locator (an iOS one, for example); left out of the percentages.
 
 | Language | What happens | Client |
 | --- | --- | --- |

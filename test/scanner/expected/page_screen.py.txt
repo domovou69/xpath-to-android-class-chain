@@ -68,9 +68,11 @@ class PageScreen:
 
         return logged_text.text
 
-=== REPORT ===
-21 | exact | change | visibility_of_element_located
-43 | skip | skip | the name is not an Android class, so the XPath matches nothing
-48 | skip | skip | the name is not an Android class, so the XPath matches nothing
-55 | skip | skip | the name is not an Android class, so the XPath matches nothing
-65 | exact | change | visibility_of_element_located
+=== REPORT, --loose ===
+21 | exact | visibility_of_element_located | edit
+43 | unsupported | the name is not an Android class, so the XPath matches nothing
+48 | unsupported | the name is not an Android class, so the XPath matches nothing
+55 | unsupported | the name is not an Android class, so the XPath matches nothing
+65 | exact | visibility_of_element_located | edit
+=== REPORT, the lines that differ without --loose ===
+

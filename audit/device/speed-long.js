@@ -11,7 +11,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { wd, CC, Session, adb, launch, requirePower, device, stack, sleep } = require('./wd');
-const { convert } = require('../../lib/converter');
+const { convert } = require('../legacy');
 
 const PASSES = Number(process.argv[process.argv.indexOf('--passes') + 1]) || 7;
 const T = 'android.widget.TextView', L = 'android.widget.LinearLayout', B = 'android.widget.Button', S = 'android.widget.ScrollView';

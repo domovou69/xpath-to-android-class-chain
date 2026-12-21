@@ -6,7 +6,7 @@
 //   node audit/score.js [--list]     --list: every R locator whose outcome differs from its label
 'use strict';
 
-const { convert } = require('../lib/converter');
+const { convert } = require('./legacy');
 const { judge } = require('./model');
 const { CASES, K_CASES } = require('./spec/cases');
 const { decodeEntry } = require('./corpus/decode');

@@ -8,7 +8,7 @@
 'use strict';
 
 const { parseXPath } = require('../lib/xpath');
-const { convert } = require('../lib/converter');
+const { convert } = require('./legacy');
 
 const ROOT = 'android.widget.FrameLayout';
 

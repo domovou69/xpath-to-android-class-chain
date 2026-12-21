@@ -20,22 +20,23 @@ async function main(root, flags) {
     if (!EXTENSIONS.has(ext) || !fs.statSync(full).isFile()) continue;
     const text = fs.readFileSync(full, 'utf8');
     files++;
-    const { records, output } = scanText(text, ext);
+    const { records, output } = scanText(text, ext, { loose: true });
     if (!records.length) continue;
     const row = rows[LANGUAGE[ext] || 'data'] ||= { files: 0, found: 0, change: 0, changeClose: 0, report: 0, skip: 0, changedFiles: 0, damaged: 0 };
     row.files++;
     for (const r of records) {
+      const action = r.edit ? 'change' : r.blocked ? 'report' : 'skip', reason = (r.blocked || r.reason)?.message;
       row.found++;
-      row[r.action]++;
-      if (r.action === 'change' && r.outcome === 'close') row.changeClose++;
+      row[action]++;
+      if (r.edit && r.status === 'close') row.changeClose++;
       if (r.hint) hints++;
-      if (r.action !== 'change') { const k = `${r.action}: ${r.reason}`; why[k] = (why[k] || 0) + 1; }
-      if (flags.has('--list')) console.log(`${rel}:${r.line}\t${r.outcome}\t${r.action}\t${r.xpath.replace(/\s+/g, ' ')}\t${r.newStrategy || ''}\t${r.newText || r.classChain || ''}\t${r.reason || r.warnings}${r.hint ? '\tHINT' : ''}`);
+      if (!r.edit) { const k = `${action}: ${reason}`; why[k] = (why[k] || 0) + 1; }
+      if (flags.has('--list')) console.log(`${rel}:${r.line}\t${r.status}\t${action}\t${r.xpath.replace(/\s+/g, ' ')}\t${r.edit?.call?.to || ''}\t${r.edit?.string || r.locator || ''}\t${reason || r.warnings}${r.hint ? '\tHINT' : ''}`);
     }
     if (output === text) continue;
     row.changedFiles++;
-    const again = scanText(output, ext).records.some(r => r.action === 'change');
-    const lost = records.some(r => r.newText && !output.includes(r.newText));
+    const again = scanText(output, ext, { loose: true }).records.some(r => r.edit);
+    const lost = records.some(r => r.edit && !output.includes(r.edit.string));
     const bad = GRAMMAR[ext] ? damage(text, output, ext) : 'a language that must not be changed';
     if (bad || again || lost) { row.damaged++; damaged.push(`${rel}: ${bad || (again ? 'changed again by a second run' : 'a string is lost')}`); }
   }

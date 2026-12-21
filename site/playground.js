@@ -2,17 +2,17 @@
 (function (root) {
   'use strict';
 
-  // kind: exact, close (converted with a warning) or skip (no class chain, a reason instead)
+  // kind: exact, close (converted with a warning) or unsupported (no class chain, a reason instead)
   function convertLines(text, convert, opts) {
     return String(text).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((input) => {
       const r = convert(input, opts);
       return {
         input,
-        kind: r.outcome,
+        kind: r.status,
         output: r.locator || null,
-        findElement: r.outcome === 'skip' ? null : r.findElement,
+        findElement: r.status === 'unsupported' ? null : r.findElement,
         warnings: r.warnings || [],
-        reason: r.reason || null,
+        reason: r.reason ? r.reason.message : null,
       };
     });
   }
@@ -21,7 +21,7 @@
   const EXAMPLES = [
     { label: 'exact', text: "//android.widget.Button[@text='OK']" },
     { label: 'close', text: '//android.widget.FrameLayout/android.widget.LinearLayout[1]' },
-    { label: 'skip', text: '//android.widget.Button[last()]' },
+    { label: 'unsupported', text: '//android.widget.Button[last()]' },
   ];
 
   const api = { convertLines, EXAMPLES };
@@ -52,7 +52,7 @@
         if (r.findElement === false) row.append(el('div', 'muted', 'findElement: the first element can differ'));
       }
       for (const w of r.warnings) row.append(el('div', null, `Warning: ${w}`));
-      if (r.reason) row.append(el('div', null, `Skipped: ${r.reason}`));
+      if (r.reason) row.append(el('div', null, `Not converted: ${r.reason}`));
       out.append(row);
     }
   }

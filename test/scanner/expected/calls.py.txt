@@ -58,8 +58,8 @@ class Page:
 27 | exact | find_element | edit
 28 | exact | find_element | string-not-writable | **/a.Cell[`text == "{}"`]/..[`class == 'a.Row' AND text == "{}"`]/a.Cell[`text == "{}"`] | the class chain needs the format arguments in another order or more than once
 29 | exact | find_element | edit
-30 | exact | find_element | string-not-writable | **/a.Row[`text == "%s"`] | the string is only a part of the argument
-31 | exact | find_element | string-not-writable | **/a.Row | the string is only a part of the argument
+30 | exact | find_element | call-not-supported | **/a.Row[`text == "%s"`] | the string is only a part of the argument
+31 | exact | find_element | call-not-supported | **/a.Row | the string is only a part of the argument
 31 | exact | no-call | **/a.Cell | no XPath call around the string: change the strategy where the string is used
 34 | exact | find_element | edit
 36 | exact | find_element | edit

@@ -48,8 +48,8 @@ The numbers, how they were measured and what they do not show: [docs/results.md]
 ## Versions
 
 Needs Node.js 24 or newer. Class chain needs appium-uiautomator2-driver 10.1.0 or newer. Checked with Appium 4.1.0 and driver 10.8.8 on an Android 16
-(API 36) emulator. Other Android versions, other drivers and physical phones were not checked: if a locator behaves
-differently there, please [open an issue](https://github.com/domovou69/xpath-to-android-class-chain/issues).
+(API 36) emulator. If a locator behaves differently on your setup, please
+[open an issue](https://github.com/domovou69/xpath-to-android-class-chain/issues).
 
 ## Limits
 

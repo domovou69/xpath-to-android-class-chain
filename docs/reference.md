@@ -53,9 +53,9 @@ A locator that is exact or close and not rewritten has one `blocked` code:
 | --- | --- |
 | `needs-loose` | the locator is close and `--loose` is off; given only when nothing else blocks it |
 | `no-call` | no XPath call around the string: a constant, a data file |
-| `call-not-supported` | the call has no class chain form, such as `@FindBy(xpath = …)` or `findElementByXPath` |
+| `call-not-supported` | the call has no class chain form, such as `@FindBy(xpath = …)` or `findElementByXPath`, or the string is only a part of its argument |
 | `client-not-supported` | the language or client has no class chain call (JavaScript, C#, PHP, Groovy) |
-| `string-not-writable` | the class chain cannot be written in this string: format arguments, a string that is a part of the argument |
+| `string-not-writable` | the class chain cannot be written in this string: format arguments, the kind of string |
 
 The status is about the call. Many differences exist only for `findElements`, so
 `//android.widget.LinearLayout/android.widget.TextView` is exact inside `findElement(…)` and close inside `findElements(…)`,

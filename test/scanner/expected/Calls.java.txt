@@ -82,8 +82,8 @@ public class Calls {
 44 | unsupported | joined with a value outside the string
 45 | exact | findElement | edit
 46 | exact | findElement | string-not-writable | **/a.Cell[`text == '%s'`]/..[`class == 'a.Row' AND text == '%s'`]/a.Cell[`text == '%s'`] | the class chain needs the format arguments in another order or more than once
-47 | exact | findElement | string-not-writable | **/a.Row[`text == '%s'`] | the string is only a part of the argument
-48 | exact | findElement | string-not-writable | **/a.Row[`text == 'NAME'`] | the string is only a part of the argument
+47 | exact | findElement | call-not-supported | **/a.Row[`text == '%s'`] | the string is only a part of the argument
+48 | exact | findElement | call-not-supported | **/a.Row[`text == 'NAME'`] | the string is only a part of the argument
 49 | exact | no-call | **/a.Row | no XPath call around the string: change the strategy where the string is used
 49 | exact | no-call | **/a.Cell | no XPath call around the string: change the strategy where the string is used
 50 | exact | call-not-supported | **/a.Row | findElementByXPath has no class chain form: use findElement(AppiumBy.androidClassChain(…))

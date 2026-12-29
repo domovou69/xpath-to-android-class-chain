@@ -32,3 +32,4 @@ Problems that were found and deliberately not fixed, by priority. A row leaves t
 
 Conversions that a new driver version makes possible and the converter does not do, each with the maintainer's
 decision. Empty: no newer driver than the pinned one was checked.
+| P3 | `call-not-supported` for a part of an argument is not in the contract | `contract/README.md` defines the code by the call only, and `contract/cases.json` has no case for a string that is only a part of the argument. `docs/reference.md` names it | no | With the next change of `contract/`, copied to the three repositories |

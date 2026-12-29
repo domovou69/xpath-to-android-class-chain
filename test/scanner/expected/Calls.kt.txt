@@ -39,6 +39,6 @@ class Calls : Base() {
 23 | exact | no-call | **/a.Row | no XPath call around the string: change the strategy where the string is used
 23 | exact | no-call | **/a.Cell | no XPath call around the string: change the strategy where the string is used
 24 | exact | findElement | edit
-25 | exact | findElement | string-not-writable | **/a.Row[`text == 'x'`] | the string is only a part of the argument
+25 | exact | findElement | call-not-supported | **/a.Row[`text == 'x'`] | the string is only a part of the argument
 === REPORT, the lines that differ without --loose ===
 10 | close | findElements | needs-loose | **/a.Row/..[`class == 'a.List'`]/a.Row | close: the class chain can differ from the XPath; add --loose to write it | findElements may return the elements in another order when the parents are nested in each other

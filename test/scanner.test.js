@@ -110,6 +110,10 @@ test('a search from an element is never exact', () => {
   assert.strictEqual(one('driver_card.findElement(By.xpath("//a.Row"));', '.java')[0].status, 'close');
 });
 
+test('an XPath call around a text that is not an XPath stays unsupported, so that it is counted', () => {
+  for (const x of ['id=foo', 'login', '**/a.B']) assert.strictEqual(one(`By.xpath("${x}");`, '.java')[0].status, 'unsupported', x);
+});
+
 test('WebdriverIO: a search from an element is never exact, a search from the driver is', () => {
   const status = (from, x = '//a.Text') => one(`${from}$('${x}');`, '.js')[0].status;
   for (const from of ['', 'browser.', 'driver.', 'this.driver.', 'await ', 'return ', 'foo();\n', 'browser.getInstance("a").']) assert.strictEqual(status(from), 'exact', from);

@@ -152,6 +152,9 @@ convert('//android.widget.TextView[last()]');
 //   reason: { code: 'no-equivalent', message: 'the last child of every parent has no class chain' } }
 ```
 
+A text that is not an Android XPath gives `{ status: 'ignored', reason }` with the code `already-converted` (a class
+chain), `not-xpath` (`id=foo`, a resource id, a UiSelector) or `other-platform` (an iOS locator).
+
 `findElement: true` means the first element is right even when the status is close. For a search from an element pass
 `{ start: true }`, or its class name when you know it: `{ start: 'android.widget.LinearLayout' }`.
 

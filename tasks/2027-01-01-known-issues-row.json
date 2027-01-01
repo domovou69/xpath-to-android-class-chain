@@ -1,0 +1,11 @@
+{
+  "title": "A backlog row stands outside the table",
+  "problem": "In docs/known-issues.md the P3 row about `call-not-supported` for a part of an argument stands after the text of \"Possible new conversions\", so it is shown as plain text and not as a row of the table.",
+  "criteria": [
+    { "id": "1", "text": "Every priority row of docs/known-issues.md stands in the table under its header, with no other line between, and has its five cells", "command": "node --test --test-name-pattern='stands in the table' test/dashboard.test.js" },
+    { "id": "2", "text": "Must not change: the lines of docs/known-issues.md are the same as before, only their order differs", "command": "bash -c 'diff <(git show origin/main:docs/known-issues.md | sort) <(git show HEAD:docs/known-issues.md | sort) && echo same lines'" },
+    { "id": "3", "text": "Must not change: all tests pass", "command": "npm test" }
+  ],
+  "outOfScope": ["the alignment of the table", "the contract/ gap that the row describes"],
+  "status": "in progress"
+}

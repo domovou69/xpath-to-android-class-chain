@@ -148,19 +148,19 @@ export const testIdWithinPrefix = (prefix: string, testId: string): string => {
       }
 
 === REPORT, --loose ===
-10 | exact | client-not-supported | **/*[`resource-id CONTAINS "${testId}"`] | WebdriverIO has no Android class chain prefix yet
-20 | exact | client-not-supported | **/*[`text == "${text}" OR content-desc == "${text}"`] | WebdriverIO has no Android class chain prefix yet
-32 | exact | client-not-supported | **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == "${text}"`] | WebdriverIO has no Android class chain prefix yet
-42 | exact | client-not-supported | **/*[`text CONTAINS "${text}" OR content-desc CONTAINS "${text}"`] | WebdriverIO has no Android class chain prefix yet
-64 | exact | client-not-supported | **/*[`content-desc CONTAINS "${label}"`] | WebdriverIO has no Android class chain prefix yet
+10 | exact | no-call | **/*[`resource-id CONTAINS "${testId}"`] | no XPath call around the string: change the strategy where the string is used
+20 | exact | no-call | **/*[`text == "${text}" OR content-desc == "${text}"`] | no XPath call around the string: change the strategy where the string is used
+32 | exact | no-call | **/*[`class IN {'android.widget.TextView', 'android.view.View'} OR class == nil`][`text == "${text}"`] | no XPath call around the string: change the strategy where the string is used
+42 | exact | no-call | **/*[`text CONTAINS "${text}" OR content-desc CONTAINS "${text}"`] | no XPath call around the string: change the strategy where the string is used
+64 | exact | no-call | **/*[`content-desc CONTAINS "${label}"`] | no XPath call around the string: change the strategy where the string is used
 75 | unsupported | a test on the descendant-or-self axis
-85 | exact | client-not-supported | **/*[`resource-id == "${testId}"`] | WebdriverIO has no Android class chain prefix yet
-95 | exact | client-not-supported | **/*[`resource-id BEGINSWITH "${prefix}"`]/**/*[`resource-id == "${testId}"`] | WebdriverIO has no Android class chain prefix yet
-109 | exact | client-not-supported | **/android.widget.FrameLayout[`resource-id == 'android:id/content'`]/**/android.widget.ScrollView | WebdriverIO has no Android class chain prefix yet
-117 | exact | client-not-supported | **/android.widget.TextView[`resource-id == 'android:id/alertTitle'`] | WebdriverIO has no Android class chain prefix yet
-124 | exact | client-not-supported | **/android.widget.TextView[`resource-id == 'android:id/message'`] | WebdriverIO has no Android class chain prefix yet
-132 | exact | client-not-supported | **/android.widget.Button[`text == "${label}"`] | WebdriverIO has no Android class chain prefix yet
-141 | exact | client-not-supported | **/android.widget.Button[`text == 'GURIZI'`] | WebdriverIO has no Android class chain prefix yet
-147 | exact | client-not-supported | **/android.widget.Button[`text == 'VOVAWEDO'`] | WebdriverIO has no Android class chain prefix yet
+85 | exact | no-call | **/*[`resource-id == "${testId}"`] | no XPath call around the string: change the strategy where the string is used
+95 | exact | no-call | **/*[`resource-id BEGINSWITH "${prefix}"`]/**/*[`resource-id == "${testId}"`] | no XPath call around the string: change the strategy where the string is used
+109 | exact | no-call | **/android.widget.FrameLayout[`resource-id == 'android:id/content'`]/**/android.widget.ScrollView | no XPath call around the string: change the strategy where the string is used
+117 | exact | no-call | **/android.widget.TextView[`resource-id == 'android:id/alertTitle'`] | no XPath call around the string: change the strategy where the string is used
+124 | exact | no-call | **/android.widget.TextView[`resource-id == 'android:id/message'`] | no XPath call around the string: change the strategy where the string is used
+132 | exact | no-call | **/android.widget.Button[`text == "${label}"`] | no XPath call around the string: change the strategy where the string is used
+141 | exact | no-call | **/android.widget.Button[`text == 'GURIZI'`] | no XPath call around the string: change the strategy where the string is used
+147 | exact | no-call | **/android.widget.Button[`text == 'VOVAWEDO'`] | no XPath call around the string: change the strategy where the string is used
 === REPORT, the lines that differ without --loose ===
 

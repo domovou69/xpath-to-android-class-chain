@@ -28,9 +28,9 @@ Checked 2026-12-19 against the sources and release pages.
 | Python | 6.7.11 | `AppiumBy.ANDROID_CLASS_CHAIN` | **6.2.0**, 2026-11-26; missing in 7.0.0-beta.1 | the call and the string |
 | Ruby (`ruby_lib_core`) | 14.5.1 | `:android_class_chain` | **14.3.0**, 2026-11-26 | the call and the string |
 | .NET | 9.1.0 | `MobileBy.AndroidClassChain(…)` on `main` only ([#1188](https://github.com/appium/dotnet-client/pull/1188), merged 2026-12-03) | **not released** | report only until a release has it |
-| WebdriverIO | 10.2.0 | none: `$()` accepts `-android uiautomator:…` and `-ios class chain:…`, but the list in [`findStrategy.ts`](https://github.com/webdriverio/webdriverio/blob/v10.2.0/packages/webdriverio/src/utils/findStrategy.ts) has no Android class chain, on `main` either | **not supported** | report only; see After the release |
+| WebdriverIO | 10.3.0 | the prefix `-android class chain:` in `$()` and `$$()` ([`findStrategy.ts`](https://github.com/webdriverio/webdriverio/blob/v10.3.0/packages/webdriverio/src/utils/findStrategy.ts)) | **10.3.0**, 2026-12-31 | the string; the strategy in `findElement(s)('xpath', …)` |
 
-Read from the sources at those tags, not run. WebdriverIO is yellow: TypeScript and JavaScript are 30 % of the corpus
+Read from the sources at those tags; only WebdriverIO was also run (2027-01-01). TypeScript and JavaScript are 30 % of the corpus
 by project.
 
 ## Why and what next
@@ -103,7 +103,7 @@ Not proposed: `llm-benchmark` (no model comparison in this plan), third-party pl
 
 ## Scope
 
-- In: Java, Kotlin, Python, Ruby sources rewritten (the call and the string); C#, JS/TS, data files reported with the
+- In: Java, Kotlin, Python, Ruby and JS/TS (WebdriverIO) sources rewritten (the call and the string); C#, data files reported with the
   class chain until their client supports it.
 - Out: `UiSelector` → class chain (maybe a separate tool later); WebView and iOS XPaths; non-default driver settings;
   physical phones; speed measurements (done in stage 0).
@@ -145,8 +145,8 @@ recorded reason; 6, `npx` works in a clean folder.
 
 - WebdriverIO: an issue instead of a PR, the maintainers write the code:
   [webdriverio#16648](https://github.com/webdriverio/webdriverio/issues/16648) (2026-12-21) asks for
-  `-android class chain` in `DIRECT_SELECTOR_REGEXP`. Until a WebdriverIO release has the prefix, JS/TS is reported,
-  not written; the upstream watch tells when the prefix appears.
+  `-android class chain` in `DIRECT_SELECTOR_REGEXP`. 10.3.0 (2026-12-31) has it, so JS/TS is rewritten: 1069 of 1343
+  corpus locators, 0 files damaged, checked on the emulator with the released package ([docs/clients.md](docs/clients.md)).
 
 ## Decisions
 
@@ -170,6 +170,7 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-20 | CI on Node 24 and 26 only, `engines.node >=24`, actions at their current majors (PR #14, same change in the sibling converters) | Node 20 and 22 are end of life and the actions forced Node 24; customers are not affected | user |
 | 2026-12-21 | WebdriverIO: an issue ([#16648](https://github.com/webdriverio/webdriverio/issues/16648)), not a PR | the prefix is a one-line change the maintainers can make; an issue asks without pushing | user |
 | 2027-01-01 | Stack moved to Appium 4.2.0, driver 10.13.4, server 11.10.10; only the S cases and the forms were run again, the R fuzz and the mutants were not | the class chain and predicate code of the server did not change; 4065 comparisons gave the same result as on the old stack | user |
+| 2027-01-01 | JS/TS with WebdriverIO is rewritten: `$`, `$$`, `findElement(s)('xpath', …)`; everything else is reported. Older WebdriverIO is not blocked: the README, the docs and one line of the command line name 10.3.0 | 10.3.0 has the prefix; an older version fails with a clear error | user |
 
 ## Risks and limits
 

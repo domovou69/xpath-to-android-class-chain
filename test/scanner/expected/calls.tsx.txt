@@ -1,0 +1,93 @@
+// WebdriverIO: $('…'), $$('…') and findElement(s)('xpath', '…') are rewritten, the rest is only reported
+import { $, $$, browser, driver } from '@wdio/globals';
+import type { ChainablePromiseElement } from 'webdriverio';
+
+const ROW = '//a.Row[@text="constant"]';
+const PAIR = ['xpath', '//a.Row[@text="pair"]'];
+
+export class LoginPage {
+  get ok() { return $("-android class chain:**/a.Button[`text == 'OK'`]"); }
+  get title(): ChainablePromiseElement {
+    return driver.$("-android class chain:**/a.Text[`resource-id == 'com.app:id/title'`]");
+  }
+  get plain() { return $('-android class chain:**/a.Button'); }
+  get rows() { return $$("-android class chain:**/a.Row/..[`class == 'a.List'`]/a.Row"); } // findElements: close
+  get firstRow() { return $("-android class chain:**/a.Row/..[`class == 'a.List'`]/a.Row"); }
+  get notStrict() { return $("-android class chain:**/a.Button[`text == 'OK'`]", { strict: false }); }
+  get other() { return $('~login'); }
+  get web() { return $('//div'); }
+
+  row(name: string) { return $(`-android class chain:**/a.Row[\`text == "${name}"\`]`); }
+  joined(name: string) { return $('-android class chain:**/a.Row[`text == "' + name + '"`]'); }
+  deep(name: string) { return $(`//a.Row[@text="${[name].map(n => { return { n }.n; })}"]`); }
+  descendant() { return browser.$(`-android class chain:**/a.Row[\$class == 'a.Text' AND text == 'A'\$]`); }
+  quotes() { return $('-android class chain:**/a.Text[`text == "it\'s ``here``"`]'); }
+  lineBreak() { return $("-android class chain:**/a.Text[`text == 'Line 1\\nLine 2'`]"); }
+  toast() { return $("-android class chain:**/*[`text == 'Saved'`]"); }
+
+  async fromElement(container: WebdriverIO.Element, index: number) {
+    await container.$("-android class chain:**/a.Text[`text == 'A'`]").click();
+    await $('~list').$("-android class chain:**/a.Text[`text == 'A'`]").click();
+    await (await $('~list')).$("-android class chain:**/a.Text[`text == 'A'`]").click();
+    await $$('~list')[0].$("-android class chain:**/a.Text[`text == 'A'`]").click();
+    await this.rowAt(index)
+      .$("-android class chain:**/a.Text[`text == 'A'`]").click();
+    const list = await $('~list');
+    return list.$$("-android class chain:**/a.Text[`text == 'A'`]");
+  }
+  rowAt(index: number) { return $$('~row')[index]; }
+
+  async protocol() {
+    await driver.findElement('-android class chain', "**/a.Row/..[`class == 'a.List'`]/a.Row");
+    await driver.findElements("-android class chain", "**/a.Row[`text == 'x'`]");
+    await driver.findElement('-android class chain', "**/a.Text[`text == 'Line 1\\nLine 2'`]");
+  }
+
+  choose(big: boolean) {
+    const byHelper = AndroidSelector.by().xpath('//a.Row[@text="helper"]');
+    const byObject = { strategy: 'xpath', selector: '//a.Row[@text="object"]' };
+    const byKey = { xpath: '//a.Row[@text="key"]' };
+    const byClass = By.xpath('//a.Row[@text="By"]');
+    return $(big ? '//a.Row[@text="big"]' : '//a.Row[@text="small"]');
+  }
+}
+
+=== REPORT, --loose ===
+5 | exact | no-call | **/a.Row[`text == 'constant'`] | no XPath call around the string: change the strategy where the string is used
+6 | exact | call-not-supported | **/a.Row[`text == 'pair'`] | the code that reads the strategy name xpath is not known
+9 | exact | findElement | edit
+11 | exact | findElement | edit
+13 | exact | findElement | edit
+14 | close | findElements | edit | findElements may return the elements in another order when the parents are nested in each other
+15 | exact | findElement | edit
+16 | exact | findElement | edit
+20 | exact | findElement | edit
+21 | exact | findElement | edit
+22 | unsupported | the string has an escape that is not read
+23 | exact | findElement | edit
+24 | exact | findElement | edit
+25 | exact | findElement | edit
+26 | exact | findElement | edit | TOAST
+29 | close | findElement | edit | if container is an element and not the driver: the XPath can return that element too, the class chain never does
+30 | close | findElement | edit | the search starts from an element: the XPath can return that element too, the class chain never does
+31 | close | findElement | edit | the search starts from an element: the XPath can return that element too, the class chain never does
+32 | close | findElement | edit | the search starts from an element: the XPath can return that element too, the class chain never does
+34 | close | findElement | edit | if this.rowAt(index) is an element and not the driver: the XPath can return that element too, the class chain never does
+36 | close | findElements | edit | the search starts from an element: the XPath can return that element too, the class chain never does
+41 | exact | findElement | edit
+42 | exact | findElements | edit
+43 | exact | findElement | edit
+47 | exact | no-call | **/a.Row[`text == 'helper'`] | no XPath call around the string: change the strategy where the string is used
+48 | exact | no-call | **/a.Row[`text == 'object'`] | no XPath call around the string: change the strategy where the string is used
+49 | exact | call-not-supported | **/a.Row[`text == 'key'`] | the code that reads the strategy name xpath is not known
+50 | exact | call-not-supported | **/a.Row[`text == 'By'`] | By.xpath has no class chain form: use $('-android class chain:…') of WebdriverIO
+51 | exact | no-call | **/a.Row[`text == 'big'`] | no XPath call around the string: change the strategy where the string is used
+51 | exact | no-call | **/a.Row[`text == 'small'`] | no XPath call around the string: change the strategy where the string is used
+=== REPORT, the lines that differ without --loose ===
+14 | close | findElements | needs-loose | **/a.Row/..[`class == 'a.List'`]/a.Row | close: the class chain can differ from the XPath; add --loose to write it | findElements may return the elements in another order when the parents are nested in each other
+29 | close | findElement | needs-loose | **/a.Text[`text == 'A'`] | close: the class chain can differ from the XPath; add --loose to write it | if container is an element and not the driver: the XPath can return that element too, the class chain never does
+30 | close | findElement | needs-loose | **/a.Text[`text == 'A'`] | close: the class chain can differ from the XPath; add --loose to write it | the search starts from an element: the XPath can return that element too, the class chain never does
+31 | close | findElement | needs-loose | **/a.Text[`text == 'A'`] | close: the class chain can differ from the XPath; add --loose to write it | the search starts from an element: the XPath can return that element too, the class chain never does
+32 | close | findElement | needs-loose | **/a.Text[`text == 'A'`] | close: the class chain can differ from the XPath; add --loose to write it | the search starts from an element: the XPath can return that element too, the class chain never does
+34 | close | findElement | needs-loose | **/a.Text[`text == 'A'`] | close: the class chain can differ from the XPath; add --loose to write it | if this.rowAt(index) is an element and not the driver: the XPath can return that element too, the class chain never does
+36 | close | findElements | needs-loose | **/a.Text[`text == 'A'`] | close: the class chain can differ from the XPath; add --loose to write it | the search starts from an element: the XPath can return that element too, the class chain never does

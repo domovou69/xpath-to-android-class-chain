@@ -40,7 +40,6 @@ function plan(pinned, latest, openTitles, pinnedServer) {
       : `- [ ] The server pinned by the latest driver is \`${server || 'unknown'}\` (same as now: ${pinnedServer || 'unknown'}). Look for changes in the driver's own docs and code only.`,
     `- [ ] New conversions the release makes possible: ${REPO}/appium-uiautomator2-driver/releases`,
     '- [ ] .NET client: does a release know `-android class chain` yet? https://github.com/appium/dotnet-client/releases',
-    '- [ ] WebdriverIO: is `-android class chain` in its locator prefix list? https://github.com/webdriverio/webdriverio/releases',
     '- [ ] Then re-run the device runs on the new stack and update `package.json` and `docs/environment.md`.',
   ].join('\n');
   return { action: 'open', title, body, changes };

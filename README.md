@@ -33,7 +33,8 @@ Every locator is reported as:
 | Java, Kotlin | rewritten | java-client 11.1.0 or newer |
 | Python | rewritten | Appium-Python-Client 6.2.0 or newer |
 | Ruby | rewritten | ruby_lib_core 14.3.0 or newer |
-| C#, JavaScript, TypeScript, data files | reported with the class chain | no client support yet |
+| JavaScript, TypeScript | rewritten: `$`, `$$`, `findElement(s)('xpath', …)` | WebdriverIO 10.3.0 or newer |
+| C#, data files | reported with the class chain | no client support yet |
 
 ## How well it works
 

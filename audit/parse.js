@@ -1,10 +1,15 @@
-// Does a changed source file still parse? tree-sitter grammars of Java, Kotlin, Python and Ruby (dev dependencies).
+// Does a changed source file still parse? tree-sitter grammars of Java, Kotlin, Python, Ruby, JavaScript and
+// TypeScript (dev dependencies).
 //   const damage = await loadParsers(); damage(before, after, '.java') → null or what is wrong
 // A grammar can fail on a file that is fine, so the file after the change is compared with the file before it: no new
 // syntax errors, and the same statements, calls and declarations.
 'use strict';
 
-const GRAMMAR = { '.java': 'java', '.kt': 'kotlin', '.py': 'python', '.rb': 'ruby' };
+const GRAMMAR = {
+  '.java': 'java', '.kt': 'kotlin', '.py': 'python', '.rb': 'ruby',
+  '.js': 'javascript', '.mjs': 'javascript', '.cjs': 'javascript', '.jsx': 'javascript',
+  '.ts': 'typescript', '.mts': 'typescript', '.cts': 'typescript', '.tsx': 'tsx',
+};
 
 async function loadParsers() {
   const { Parser, Language } = require('web-tree-sitter');

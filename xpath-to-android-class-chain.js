@@ -8,8 +8,9 @@ const USAGE = `xpath-to-android-class-chain: rewrites Appium XPath locators as A
 
   xpath-to-android-class-chain <file-or-folder> [flags]
 
-Without flags it shows what would change and writes nothing. Java, Kotlin, Python and Ruby files are rewritten, the call
-and the string; C#, JavaScript, TypeScript and data files are only reported, with the class chain ready.
+Without flags it shows what would change and writes nothing. Java, Kotlin, Python, Ruby, JavaScript and
+TypeScript (WebdriverIO) files are rewritten, the call and the string; C# and data files are only reported, with the class
+chain ready.
 
   --write     save the changes in place; run it on a clean git tree
   --loose     also change the locators that are close; by default only exact ones are changed
@@ -55,6 +56,7 @@ function text({ mode, files, summary, records, errors }) {
     `  ${mode === 'write' ? 'changed' : 'would change'}: ${summary.edits}`, `  class chain only in this report: ${summary.blocked}`);
   if (mode === 'preview' && summary.edits) out.push('Nothing was written. Add --write to save the changes.');
   if (summary.blocked && records.some(r => r.blocked?.code === 'needs-loose')) out.push('Close locators are changed with --loose.');
+  if (records.some(r => r.edit?.string.includes('-android class chain:'))) out.push('WebdriverIO reads the prefix "-android class chain:" from version 10.3.0 on.');
   for (const e of errors) out.push(`not processed: ${e.file}: ${e.error}`);
   return out.join('\n').trimStart();
 }

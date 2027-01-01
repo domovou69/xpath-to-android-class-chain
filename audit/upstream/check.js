@@ -4,6 +4,7 @@
 // checklist; an open issue with the same title is not duplicated. No LLM, no secrets beyond the workflow token.
 //   node audit/upstream/check.js            → prints the decision, creates the issue (needs `gh` and GH_TOKEN)
 //   DRY_RUN=1 node audit/upstream/check.js  → prints the issue instead of creating it
+// In GitHub Actions the same text goes to the run's Summary page (GITHUB_STEP_SUMMARY).
 // Test hooks: LATEST_JSON (file: { "<package>": { version, dependencies } }) replaces the npm registry,
 // OPEN_ISSUES_JSON (file: [{ title }]) replaces `gh issue list`.
 'use strict';
@@ -45,6 +46,10 @@ function plan(pinned, latest, openTitles, pinnedServer) {
   return { action: 'open', title, body, changes };
 }
 
+// One line per watched package, printed on every run, so that a run with nothing new shows what it compared.
+const versionLines = (pinned, latest) => WATCHED.map(p =>
+  `${p}: pinned ${pinned[p]}, latest ${latest[p].version}: ${isNewer(latest[p].version, pinned[p]) ? 'newer release' : 'no newer release'}`);
+
 async function latestOf(pkg, v = 'latest') {
   const r = await fetch(`https://registry.npmjs.org/${pkg}/${v}`);
   if (!r.ok) throw new Error(`npm registry: ${pkg} → HTTP ${r.status}`);
@@ -68,12 +73,17 @@ async function main() {
     : dry && !process.env.GH_TOKEN ? []
     : JSON.parse(execFileSync('gh', ['issue', 'list', '--label', LABEL, '--state', 'open', '--json', 'title', '--limit', '100'], { encoding: 'utf8' })).map(i => i.title);
   const d = plan(pinned, latest, openTitles, pinnedServer);
-  console.log(`${d.action}: ${d.reason || d.title}`);
-  if (d.action !== 'open') return;
-  if (dry) return console.log('\n' + d.body);
+  const lines = versionLines(pinned, latest);
+  const decision = `${d.action}: ${d.reason || d.title}`;
+  const body = d.action === 'open' && dry ? '\n' + d.body + '\n' : '';
+  console.log([...lines, decision].join('\n') + '\n' + body);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Upstream schedule\n\n${lines.map(l => `- ${l}`).join('\n')}\n\n**${decision}**\n${body}`);
+  }
+  if (d.action !== 'open' || dry) return;
   execFileSync('gh', ['label', 'create', LABEL, '--color', 'ededed', '--description', 'A new upstream release to check', '--force'], { stdio: 'inherit' });
   execFileSync('gh', ['issue', 'create', '--title', d.title, '--label', LABEL, '--body', d.body], { stdio: 'inherit' });
 }
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
-module.exports = { plan, isNewer };
+module.exports = { plan, isNewer, versionLines };

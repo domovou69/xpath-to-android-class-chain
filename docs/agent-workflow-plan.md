@@ -1,6 +1,6 @@
 # Plan: agent workflows and a dashboard
 
-Status: step 1 is done, step 2 is next. Pilot in this repository only; the iOS and UiSelector converters come after it, if it proves useful.
+Status: steps 1 and 2 are done, step 3 is next. Pilot in this repository only; the iOS and UiSelector converters come after it, if it proves useful.
 
 ## Goal
 
@@ -41,7 +41,7 @@ Replaces the "check that the PR is merged, pull main, make a branch" lines of ev
 | 1 | Reproduce | an input and the wrong output. Not reproduced → `blocked`, no fix |
 | 2 | Criteria | `tasks/<id>.json`: the problem, what must hold, which command shows it, what is out of scope. Committed **before** the fix |
 | 3 | Fix | a test that fails before the fix and passes after it. At most two attempts, each with a new hypothesis |
-| 4 | Verify | the verifier gets the criteria and the diff, not the author's reasoning. It runs the commands itself and looks for an input that breaks the fix. One round; a second one only after a P1 |
+| 4 | Verify | the verifier gets the criteria and the diff, not the author's reasoning. It runs the commands itself and looks for an input that breaks the fix. A finding that makes a criterion fail is fixed like a P1. One round; a second one only after a P1 |
 | 5 | Report | a status and the evidence per criterion in the task file |
 | 6 | Pull request | the report in the description, the dashboard updated. The maintainer merges |
 
@@ -109,6 +109,21 @@ covers judge files changed after it was set. Tried on 2027-01-01 and **not** cau
 - a weak new test; a pull request that changes the `gate` job itself is red only as long as the job still runs the gate.
 
 The verifier and the maintainer's review are there for that.
+
+## Trial (step 2, 2027-01-01)
+
+| | `/issue` | `/idea` |
+| --- | --- | --- |
+| Result | `done`, pull request #30 | `backlog`, pull request #31 |
+| Time, questions to the maintainer | about 5 minutes, none | about 2 minutes, none |
+| Worked | the verifier (80 s, 42k tokens): all commands were green, yet three of six criteria did not hold on inputs the new tests left out | counting again: the row said about 62 constants, there are none |
+| Unclear | what to do with a failed criterion that is not a P1 | whether an old number may be trusted; what to do when the row exists |
+| Corrected | steps 2 and 4 of the skill | steps 1 and 2 and the last rule of the skill |
+
+The gate and the verifier are not changed: no real case asked for it. The gate was green on both pull requests and would
+have been green on the first attempt of `/issue` too; only the verifier saw that it was wrong.
+
+Open: the fix after the verifier's round is checked by its author only, unless there was a P1.
 
 ## Dashboard
 

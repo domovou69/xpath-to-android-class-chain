@@ -1,6 +1,6 @@
 # Plan: agent workflows and a dashboard
 
-Status: step 1 is next. Pilot in this repository only; the iOS and UiSelector converters come after it, if it proves useful.
+Status: step 1 is done, step 2 is next. Pilot in this repository only; the iOS and UiSelector converters come after it, if it proves useful.
 
 ## Goal
 
@@ -85,11 +85,30 @@ Runs on every pull request, with the script taken from `main`, so that a pull re
 Judge files: `test/`, `contract/`, `audit/score.js`, `audit/model.js`, `audit/spec/`, `audit/corpus/`, `audit/device/`,
 `audit/gate.js`, `.github/workflows/`. New lines are free: a fix has to add tests.
 
+Details that the table leaves out:
+
+- Wrong, missed and not run are compared by id, not by number. S, R and C may fall when only new cases or corpus files lower
+  them: the new code is then scored on the cases and the corpus of `main`.
+- The criteria are the first commit of the branch: a change outside `tasks/` before them is red. So is a removed or renamed
+  task file.
+- The label covers judge files only. A fix that makes a wrong conversion `unsupported` can lower S, R or C and stays red; the
+  maintainer then decides with a bypass of the ruleset.
+- `test.yml` runs on pushes to `main` only, other branches are tested by their pull request. A gate skipped on push would
+  count as passed.
+- Locally: `node audit/gate.js`, about 7 seconds; it judges commits, not the working tree.
+
 Required in the ruleset of `main` afterwards (the maintainer does it): `test (24)`, `test (26)`, `parse`, `gate`.
 
 **Limits.** The gate makes cheating visible, not impossible. Agents use the maintainer's GitHub account, so the label is
-protected only by an instruction and a hook that asks. A weak new test passes the gate; the verifier and the maintainer's
-review are there for that.
+protected only by an instruction and an `ask` rule in `.claude/settings.json`. The label stays on the pull request, so it also
+covers judge files changed after it was set. Tried on 2027-01-01 and **not** caught:
+
+- lines only added to an existing test that switch it off: an early `return`, `/*` and `*/` around the assertions;
+- criteria rewritten by an amend and a force push (GitHub shows the force push in the pull request);
+- an invented `output` in the evidence: the gate does not run the commands of the criteria;
+- a weak new test; a pull request that changes the `gate` job itself is red only as long as the job still runs the gate.
+
+The verifier and the maintainer's review are there for that.
 
 ## Dashboard
 

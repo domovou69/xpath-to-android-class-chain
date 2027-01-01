@@ -59,6 +59,7 @@ shows up every quarter. The Sauce Labs image is not watched while it is behind. 
 | Check | Runs | What it proves |
 | --- | --- | --- |
 | `npm test` | every PR | the parser, the literal reader and the screens work without a device |
+| Gate (`node audit/gate.js`) | every PR | nothing was weakened against `main`: score, tests, judge files, task files ([plan and limits](agent-workflow-plan.md#gate)) |
 | `spec:check` | every PR | every reference row is cited by at least one S case |
 | Model fuzz (short in `npm test`, longer with `audit/model.js`) | every converter change | XPath and class chain agree on random trees; a model, so a hint and not a proof |
 | Score (`audit/score.js --list`) | every converter change | S, R, C, wrong, missed, and each difference from the R labels |
@@ -74,7 +75,7 @@ One review round per change set, in a fresh context.
 
 ## 5. PR and merge
 
-CI runs the unit tests on Node 24 and 26, and once with the parsers of the changed languages installed. The maintainer merges.
+CI runs the unit tests on Node 24 and 26, once with the parsers of the changed languages installed, and the gate. The maintainer merges.
 
 ## 6. Release
 

@@ -1,12 +1,11 @@
-# Plan: agent workflows and a dashboard
+# Plan: agent workflows
 
-Status: steps 1 and 2 are done. Step 3: the dashboard is built, it waits for the maintainer to use it for one task. Pilot in this repository only; the iOS and UiSelector converters come after it, if it proves useful.
+Status: steps 1 and 2 are done. Step 3, a dashboard, was built, tried and removed. Pilot in this repository only; the iOS and UiSelector converters come after it, if it proves useful.
 
 ## Goal
 
 - The maintainer starts a task with one short command and comes back to a pull request or an honest "could not do it".
 - A weakened check, a changed expectation or a skipped run is visible and never looks like success.
-- After weeks away, one page shows where the project stopped and what is next.
 
 Not in scope: agents that run all the time, cloud runs, a queue read by a running session, orchestration code (Python or an
 agent SDK), a claude-kit plugin. A plugin makes sense when a second repository uses the same files.
@@ -20,7 +19,6 @@ agent SDK), a claude-kit plugin. A plugin makes sense when a second repository u
 | Verifier | `.claude/agents/verifier.md` | a subagent with a fresh context that tries to disprove the result |
 | Start check | `.claude/hooks/start-check.js`, a SessionStart hook | prints the state of the repository at the start of every session |
 | Gate | `audit/gate.js`, a job in `test.yml` | compares the pull request with `main` and reads the task report |
-| Dashboard | `audit/dashboard.js`, `audit/dashboard.html`, `.claude/skills/dashboard/`, a private Claude artifact | a view of GitHub and of the reports; not a source of truth |
 
 The skills hold the steps, scripts hold what must not depend on the model's word.
 
@@ -43,7 +41,7 @@ Replaces the "check that the PR is merged, pull main, make a branch" lines of ev
 | 3 | Fix | a test that fails before the fix and passes after it. At most two attempts, each with a new hypothesis |
 | 4 | Verify | the verifier gets the criteria and the diff, not the author's reasoning. It runs the commands itself and looks for an input that breaks the fix. A finding that makes a criterion fail is fixed like a P1. One round; a second one only after a P1 |
 | 5 | Report | a status and the evidence per criterion in the task file |
-| 6 | Pull request | the report in the description, the dashboard updated. The maintainer merges |
+| 6 | Pull request | the report in the description. The maintainer merges |
 
 The maintainer is not asked between the steps, except when:
 
@@ -125,40 +123,11 @@ have been green on the first attempt of `/issue` too; only the verifier saw that
 
 Open: the fix after the verifier's round is checked by its author only, unless there was a P1.
 
-## Dashboard
+## Dashboard (removed)
 
-One private artifact. A tab per project; only Android for now.
-
-```
- Android | (iOS) | (UiSelector)                      updated 14:20
--------------------------------------------------------------------
- v2.1.0 · CI green · wrong 0 · converted 87.4 %
- Last: 2.1.0 released          Next: run /issue for the first time
-
- NEEDS YOU (2)
-  ● PR #31  convert() names what is not an XPath          merge
-  ● Task 4  needs a 70 min emulator run              copy prompt
-
- IN PROGRESS (1)
-  Task 5    reproduce ✓  criteria ✓  fix ●  verify ○  PR ○
-
- BACKLOG (21)   IDEAS (3)   HISTORY (27)                    [list]
--------------------------------------------------------------------
- New:  [ Issue ]  [ Idea ]      → text field → copy prompt
-```
-
-- Style: a dense list as in GitHub or Linear. Colour only for states, no charts at first. A row opens the details: criteria,
-  evidence, links.
-- **Data comes from** GitHub (pull requests, CI, releases), `tasks/*.json` and `known-issues.md`.
-- **It is built** by `audit/dashboard.js` from `audit/dashboard.html`; the `dashboard` skill only runs it and publishes
-  the file. The link is in `.env.local`.
-- **It is updated** twice by `/issue` (after the criteria and after the pull request), once by `/idea`, and by
-  `/dashboard`: every step would cost 2-3 tool calls more each. A merge on GitHub shows after the next of these, not by
-  itself, so the time of the last update is always visible.
-- **Differences from the sketch**: no count of ideas (the backlog does not tell them apart); tasks in progress are read
-  from local branches too, before they are pushed.
-- **Starting work**: a button copies a prompt with the model and effort; the maintainer pastes it into a terminal. The page
-  starts nothing itself.
+Built in pull request #33, used for one task and removed on 2027-01-01 by the maintainer's decision. It repeated the backlog
+file and the pull requests on GitHub, its input only put a slash command before the text, and every task paid for two updates.
+It can come back when several tasks run in parallel or one page has to cover the three converters.
 
 ## Steps
 
@@ -166,7 +135,7 @@ One private artifact. A tab per project; only Android for now.
 | --- | --- | --- | --- |
 | 1 | Start check, gate, both skills, verifier | Opus 5.6 low | each gate check turns red on a deliberately bad change and is green on an honest one: a changed expectation, a removed test, a new `skip`, criteria changed after the fix, `done` with an unchecked criterion |
 | 2 | Trial: `/issue` with "`convert()` does not know what is not an XPath", `/idea` with "rewrite JavaScript constants" | Opus 5.6 low | both ran to the end; what was unclear or too heavy is written down and corrected |
-| 3 | Dashboard on the data of step 2 | Sonnet 5.6 medium | the maintainer used it for one task |
+| 3 | Dashboard on the data of step 2 | Sonnet 5.6 medium | removed after one task |
 | 4 | Decision after 3–5 real tasks | – | keep, change or remove; then other repositories or a plugin |
 
 One window per step. Stop sign: if the workflow costs more of the maintainer's attention than the old stage prompts, it is cut

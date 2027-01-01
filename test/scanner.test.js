@@ -15,7 +15,7 @@ const { lex } = require('../lib/lexer');
 const DIR = path.join(__dirname, 'scanner'), CONTEXTS = path.join(__dirname, '..', 'audit', 'corpus', 'contexts');
 const CLI = path.join(__dirname, '..', 'xpath-to-android-class-chain.js');
 const FILES = [
-  ...['Calls.java', 'Calls.kt', 'calls.py', 'calls.rb'].map(f => path.join(DIR, f)),
+  ...['Calls.java', 'Calls.kt', 'calls.py', 'calls.rb', 'calls.tsx'].map(f => path.join(DIR, f)),
   ...['LoginPage.java', 'XPathTest.kt', 'page_screen.py', 'selectors.ts'].map(f => path.join(CONTEXTS, f)),
 ];
 const expectedFile = f => path.join(DIR, 'expected', path.basename(f));
@@ -61,11 +61,9 @@ test('the rewritten files still parse', { skip: !parsers && 'dev dependencies ar
 
 const one = (content, ext, opts) => scanText(content, ext, opts).records;
 
-test('C#, JavaScript, TypeScript and data files are reported with the class chain, never changed', () => {
+test('C# and data files are reported with the class chain, never changed', () => {
   for (const [ext, content] of [
     ['.cs', 'driver.FindElement(MobileBy.XPath("//a.Row[@text=\'x\']"));'],
-    ['.js', 'await driver.findElement("xpath", "//a.Row[@text=\'x\']")'],
-    ['.ts', 'await $("//a.Row[@text=\'x\']")'],
     ['.json', '{"row": "//a.Row[@text=\\"x\\"]"}'],
     ['.yaml', 'row: //a.Row[@text="x"]'],
     ['.yml', 'row: "//a.Row[@text=\'x\']"'],
@@ -80,7 +78,7 @@ test('C#, JavaScript, TypeScript and data files are reported with the class chai
 
 test('URLs, paths and iOS locators are not Android XPaths', () => {
   assert.deepStrictEqual(one('a("//cdn.x.com/lib.js"); b("https://x.com//a[1]"); c("//")', '.js'), []);
-  assert.deepStrictEqual(one("x = { ios: '//*[@name=\"x\"]', android: '//a.Row[@text=\"x\"]' }", '.js').map(r => (r.reason || r.blocked).message), ['an iOS locator', 'WebdriverIO has no Android class chain prefix yet']);
+  assert.deepStrictEqual(one("x = { ios: '//*[@name=\"x\"]', android: '//a.Row[@text=\"x\"]' }", '.js').map(r => r.reason?.message || r.blocked.code), ['an iOS locator', 'no-call']);
   const ios = one('By.xpath("//XCUIElementTypeButton");', '.java')[0];
   assert.deepStrictEqual([ios.status, ios.reason.code], ['ignored', 'other-platform']);
 });
@@ -110,6 +108,29 @@ test('a search from an element is never exact', () => {
     assert.strictEqual(one(`${driver}.findElement(By.xpath("//a.Row"));`, '.java')[0].status, 'exact', driver);
   }
   assert.strictEqual(one('driver_card.findElement(By.xpath("//a.Row"));', '.java')[0].status, 'close');
+});
+
+test('WebdriverIO: a search from an element is never exact, a search from the driver is', () => {
+  const status = (from, x = '//a.Text') => one(`${from}$('${x}');`, '.js')[0].status;
+  for (const from of ['', 'browser.', 'driver.', 'this.driver.', 'await ', 'return ', 'foo();\n', 'browser.getInstance("a").']) assert.strictEqual(status(from), 'exact', from);
+  for (const from of ['$("~a").', '(await $("~a")).', '$$("~a")[0].', '(await $$("~a"))[0].', 'driver.$("~a").', '$("~a")\n  .', 'row.', 'this.row.', 'this.', 'rowAt(1).',
+    '(await rowAt(1)).', 'custom$("a").', 'const el = await $("~a"); el.', 'const driver2 = $("~a"); driver2.', 'row?.']) {
+    assert.strictEqual(status(from), 'close', from);
+  }
+  assert.strictEqual(status('$("~a").', './/a.Text/..'), 'unsupported');
+  // names that every object has are not calls of WebdriverIO
+  assert.strictEqual(one("constructor('//a.List/a.Row')", '.js')[0].call, undefined);
+});
+
+test('WebdriverIO: the prefix is in the string, a line break stays an escape', () => {
+  const [r] = one(`$('//a.Row[@text="x"]')`, '.js');
+  assert.deepStrictEqual([r.locator, r.edit], ["**/a.Row[`text == 'x'`]", { string: `"-android class chain:**/a.Row[\`text == 'x'\`]"` }]);
+  // WebdriverIO reads the selector with (.+); the converter writes a line break of the XPath as an escape of the class chain
+  for (const [br, escape] of [['\\n', '\\n'], ['\\r', '\\r'], ['\\u2028', '\\u2028'], ['\\u2029', '\\u2029'], ['\\x0a', '\\n']]) {
+    const [b] = one(`$('//a.Row[@text="1${br}2"]')`, '.js');
+    assert.strictEqual(b.locator, `**/a.Row[\`text == '1${escape}2'\`]`);
+    assert.strictEqual(eval(b.edit.string), `-android class chain:${b.locator}`);
+  }
 });
 
 test('a Python template that is formatted later keeps its fields', () => {
@@ -179,6 +200,12 @@ test('the command line: preview, --write, --json, errors', t => {
   assert.strictEqual(run(link, '--write').status, 0);
   assert.ok(fs.lstatSync(link).isSymbolicLink());
   assert.match(read(real), /androidClassChain/);
+
+  const wdio = path.join(dir, 'page.ts');
+  fs.writeFileSync(wdio, 'const a = $("//a.Row");');
+  assert.match(run(wdio).stdout, /version 10\.3\.0/);
+  assert.doesNotMatch(run(file).stdout, /WebdriverIO/);
+  fs.rmSync(wdio);
 
   const latin = Buffer.from([0x22, 0xe9, 0x22]);
   fs.writeFileSync(path.join(dir, 'latin.java'), latin);

@@ -39,11 +39,11 @@ Running the tool over the source files of the same projects is a different count
 | Java | 818 | 434 | 50 | 334 |
 | Kotlin | 208 | 187 | 5 | 16 |
 | Python | 1055 | 480 | 308 | 267 |
-| JavaScript, TypeScript | 1343 | 0 | 1183 | 160 |
+| JavaScript, TypeScript | 1343 | 1069 | 114 | 160 |
 | C# | 210 | 0 | 208 | 2 |
-| All | 3634 | 1101 | 1754 | 779 |
+| All | 3634 | 2170 | 685 | 779 |
 
-Of the 1101, 65 are close. No file was damaged: each changed file parses as before, and a second run changes nothing. The
+Of the 2170, 83 are close. No file was damaged: each changed file parses as before, and a second run changes nothing. The
 projects have no Ruby tests, so Ruby is checked only on the project's own test files.
 
 ## Scores

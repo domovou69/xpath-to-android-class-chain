@@ -19,8 +19,9 @@ are done, the report names the failed ones).
 
 **Files read**
 
-- Rewritten: `.java`, `.kt`, `.kts`, `.py`, `.rb`.
-- Only reported: `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`, `.cs`, `.php`, `.groovy`, and data files
+- Rewritten: `.java`, `.kt`, `.kts`, `.py`, `.rb`, and for WebdriverIO `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`,
+  `.tsx`.
+- Only reported: `.cs`, `.php`, `.groovy`, and data files
   (`.json`, `.yaml`, `.yml`, `.xml`, `.feature`, `.properties`, `.txt`).
 - Folders never entered: `node_modules`, `.git`, `dist`, `build`, `target`, `.next`, `coverage`, `.cache`, `.gradle`, `venv`,
   `.venv`, `site-packages`, `Pods`. Symbolic links inside a folder are not followed.
@@ -54,7 +55,7 @@ A locator that is exact or close and not rewritten has one `blocked` code:
 | `needs-loose` | the locator is close and `--loose` is off; given only when nothing else blocks it |
 | `no-call` | no XPath call around the string: a constant, a data file |
 | `call-not-supported` | the call has no class chain form, such as `@FindBy(xpath = …)` or `findElementByXPath`, or the string is only a part of its argument |
-| `client-not-supported` | the language or client has no class chain call (JavaScript, C#, PHP, Groovy) |
+| `client-not-supported` | the language or client has no class chain call (C#, PHP, Groovy) |
 | `string-not-writable` | the class chain cannot be written in this string: format arguments, the kind of string |
 
 The status is about the call. Many differences exist only for `findElements`, so
@@ -128,7 +129,7 @@ give the same format.
 | `status` | `exact`, `close`, `unsupported` or `ignored` |
 | `strategy`, `locator`, `warnings` | for exact and close: `-android class chain`, the plain class chain, the warnings |
 | `reason` | `{ code, message }` for unsupported and ignored. Codes: `no-equivalent`, `invalid-xpath`, `unreadable-string`; `other-platform` |
-| `edit` | for exact and close that are written: `string` is the new literal with its quotes, `call` is `{ from, to }` |
+| `edit` | for exact and close that are written: `string` is the new literal with its quotes, `call` is `{ from, to }`, absent for `$('…')` of WebdriverIO, where the strategy is a prefix in the string |
 | `blocked` | `{ code, message }` for exact and close that are not written (the table above) |
 | `call` | the search the XPath is used in (`findElement`, `findElements`), when known |
 | `hint` | when the locator may be a toast |

@@ -1,15 +1,15 @@
 {
- "date": "2026-12-19",
+ "date": "2027-01-01",
  "files": 2379,
  "languages": {
   "JS / TS": {
    "files": 183,
    "found": 1343,
-   "change": 0,
-   "changeClose": 0,
-   "report": 1183,
+   "change": 1069,
+   "changeClose": 18,
+   "report": 114,
    "skip": 160,
-   "changedFiles": 0,
+   "changedFiles": 142,
    "damaged": 0
   },
   "C#": {
@@ -56,8 +56,7 @@
  "hints": 3,
  "damaged": 0,
  "reasons": {
-  "report: WebdriverIO has no Android class chain prefix yet": 1183,
-  "report: no XPath call around the string: change the strategy where the string is used": 315,
+  "report: no XPath call around the string: change the strategy where the string is used": 429,
   "skip: the name is not an Android class, so the XPath matches nothing": 272,
   "report: no released .NET client has the class chain yet": 208,
   "skip: the test is never true: the page source has no such attribute or value": 198,

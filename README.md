@@ -10,11 +10,17 @@ string together. A locator with no class chain that finds the same elements is l
 **Online:** [the playground](https://domovou69.github.io/xpath-to-android-class-chain/) converts a pasted XPath in the browser ([how it works](docs/playground.md)).
 
 ```sh
-npx xpath-to-android-class-chain ./tests            # shows the changes, writes nothing
-npx xpath-to-android-class-chain ./tests --write    # saves them in place; run it on a clean git tree
+# show the changes, write nothing
+npx xpath-to-android-class-chain ./tests
+
+# save the exact ones in place; run it on a clean git tree
+npx xpath-to-android-class-chain ./tests --write
+
+# save the close ones too; read their warnings first
+npx xpath-to-android-class-chain ./tests --write --loose
 ```
 
-`--write` changes the exact locators. Add `--loose` to change the close ones too.
+Exact and close are explained below. All flags: [reference](docs/reference.md#command-line).
 
 ```diff
 - driver.findElement(AppiumBy.xpath("//android.widget.Button[@text='OK']"))

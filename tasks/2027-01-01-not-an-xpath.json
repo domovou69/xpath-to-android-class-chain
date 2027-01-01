@@ -10,5 +10,14 @@
     { "id": "6", "text": "The playground shows an ignored line with its reason, and the reference lists the codes of convert()", "command": "node site/check.js && grep -n 'already-converted' docs/reference.md" }
   ],
   "outOfScope": ["the scanner", "convert() of a value that is not a string", "a locator prefix before a real XPath (xpath=//a)", "a release on npm"],
-  "status": "in progress"
+  "status": "done",
+  "evidence": {
+    "1": {"result":"pass","output":"tests 1, pass 1, fail 0"},
+    "2": {"result":"pass","output":"tests 1, pass 1, fail 0; the UiSelector without `new` that the verifier found is in the test"},
+    "3": {"result":"pass","output":"tests 1, pass 1, fail 0; the predicate strings without a prefix that the verifier found are in the test"},
+    "4": {"result":"pass","output":"npm test: pass 114, fail 0; S 94.8, R 96.3, C 87.4; old against new on 1806 corpus texts: 0 converted ones changed, 77 iOS ones became other-platform"},
+    "5": {"result":"pass","output":"tests 69, pass 69, fail 0"},
+    "6": {"result":"pass","output":"playground: 211 S cases match the library; docs/reference.md:155; the ignored line is checked by test/playground.test.js, not in a browser"}
+  },
+  "verifier": "one round, on the first attempt: criteria 2, 3 and 4 did not hold on inputs outside the tests (2 x P2, 3 x P3, no P1). All five findings are fixed in the second attempt and covered by tests; the verifier has not seen that attempt"
 }

@@ -20,8 +20,6 @@ npx xpath-to-android-class-chain ./tests --write
 npx xpath-to-android-class-chain ./tests --write --loose
 ```
 
-Exact and close are explained below. All flags: [reference](docs/reference.md#command-line).
-
 ```diff
 - driver.findElement(AppiumBy.xpath("//android.widget.Button[@text='OK']"))
 + driver.findElement(AppiumBy.androidClassChain("**/android.widget.Button[`text == 'OK'`]"))
@@ -34,12 +32,12 @@ Every locator is reported as:
 - **unsupported**: left as it is, with the reason;
 - **ignored**: not an Android XPath locator (an iOS one, for example); left out of the percentages.
 
-| Language | What happens | Client |
-| --- | --- | --- |
-| Java, Kotlin | rewritten | java-client 11.1.0 or newer |
-| Python | rewritten | Appium-Python-Client 6.2.0 or newer |
-| Ruby | rewritten | ruby_lib_core 14.3.0 or newer |
-| C#, JavaScript, TypeScript, data files | reported with the class chain | no client support yet |
+| Language                               | What happens                  | Client                              |
+| -------------------------------------- | ----------------------------- | ----------------------------------- |
+| Java, Kotlin                           | rewritten                     | java-client 11.1.0 or newer         |
+| Python                                 | rewritten                     | Appium-Python-Client 6.2.0 or newer |
+| Ruby                                   | rewritten                     | ruby_lib_core 14.3.0 or newer       |
+| C#, JavaScript, TypeScript, data files | reported with the class chain | no client support yet               |
 
 ## How well it works
 
@@ -68,7 +66,7 @@ Needs Node.js 24 or newer. Class chain needs appium-uiautomator2-driver 10.1.0 o
 ## As a library
 
 ```js
-const { convert } = require('xpath-to-android-class-chain');
+const { convert } = require("xpath-to-android-class-chain");
 
 convert('//android.widget.Button[@text="OK"]').locator; // **/android.widget.Button[`text == 'OK'`]
 ```

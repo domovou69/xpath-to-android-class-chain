@@ -15,6 +15,16 @@ test('dashboard: every priority row of known-issues.md is read', () => {
     assert.deepStrictEqual([row.title, row.item, row.when], ['T', '`a | b`', 'Later']);
 });
 
+test('known-issues.md: every priority row stands in the table', () => {
+    const lines = read('docs/known-issues.md').split('\n');
+    const first = lines.findIndex(l => /^\|\s*Priority\s*\|/.test(l)) + 2;
+    const table = lines.slice(first, lines.findIndex((l, i) => i >= first && !l.startsWith('|')));
+    const rows = lines.filter(l => /^\s*\|?\s*P[123]\s*\|/.test(l));
+    assert.ok(first > 1 && rows.length > 0);
+    assert.deepStrictEqual(rows.filter(l => !table.includes(l)), []);
+    for (const l of table) assert.strictEqual(l.split(/(?<!\\)\|/).length, 7, l);
+});
+
 test('dashboard: the numbers of docs/results.md, and null when they cannot be read', () => {
     const real = scores(read('docs/results.md'));
     assert.ok(Number.isInteger(real.wrong) && Number(real.converted) > 0);

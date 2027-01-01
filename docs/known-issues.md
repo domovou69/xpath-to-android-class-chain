@@ -27,9 +27,9 @@ Problems that were found and deliberately not fixed, by priority. A row leaves t
 | P3 | One newly converted XPath rebuilds all random screens | The batches of `fuzz-screens.js` depend on the whole set of XPaths, so `--resume` runs nearly everything again (about 70 min) | – | Before a rule that converts more of R |
 | P3 | Playground reads one XPath per line | An XPath with a line break inside a string literal (`[@text="Line 1\nLine 2"]`) is split into two lines on the page and both parts are skipped; the library and the scanner are not affected | no: 1 of the 211 S cases (G08) | Not planned; with a change to `site/playground.js` |
 | P3 | Carried files of the sibling LLM pilot | `audit/llm/` has `input.json`, `prompt.md`, `run.js` and `make-run-prompt.js` from xpath-to-uiselector; nothing here uses them (about 300 KB). `uiselector-key.json` stays: `audit/feasibility/sample.js` reads it | no | Not planned; remove with a change that touches `audit/llm/` |
+| P3 | `call-not-supported` for a part of an argument is not in the contract | `contract/README.md` defines the code by the call only, and `contract/cases.json` has no case for a string that is only a part of the argument. `docs/reference.md` names it | no | With the next change of `contract/`, copied to the three repositories |
 
 ## Possible new conversions
 
 Conversions that a new driver version makes possible and the converter does not do, each with the maintainer's
 decision. Empty: no newer driver than the pinned one was checked.
-| P3 | `call-not-supported` for a part of an argument is not in the contract | `contract/README.md` defines the code by the call only, and `contract/cases.json` has no case for a string that is only a part of the argument. `docs/reference.md` names it | no | With the next change of `contract/`, copied to the three repositories |

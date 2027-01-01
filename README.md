@@ -1,5 +1,6 @@
 # xpath-to-android-class-chain
 
+[![CI](https://github.com/domovou69/xpath-to-android-class-chain/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/domovou69/xpath-to-android-class-chain/actions/workflows/test.yml)
 [![npm](https://img.shields.io/npm/v/xpath-to-android-class-chain)](https://www.npmjs.com/package/xpath-to-android-class-chain)
 
 Rewrites Appium XPath locators in Android tests as UiAutomator2 class chains (`-android class chain`), the call and the

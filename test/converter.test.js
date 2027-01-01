@@ -112,6 +112,18 @@ test('the parser reads a path after a filter and last()-n', () => {
   assert.throws(() => parseXPath('"x"/a.B'), { kind: 'unsupported' });
 });
 
+test('a text that is not an Android XPath is ignored, with the code of the contract', () => {
+  for (const [code, list] of Object.entries({
+    'already-converted': ['**/android.widget.Button', '**/a.B[`text == "a/b"`]', 'a.B[`text == "x"`]', '-android class chain:**/a.B[1]'],
+    'not-xpath': ['id=foo', 'com.app:id/foo', 'id=com.app:id/foo', '~login', 'login_button', '.btn', 'new UiSelector().text("a/b")', '', ' '],
+    'other-platform': ['//XCUIElementTypeButton', '(//XCUIElementTypeCell)[2]/a.B', '**/XCUIElementTypeButton[`name == "a"`]', '-ios predicate string:name == "a"'],
+  })) for (const x of list) { const r = convert(x); assert.deepStrictEqual([r.status, r.reason.code], ['ignored', code], x); }
+  // an XPath, though one without a class chain or a broken one
+  for (const x of ['..', '.', 'a.A/a.B', '//a[', '//a.B[last()][@text="XCUIElementTypeButton"]', '//a.B[last()][@text="`"]', 'id("x")']) assert.strictEqual(convert(x).status, 'unsupported', x);
+  assert.strictEqual(convert('//a.B[@text="XCUIElementTypeButton"]').status, 'exact');
+  assert.strictEqual(convert('//a.B | //XCUIElementTypeButton').status, 'exact');
+});
+
 test('convert() gives the contract: strategy, status and a reason with a code', () => {
   assert.deepStrictEqual(contract("//a.B[@text='x']"), { status: 'exact', strategy: '-android class chain', locator: "**/a.B[`text == 'x'`]", warnings: [], findElement: true });
   const close = contract('//a.A/a.B');

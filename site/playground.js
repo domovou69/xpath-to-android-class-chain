@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
 
-  // kind: exact, close (converted with a warning) or unsupported (no class chain, a reason instead)
+  // kind: exact, close (converted with a warning), unsupported or ignored (no class chain, a reason instead)
   function convertLines(text, convert, opts) {
     return String(text).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((input) => {
       const r = convert(input, opts);
@@ -10,7 +10,7 @@
         input,
         kind: r.status,
         output: r.locator || null,
-        findElement: r.status === 'unsupported' ? null : r.findElement,
+        findElement: r.findElement ?? null,
         warnings: r.warnings || [],
         reason: r.reason ? r.reason.message : null,
       };

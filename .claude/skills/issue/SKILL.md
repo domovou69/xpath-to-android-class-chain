@@ -20,7 +20,7 @@ expectation has to change, or before an emulator run of more than 10 minutes.
    your own new test shows only the inputs you put in: for each criterion also test its edge, such as the same thing
    written another way, a mix of two kinds, a broken one. From here on
    `problem`, `criteria` and `outOfScope` are fixed; never amend or rebase this commit away. If they are wrong, ask; after a
-   "yes" start again on a new branch.
+   "yes" start again on a new branch. After the commit, update the dashboard (`dashboard` skill).
 3. **Fix.** First a test that fails, then the fix. At most two attempts, each with a new hypothesis; then `partial` or
    `blocked`. Remove the row from `docs/known-issues.md` when it is fixed. Commit.
 4. **Verify.** Start the `verifier` agent with the path of the task file and the commit range, nothing else. Fix P1 and
@@ -31,7 +31,7 @@ expectation has to change, or before an emulator run of more than 10 minutes.
    commit. Run `node audit/gate.js`. Red: repair the cause. Red for a judge file: leave it red and say why in the pull
    request. The label `judge-ok` is the maintainer's; never add it.
 6. **Pull request.** Push and open it: problem, criteria with evidence, the verifier's findings, what was not checked. Do not
-   merge. Tell the maintainer the status first, then what needs a decision.
+   merge. Update the dashboard (`dashboard` skill). Tell the maintainer the status first, then what needs a decision.
 
 ```json
 {

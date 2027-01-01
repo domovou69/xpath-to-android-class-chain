@@ -12,3 +12,6 @@ audit/feasibility/llm-pilot/runs/*.tmp
 
 # Playground build
 _site/
+
+# Dashboard build
+_dashboard/

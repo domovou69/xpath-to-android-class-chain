@@ -1,5 +1,6 @@
 # xpath-to-android-class-chain
 
+[![CI](https://github.com/domovou69/xpath-to-android-class-chain/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/domovou69/xpath-to-android-class-chain/actions/workflows/test.yml)
 [![npm](https://img.shields.io/npm/v/xpath-to-android-class-chain)](https://www.npmjs.com/package/xpath-to-android-class-chain)
 
 Rewrites Appium XPath locators in Android tests as UiAutomator2 class chains (`-android class chain`), the call and the
@@ -10,11 +11,15 @@ string together. A locator with no class chain that finds the same elements is l
 **Online:** [the playground](https://domovou69.github.io/xpath-to-android-class-chain/) converts a pasted XPath in the browser ([how it works](docs/playground.md)).
 
 ```sh
-npx xpath-to-android-class-chain ./tests            # shows the changes, writes nothing
-npx xpath-to-android-class-chain ./tests --write    # saves them in place; run it on a clean git tree
-```
+# show the changes, write nothing
+npx xpath-to-android-class-chain ./tests
 
-`--write` changes the exact locators. Add `--loose` to change the close ones too.
+# save the exact ones in place; run it on a clean git tree
+npx xpath-to-android-class-chain ./tests --write
+
+# save the close ones too; read their warnings first
+npx xpath-to-android-class-chain ./tests --write --loose
+```
 
 ```diff
 - driver.findElement(AppiumBy.xpath("//android.widget.Button[@text='OK']"))
@@ -63,7 +68,7 @@ Needs Node.js 24 or newer. Class chain needs appium-uiautomator2-driver 10.1.0 o
 ## As a library
 
 ```js
-const { convert } = require('xpath-to-android-class-chain');
+const { convert } = require("xpath-to-android-class-chain");
 
 convert('//android.widget.Button[@text="OK"]').locator; // **/android.widget.Button[`text == 'OK'`]
 ```

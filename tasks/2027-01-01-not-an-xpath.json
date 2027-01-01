@@ -1,0 +1,14 @@
+{
+  "title": "convert() names what is not an XPath",
+  "problem": "convert() gives status unsupported for a text that is not an Android XPath: '**/android.widget.Button' and 'id=foo' (invalid-xpath or no-equivalent), '//XCUIElementTypeButton' (no-equivalent). The contract (contract/README.md) has status ignored with the codes already-converted, not-xpath and other-platform for them.",
+  "criteria": [
+    { "id": "1", "text": "A class chain, with or without the prefix '-android class chain:', gives ignored / already-converted", "command": "node --test --test-name-pattern='not an Android XPath' test/converter.test.js" },
+    { "id": "2", "text": "A text that is no XPath (id=foo, a resource id, an accessibility id, a UiSelector, an empty string) gives ignored / not-xpath", "command": "node --test --test-name-pattern='not an Android XPath' test/converter.test.js" },
+    { "id": "3", "text": "An iOS XPath, class chain or predicate string gives ignored / other-platform; a quoted value that only contains such a name does not", "command": "node --test --test-name-pattern='not an Android XPath' test/converter.test.js" },
+    { "id": "4", "text": "Must not change: no XPath that converts today changes its result, a broken or unsupported Android XPath stays unsupported with its message, S, R and C stay 94.8, 96.3 and 87.4", "command": "npm test && node audit/score.js" },
+    { "id": "5", "text": "Must not change: the records of the scanner, also for an XPath call around a text that is not an XPath (By.xpath(\"id=foo\") stays unsupported and counted)", "command": "node --test test/scanner.test.js test/contract.test.js" },
+    { "id": "6", "text": "The playground shows an ignored line with its reason, and the reference lists the codes of convert()", "command": "node site/check.js && grep -n 'already-converted' docs/reference.md" }
+  ],
+  "outOfScope": ["the scanner", "convert() of a value that is not a string", "a locator prefix before a real XPath (xpath=//a)", "a release on npm"],
+  "status": "in progress"
+}

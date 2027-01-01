@@ -33,12 +33,12 @@ Every locator is reported as:
 - **unsupported**: left as it is, with the reason;
 - **ignored**: not an Android XPath locator (an iOS one, for example); left out of the percentages.
 
-| Language                               | What happens                  | Client                              |
-| -------------------------------------- | ----------------------------- | ----------------------------------- |
-| Java, Kotlin                           | rewritten                     | java-client 11.1.0 or newer         |
-| Python                                 | rewritten                     | Appium-Python-Client 6.2.0 or newer |
-| Ruby                                   | rewritten                     | ruby_lib_core 14.3.0 or newer       |
-| C#, JavaScript, TypeScript, data files | reported with the class chain | no client support yet               |
+| Language | What happens | Client |
+| --- | --- | --- |
+| Java, Kotlin | rewritten | java-client 11.1.0 or newer |
+| Python | rewritten | Appium-Python-Client 6.2.0 or newer |
+| Ruby | rewritten | ruby_lib_core 14.3.0 or newer |
+| C#, JavaScript, TypeScript, data files | reported with the class chain | no client support yet |
 
 ## How well it works
 

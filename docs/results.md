@@ -1,7 +1,8 @@
 # Results
 
-All results below come from one stack, 2026-12-20: Appium 4.1.0, appium-uiautomator2-driver 10.8.8 (server 11.7.14), an Android 16
-(API 36) emulator. Details: [environment.md](environment.md). The raw results are in
+The edge cases were run again on 2027-01-01 on the latest stack: Appium 4.2.0, appium-uiautomator2-driver 10.13.4 (server
+11.10.10). Every comparison gave the same result as before. The other device results are from 2026-12-20: Appium 4.1.0, driver
+10.8.8 (server 11.7.14); the class chain code of the server has not changed since. All on an Android 16 (API 36) emulator. Details: [environment.md](environment.md). The raw results are in
 [audit/device/results/](../audit/device/results/).
 
 ## Correctness

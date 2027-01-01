@@ -43,7 +43,7 @@ by project.
 
 ## Target versions
 
-**The latest releases: Appium 4.1.0, driver 10.8.8, server 11.7.14.** Every device run uses this one stack. Older
+**The latest releases: Appium 4.2.0, driver 10.13.4, server 11.10.10** (until 2026-12-31: 4.1.0, 10.8.8, 11.7.14). Older
 drivers from 10.1.0 have the strategy but are not tested; the README will say so. Pins and device:
 `docs/environment.md`.
 
@@ -169,6 +169,7 @@ recorded reason; 6, `npx` works in a clean folder.
 | 2026-12-20 | Physical phones and other Android versions are not checked; the README says so and asks for issues | cost | user |
 | 2026-12-20 | CI on Node 24 and 26 only, `engines.node >=24`, actions at their current majors (PR #14, same change in the sibling converters) | Node 20 and 22 are end of life and the actions forced Node 24; customers are not affected | user |
 | 2026-12-21 | WebdriverIO: an issue ([#16648](https://github.com/webdriverio/webdriverio/issues/16648)), not a PR | the prefix is a one-line change the maintainers can make; an issue asks without pushing | user |
+| 2027-01-01 | Stack moved to Appium 4.2.0, driver 10.13.4, server 11.10.10; only the S cases and the forms were run again, the R fuzz and the mutants were not | the class chain and predicate code of the server did not change; 4065 comparisons gave the same result as on the old stack | user |
 
 ## Risks and limits
 

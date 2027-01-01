@@ -46,8 +46,8 @@
     "appium": "appium --port 4725"
   },
   "devDependencies": {
-    "appium": "4.1.0",
-    "appium-uiautomator2-driver": "10.8.8",
+    "appium": "4.2.0",
+    "appium-uiautomator2-driver": "10.13.4",
     "tree-sitter-wasms": "0.1.13",
     "web-tree-sitter": "0.25.10"
   },

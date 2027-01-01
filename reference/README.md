@@ -11,7 +11,8 @@ and EPL-2.0 (PsychoPath).
 | [predicate.md](predicate.md) | predicate syntax, operators, `nil`, case folding, `MATCHES` | `PR-…` |
 | [attributes.md](attributes.md) | how a class chain and the XPath page source read the same attribute | `AT-…` |
 | [xpath.md](xpath.md) | PsychoPath XPath 2.0 as the server runs it | `XP-…` |
-| [changes-since-11.5.0.md](changes-since-11.5.0.md) | what changed since the server of the feasibility run | |
+| [changes-since-11.5.0.md](changes-since-11.5.0.md) | what changed between the server of the feasibility run and 11.7.14 | |
+| [changes-since-11.7.14.md](changes-since-11.7.14.md) | what changed between 11.7.14 and the pinned server | |
 
 Paths are shortened:
 

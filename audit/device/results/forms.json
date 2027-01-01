@@ -4340,12 +4340,6 @@
    ],
    "ran": "//android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/../*/android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ "
   },
-  "W-K11|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "//android.view.View[@resource-id=\"item\"][3] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`]/<*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2]/>*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2]/<*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][-1]/>*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2] ⇒ "
-  },
   "W-A19|twins": {
    "outcome": "EQUAL",
    "n": "2/2",
@@ -6778,6 +6772,12 @@
    "chain": [],
    "ran": "//android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ **/android.widget.FrameLayout/../*/android.widget.LinearLayout/../../android.widget.FrameLayout ⇒ "
   },
+  "W-K11|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.view.View[@resource-id=\"item\"][3] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`]/<*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2]/>*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2]/<*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][-1]/>*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'item'`][2] ⇒ "
+  },
   "W-K11|traps-k": {
    "outcome": "EQUAL",
    "n": "5/5",
@@ -6786,11 +6786,11 @@
   }
  },
  "facts": {},
- "date": "2026-12-20",
+ "date": "2027-01-01",
  "host": {
   "cpu": "Apple M1 Pro",
   "macOS": "26.6.2",
-  "node": "v24.21.0",
+  "node": "v26.15.1",
   "power": "AC",
   "lowPowerMode": false,
   "caffeinate": true
@@ -6803,9 +6803,9 @@
   "avd": "AOSP_API_36"
  },
  "stack": {
-  "appium": "4.1.0",
-  "uiautomator2Driver": "10.8.8",
-  "uiautomator2Server": "11.7.14"
+  "appium": "4.2.0",
+  "uiautomator2Driver": "10.13.4",
+  "uiautomator2Server": "11.10.10"
  },
  "verdicts": {
   "W-A19": {
@@ -7122,17 +7122,17 @@
    "ok": true
   },
   "W66": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 1/1, tree SET 1/1, deep SET 1/1, windows SET 1/1, nest SET 1/1, traps SET 1/1, forms SET 1/1, nested SET 1/1, tree14 SET 1/1, tree133 SET 1/1, twins SET 1/1, kin SET 1/1, cover SET 1/1, order SET 1/1, bare SET 1/1"
   },
   "W67": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 3/2, tree SET 3/2, deep SET 3/2, windows SET 3/2, nest SET 3/2, traps SET 3/2, forms SET 3/2, nested SET 6/5, twins SET 3/2, kin SET 25/24, cover SET 7/6, order SET 17/16, bare SET 4/3"
   },
   "W68": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 2/1, tree SET 2/1, deep SET 2/1, windows SET 2/1, nest SET 2/1, traps SET 2/1, forms SET 2/1, nested SET 6/5, tree14 SET 8/7, tree133 SET 8/7, twins SET 2/1, kin SET 16/15, cover SET 3/2, order SET 13/12, bare SET 1/0"
   },

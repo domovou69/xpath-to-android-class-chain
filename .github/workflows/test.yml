@@ -1,9 +1,11 @@
 name: Test
 
 on:
+  # only main: on other branches the gate would be skipped on push, and a skipped required check counts as passed
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 
 jobs:
   test:
@@ -28,3 +30,29 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: node --test test/scanner.test.js
+
+  # docs/agent-workflow-plan.md, "Gate": compares the pull request with its target branch
+  gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - env:
+          BASE: origin/${{ github.base_ref }}
+          LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'judge-ok') && '--judge-ok' || '' }}
+        run: |
+          # the script of the target branch, so that a pull request cannot relax its own gate
+          if git cat-file -e "$BASE:audit/gate.js" 2>/dev/null; then
+            git show "$BASE:audit/gate.js" > "$RUNNER_TEMP/gate.js"
+          else
+            echo "$BASE has no gate yet: the script of the pull request is used"
+            cp audit/gate.js "$RUNNER_TEMP/gate.js"
+          fi
+          node "$RUNNER_TEMP/gate.js" --base "$BASE" $LABEL

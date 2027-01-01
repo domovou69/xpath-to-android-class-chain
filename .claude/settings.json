@@ -11,5 +11,24 @@
     "locator-converter@claude-kit": true,
     "mobile-test-runs@claude-kit": true,
     "publishing@claude-kit": true
+  },
+  "permissions": {
+    "ask": [
+      "Bash(gh *judge-ok*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/start-check.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   }
 }

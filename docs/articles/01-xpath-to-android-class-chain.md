@@ -1,6 +1,6 @@
 ---
 title: "XPath to Android class chain: rewrite your Appium locators with one command"
-published: false
+published: true
 description: "A converter for Appium Android tests: 87 % of 1645 public XPath locators converted, 0 wrong on an emulator."
 tags: android, appium, testing, automation
 # cover_image: upload img/cover.png (1000×420) in the dev.to editor

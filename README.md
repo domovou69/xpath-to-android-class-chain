@@ -80,6 +80,7 @@ convert('//android.widget.Button[@text="OK"]').locator; // **/android.widget.But
 - [Clients](docs/clients.md): which calls are rewritten in each language
 - [Playground](docs/playground.md): the online page, how it is built and checked
 - [Known issues](docs/known-issues.md)
+- [Article](https://dev.to/mikhail_yesipchuk/xpath-to-android-class-chain-rewrite-your-appium-locators-with-one-command-kc2): what the converter does and how it was checked
 
 Related: [xpath-to-uiselector](https://github.com/domovou69/xpath-to-uiselector) (the same for `UiSelector`),
 [xpath-to-class-chain](https://github.com/domovou69/xpath-to-class-chain) (iOS).

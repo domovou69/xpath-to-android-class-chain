@@ -25,4 +25,4 @@ No product code, no prototype. Throw-away scripts that count something are fine,
 `backlog` and `drop` become one row in `docs/known-issues.md`, or correct the row that is there (a dropped idea has "Not planned" under "Fix when"), on a new
 branch from fresh `origin/main` with a pull request; uncommitted files: stop and ask. Nothing to add: no pull request.
 
-Tell the maintainer the verdict first.
+Then update the dashboard (`dashboard` skill), once. Tell the maintainer the verdict first.

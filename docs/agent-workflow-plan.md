@@ -1,6 +1,6 @@
 # Plan: agent workflows and a dashboard
 
-Status: steps 1 and 2 are done, step 3 is next. Pilot in this repository only; the iOS and UiSelector converters come after it, if it proves useful.
+Status: steps 1 and 2 are done. Step 3: the dashboard is built, it waits for the maintainer to use it for one task. Pilot in this repository only; the iOS and UiSelector converters come after it, if it proves useful.
 
 ## Goal
 
@@ -20,7 +20,7 @@ agent SDK), a claude-kit plugin. A plugin makes sense when a second repository u
 | Verifier | `.claude/agents/verifier.md` | a subagent with a fresh context that tries to disprove the result |
 | Start check | `.claude/hooks/start-check.js`, a SessionStart hook | prints the state of the repository at the start of every session |
 | Gate | `audit/gate.js`, a job in `test.yml` | compares the pull request with `main` and reads the task report |
-| Dashboard | a private Claude artifact | a view of GitHub and of the reports; not a source of truth |
+| Dashboard | `audit/dashboard.js`, `audit/dashboard.html`, `.claude/skills/dashboard/`, a private Claude artifact | a view of GitHub and of the reports; not a source of truth |
 
 The skills hold the steps, scripts hold what must not depend on the model's word.
 
@@ -150,8 +150,13 @@ One private artifact. A tab per project; only Android for now.
 - Style: a dense list as in GitHub or Linear. Colour only for states, no charts at first. A row opens the details: criteria,
   evidence, links.
 - **Data comes from** GitHub (pull requests, CI, releases), `tasks/*.json` and `known-issues.md`.
-- **It is updated** at every step of a workflow and by `/dashboard`. A merge on GitHub shows after the next of these, not by
+- **It is built** by `audit/dashboard.js` from `audit/dashboard.html`; the `dashboard` skill only runs it and publishes
+  the file. The link is in `.env.local`.
+- **It is updated** twice by `/issue` (after the criteria and after the pull request), once by `/idea`, and by
+  `/dashboard`: every step would cost 2-3 tool calls more each. A merge on GitHub shows after the next of these, not by
   itself, so the time of the last update is always visible.
+- **Differences from the sketch**: no count of ideas (the backlog does not tell them apart); tasks in progress are read
+  from local branches too, before they are pushed.
 - **Starting work**: a button copies a prompt with the model and effort; the maintainer pastes it into a terminal. The page
   starts nothing itself.
 

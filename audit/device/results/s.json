@@ -106,7 +106,7 @@
   "A17|attrs": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|attrs": {
@@ -215,6 +215,11 @@
    "first": true,
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|attrs": {
+   "outcome": "XPATH_ONLY",
+   "n": "127",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|attrs": {
    "outcome": "EQUAL",
    "n": "1/1",
@@ -276,7 +281,7 @@
   "B11|attrs": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|attrs": {
@@ -366,7 +371,7 @@
   "C08|attrs": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|attrs": {
@@ -1015,7 +1020,7 @@
   "H09|attrs": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|attrs": {
@@ -1257,7 +1262,7 @@
   "A17|tree": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|tree": {
@@ -1352,6 +1357,11 @@
    "first": true,
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|tree": {
+   "outcome": "XPATH_ONLY",
+   "n": "49",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|tree": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -1412,7 +1422,7 @@
   "B11|tree": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|tree": {
@@ -1495,7 +1505,7 @@
   "C08|tree": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|tree": {
@@ -2154,7 +2164,7 @@
   "H09|tree": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|tree": {
@@ -2398,7 +2408,7 @@
   "A17|deep": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|deep": {
@@ -2489,6 +2499,11 @@
    "first": true,
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|deep": {
+   "outcome": "XPATH_ONLY",
+   "n": "79",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|deep": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -2546,7 +2561,7 @@
   "B11|deep": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|deep": {
@@ -2628,7 +2643,7 @@
   "C08|deep": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|deep": {
@@ -3307,7 +3322,7 @@
   "H09|deep": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|deep": {
@@ -3565,7 +3580,7 @@
   "A17|windows": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|windows": {
@@ -3660,6 +3675,11 @@
    "first": true,
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|windows": {
+   "outcome": "XPATH_ONLY",
+   "n": "12",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|windows": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -3718,7 +3738,7 @@
   "B11|windows": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|windows": {
@@ -3800,7 +3820,7 @@
   "C08|windows": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|windows": {
@@ -4428,7 +4448,7 @@
   "H09|windows": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|windows": {
@@ -4661,7 +4681,7 @@
   "A17|nest": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|nest": {
@@ -4755,6 +4775,11 @@
    "first": true,
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|nest": {
+   "outcome": "XPATH_ONLY",
+   "n": "65",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|nest": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -4814,7 +4839,7 @@
   "B11|nest": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|nest": {
@@ -4895,7 +4920,7 @@
   "C08|nest": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|nest": {
@@ -5534,7 +5559,7 @@
   "H09|nest": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|nest": {
@@ -5764,7 +5789,7 @@
   "A17|traps": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|traps": {
@@ -5864,6 +5889,11 @@
    "first": true,
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|traps": {
+   "outcome": "XPATH_ONLY",
+   "n": "124",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|traps": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -5923,7 +5953,7 @@
   "B11|traps": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|traps": {
@@ -6007,7 +6037,7 @@
   "C08|traps": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|traps": {
@@ -6657,7 +6687,7 @@
   "H09|traps": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|traps": {
@@ -6902,7 +6932,7 @@
   "A17|forms": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|forms": {
@@ -6996,6 +7026,11 @@
    "first": true,
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|forms": {
+   "outcome": "XPATH_ONLY",
+   "n": "32",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|forms": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -7055,7 +7090,7 @@
   "B11|forms": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|forms": {
@@ -7134,7 +7169,7 @@
   "C08|forms": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|forms": {
@@ -7747,7 +7782,7 @@
   "H09|forms": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|forms": {
@@ -7979,7 +8014,7 @@
   "A17|nested": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|nested": {
@@ -8070,6 +8105,11 @@
    "first": true,
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|nested": {
+   "outcome": "XPATH_ONLY",
+   "n": "55",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|nested": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -8129,7 +8169,7 @@
   "B11|nested": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|nested": {
@@ -8209,7 +8249,7 @@
   "C08|nested": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|nested": {
@@ -8990,7 +9030,7 @@
   "H09|nested": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|nested": {
@@ -9218,7 +9258,7 @@
   "A17|tree14": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|tree14": {
@@ -9308,6 +9348,11 @@
    "n": "0/0",
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|tree14": {
+   "outcome": "XPATH_ONLY",
+   "n": "42",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|tree14": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -9366,7 +9411,7 @@
   "B11|tree14": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|tree14": {
@@ -9445,7 +9490,7 @@
   "C08|tree14": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|tree14": {
@@ -10182,7 +10227,7 @@
   "H09|tree14": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|tree14": {
@@ -10399,7 +10444,7 @@
   "A17|tree133": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|tree133": {
@@ -10489,6 +10534,11 @@
    "n": "0/0",
    "ran": "//*[@text!=\"\"] ⇒ **/*[`text != ''`] ⇒ "
   },
+  "A35|tree133": {
+   "outcome": "XPATH_ONLY",
+   "n": "55",
+   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
+  },
   "B01|tree133": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -10547,7 +10597,7 @@
   "B11|tree133": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|tree133": {
@@ -10626,7 +10676,7 @@
   "C08|tree133": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|tree133": {
@@ -11361,7 +11411,7 @@
   "H09|tree133": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|tree133": {
@@ -11482,168 +11532,6 @@
    "outcome": "NO_START",
    "ran": "//android.widget.ListView ⇒ **/android.widget.ListView ⇒ (//android.widget.ListView)[2]"
   },
-  "K01|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "//*[@resource-id=\"tagged_text\"] ⇒ **/*[`resource-id == 'tagged_text'`] ⇒ "
-  },
-  "K02|compose": {
-   "outcome": "VACUOUS",
-   "n": "0/0",
-   "ran": "//*[@resource-id=\"untagged_text\"] ⇒ **/*[`resource-id == 'untagged_text'`] ⇒ "
-  },
-  "K03|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "//android.view.View[@resource-id=\"merged_row\"] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'merged_row'`] ⇒ "
-  },
-  "K04|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "//*[@resource-id=\"merged_row\"]//*[@text=\"Second\"] ⇒ **/*[`resource-id == 'merged_row'`]/**/*[`text == 'Second'`] ⇒ "
-  },
-  "K05|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "//*[@content-desc=\"Compose icon\"] ⇒ **/*[`content-desc == 'Compose icon'`] ⇒ "
-  },
-  "K06|compose": {
-   "outcome": "EQUAL",
-   "n": "2/2",
-   "first": true,
-   "ran": "//android.widget.Button ⇒ **/android.widget.Button ⇒ "
-  },
-  "K07|compose": {
-   "outcome": "EQUAL",
-   "n": "2/2",
-   "first": true,
-   "ran": "//android.widget.TextView[@text=\"Press\"]/following-sibling::android.widget.Button[1] ⇒ **/android.widget.Button/<android.widget.TextView[`text == 'Press'`][1]/>android.widget.Button[1] ⇒ "
-  },
-  "K08|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "(//*[@resource-id=\"item\"])[5] ⇒ **/*[`resource-id == 'item'`][5] ⇒ "
-  },
-  "K09|compose": {
-   "outcome": "VACUOUS",
-   "n": "0/0",
-   "ran": "//*[@text=\"Item 20\"] ⇒ **/*[`text == 'Item 20'`] ⇒ "
-  },
-  "K10|compose": {
-   "outcome": "ORDER",
-   "n": "13/13",
-   "xpath": [
-    "android.widget.TextView|tagged_text|Tagged text||[0,63][235,95]",
-    "android.widget.TextView||First||[0,126][90,189]",
-    "android.widget.TextView||Second||[90,126][238,189]",
-    "android.widget.TextView||Press||[63,226][158,279]",
-    "android.widget.TextView||Inner text||[0,315][187,378]",
-    "android.widget.TextView||Labelled text|Label description|[0,441][256,504]",
-    "android.widget.TextView||Untagged text||[0,504][279,567]",
-    "android.widget.TextView||Press||[63,604][158,657]",
-    "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
-    "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
-    "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
-    "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
-    "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
-   ],
-   "chain": [
-    "android.widget.TextView|tagged_text|Tagged text||[0,63][235,95]",
-    "android.widget.TextView||Labelled text|Label description|[0,441][256,504]",
-    "android.widget.TextView||First||[0,126][90,189]",
-    "android.widget.TextView||Second||[90,126][238,189]",
-    "android.widget.TextView||Press||[63,226][158,279]",
-    "android.widget.TextView||Inner text||[0,315][187,378]",
-    "android.widget.TextView||Untagged text||[0,504][279,567]",
-    "android.widget.TextView||Press||[63,604][158,657]",
-    "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
-    "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
-    "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
-    "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
-    "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
-   ],
-   "first": true,
-   "ran": "//android.view.View/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.view.View' OR class == nil`]/android.widget.TextView ⇒ "
-  },
-  "K11|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "//android.view.View[@resource-id=\"item\"][3] ⇒ **/*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`]/<*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`][2]/>*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`][2]/<*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`][-1]/>*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`][2] ⇒ "
-  },
-  "K12|compose": {
-   "outcome": "EQUAL",
-   "n": "3/3",
-   "first": true,
-   "ran": "//*[@clickable=\"true\"][.//android.widget.TextView] ⇒ **/*[`clickable == true`][$class == 'android.widget.TextView'$] ⇒ "
-  },
-  "K13|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "//*[@resource-id=\"tagged_button\"]/*[2] ⇒ **/*/<*[-1]/..[`resource-id == 'tagged_button'`]/*/<*[-1]/>*[1] ⇒ "
-  },
-  "K14|compose": {
-   "outcome": "EQUAL",
-   "n": "1/1",
-   "first": true,
-   "ran": "//android.widget.TextView[@text=\"Inner text\"]/.. ⇒ **/*/android.widget.TextView[`text == 'Inner text'`]/.. ⇒ "
-  },
-  "A35|attrs": {
-   "outcome": "XPATH_ONLY",
-   "n": "127",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|tree": {
-   "outcome": "XPATH_ONLY",
-   "n": "49",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|deep": {
-   "outcome": "XPATH_ONLY",
-   "n": "79",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|windows": {
-   "outcome": "XPATH_ONLY",
-   "n": "12",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|nest": {
-   "outcome": "XPATH_ONLY",
-   "n": "65",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|traps": {
-   "outcome": "XPATH_ONLY",
-   "n": "124",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|forms": {
-   "outcome": "XPATH_ONLY",
-   "n": "32",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|nested": {
-   "outcome": "XPATH_ONLY",
-   "n": "55",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|tree14": {
-   "outcome": "XPATH_ONLY",
-   "n": "42",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
-  "A35|tree133": {
-   "outcome": "XPATH_ONLY",
-   "n": "55",
-   "ran": "//*[@text=\"Total\" or @heading=\"false\"] ⇒  ⇒ "
-  },
   "P06|twins": {
    "outcome": "VACUOUS",
    "n": "0/0",
@@ -11750,7 +11638,7 @@
   "A17|twins": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|twins": {
@@ -11926,7 +11814,7 @@
   "B11|twins": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|twins": {
@@ -12015,7 +11903,7 @@
   "C08|twins": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|twins": {
@@ -12660,7 +12548,7 @@
   "H09|twins": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|twins": {
@@ -12900,7 +12788,7 @@
   "A17|kin": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|kin": {
@@ -13055,7 +12943,7 @@
   "B11|kin": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|kin": {
@@ -13135,7 +13023,7 @@
   "C08|kin": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|kin": {
@@ -13995,7 +13883,7 @@
   "H09|kin": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|kin": {
@@ -14227,7 +14115,7 @@
   "A17|cover": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|cover": {
@@ -14382,7 +14270,7 @@
   "B11|cover": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|cover": {
@@ -14462,7 +14350,7 @@
   "C08|cover": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|cover": {
@@ -15085,7 +14973,7 @@
   "H09|cover": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|cover": {
@@ -15306,7 +15194,7 @@
   "A17|order": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|order": {
@@ -15463,7 +15351,7 @@
   "B11|order": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|order": {
@@ -15543,7 +15431,7 @@
   "C08|order": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|order": {
@@ -16414,7 +16302,7 @@
   "H09|order": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|order": {
@@ -16643,7 +16531,7 @@
   "A17|bare": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "invalid selector: org.eclipse.wst.xml.xpath2.processor.XPathParserException: CUP parser error: Parser error: line 1 col 24: $",
+   "error": "invalid selector: Could not parse XPath //com.example.app.Outer$Inner: CUP parser error: Parser error: line 1 col 24: $",
    "ran": "//com.example.app.Outer$Inner ⇒  ⇒ "
   },
   "A18|bare": {
@@ -16798,7 +16686,7 @@
   "B11|bare": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Can't cast to required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[@text=1]: Can't cast to required type.",
    "ran": "//*[@text=1] ⇒  ⇒ "
   },
   "B12|bare": {
@@ -16878,7 +16766,7 @@
   "C08|bare": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Value does not match a required type.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[contains(text(),\"Total\")]: Value does not match a required type.",
    "ran": "//*[contains(text(),\"Total\")] ⇒  ⇒ "
   },
   "C09|bare": {
@@ -17467,7 +17355,7 @@
   "H09|bare": {
    "outcome": "XPATH_ERROR",
    "n": "error",
-   "error": "unknown error: Invalid regular expression flag parameter.. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.",
+   "error": "invalid selector: Could not evaluate XPath //*[matches(@text,\"total\",\"is\")]: Invalid regular expression flag parameter.",
    "ran": "//*[matches(@text,\"total\",\"is\")] ⇒  ⇒ "
   },
   "H10|bare": {
@@ -17596,6 +17484,118 @@
    ],
    "chain": [],
    "ran": "//android.widget.ListView ⇒ **/android.widget.ListView ⇒ (//android.widget.ListView)[2]"
+  },
+  "K01|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//*[@resource-id=\"tagged_text\"] ⇒ **/*[`resource-id == 'tagged_text'`] ⇒ "
+  },
+  "K02|compose": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@resource-id=\"untagged_text\"] ⇒ **/*[`resource-id == 'untagged_text'`] ⇒ "
+  },
+  "K03|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.view.View[@resource-id=\"merged_row\"] ⇒ **/*[`(class == 'android.view.View' OR class == nil) AND resource-id == 'merged_row'`] ⇒ "
+  },
+  "K04|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//*[@resource-id=\"merged_row\"]//*[@text=\"Second\"] ⇒ **/*[`resource-id == 'merged_row'`]/**/*[`text == 'Second'`] ⇒ "
+  },
+  "K05|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//*[@content-desc=\"Compose icon\"] ⇒ **/*[`content-desc == 'Compose icon'`] ⇒ "
+  },
+  "K06|compose": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.Button ⇒ **/android.widget.Button ⇒ "
+  },
+  "K07|compose": {
+   "outcome": "EQUAL",
+   "n": "2/2",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Press\"]/following-sibling::android.widget.Button[1] ⇒ **/android.widget.Button/<android.widget.TextView[`text == 'Press'`][1]/>android.widget.Button[1] ⇒ "
+  },
+  "K08|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "(//*[@resource-id=\"item\"])[5] ⇒ **/*[`resource-id == 'item'`][5] ⇒ "
+  },
+  "K09|compose": {
+   "outcome": "VACUOUS",
+   "n": "0/0",
+   "ran": "//*[@text=\"Item 20\"] ⇒ **/*[`text == 'Item 20'`] ⇒ "
+  },
+  "K10|compose": {
+   "outcome": "ORDER",
+   "n": "13/13",
+   "xpath": [
+    "android.widget.TextView|tagged_text|Tagged text||[0,63][235,95]",
+    "android.widget.TextView||First||[0,126][90,189]",
+    "android.widget.TextView||Second||[90,126][238,189]",
+    "android.widget.TextView||Press||[63,226][158,279]",
+    "android.widget.TextView||Inner text||[0,315][187,378]",
+    "android.widget.TextView||Labelled text|Label description|[0,441][256,504]",
+    "android.widget.TextView||Untagged text||[0,504][279,567]",
+    "android.widget.TextView||Press||[63,604][158,657]",
+    "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
+    "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
+    "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
+    "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
+    "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
+   ],
+   "chain": [
+    "android.widget.TextView|tagged_text|Tagged text||[0,63][235,95]",
+    "android.widget.TextView||Labelled text|Label description|[0,441][256,504]",
+    "android.widget.TextView||First||[0,126][90,189]",
+    "android.widget.TextView||Second||[90,126][238,189]",
+    "android.widget.TextView||Press||[63,226][158,279]",
+    "android.widget.TextView||Inner text||[0,315][187,378]",
+    "android.widget.TextView||Untagged text||[0,504][279,567]",
+    "android.widget.TextView||Press||[63,604][158,657]",
+    "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
+    "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
+    "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
+    "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
+    "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
+   ],
+   "first": true,
+   "ran": "//android.view.View/android.widget.TextView ⇒ **/android.widget.TextView/..[`class == 'android.view.View' OR class == nil`]/android.widget.TextView ⇒ "
+  },
+  "K11|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.view.View[@resource-id=\"item\"][3] ⇒ **/*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`]/<*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`][2]/>*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`][2]/<*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`][-1]/>*[`class == 'android.view.View' OR class == nil`][`resource-id == 'item'`][2] ⇒ "
+  },
+  "K12|compose": {
+   "outcome": "EQUAL",
+   "n": "3/3",
+   "first": true,
+   "ran": "//*[@clickable=\"true\"][.//android.widget.TextView] ⇒ **/*[`clickable == true`][$class == 'android.widget.TextView'$] ⇒ "
+  },
+  "K13|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//*[@resource-id=\"tagged_button\"]/*[2] ⇒ **/*/<*[-1]/..[`resource-id == 'tagged_button'`]/*/<*[-1]/>*[1] ⇒ "
+  },
+  "K14|compose": {
+   "outcome": "EQUAL",
+   "n": "1/1",
+   "first": true,
+   "ran": "//android.widget.TextView[@text=\"Inner text\"]/.. ⇒ **/*/android.widget.TextView[`text == 'Inner text'`]/.. ⇒ "
   },
   "K01|traps-k": {
    "outcome": "EQUAL",
@@ -17739,7 +17739,7 @@
   },
   "R15": {
    "ok": true,
-   "got": "invalid selector: Cannot parse class chain query '**/*[`nosuch == 'x'`]'. Invalid predicate: Unknown attribute 'nosuch'. Supported attributes: [accessibilityFocused, actions, checkable, checked, class, clickable, contentDescription, contentInvalid, contextClickable, dismissable, displayed, drawingOr"
+   "got": "invalid selector: Cannot parse class chain query '**/*[`nosuch == 'x'`]'. Invalid predicate: Unknown attribute 'nosuch'. Supported attributes: [accessibilityFocused, actions, checkable, checked, class, clickable, containerTitle, contentDescription, contentInvalid, contextClickable, dismissable, disp"
   },
   "Z01": {
    "ok": true,
@@ -17754,11 +17754,11 @@
    "n": 1
   }
  },
- "date": "2026-12-20",
+ "date": "2027-01-01",
  "host": {
   "cpu": "Apple M1 Pro",
   "macOS": "26.6.2",
-  "node": "v24.21.0",
+  "node": "v26.15.1",
   "power": "AC",
   "lowPowerMode": false,
   "caffeinate": true
@@ -17771,9 +17771,9 @@
   "avd": "AOSP_API_36"
  },
  "stack": {
-  "appium": "4.1.0",
-  "uiautomator2Driver": "10.8.8",
-  "uiautomator2Server": "11.7.14"
+  "appium": "4.2.0",
+  "uiautomator2Driver": "10.13.4",
+  "uiautomator2Server": "11.10.10"
  },
  "verdicts": {
   "A01": {
@@ -17809,7 +17809,7 @@
    "ok": true
   },
   "A09": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "A10": {
@@ -17821,7 +17821,7 @@
    "ok": true
   },
   "A12": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "A13": {
@@ -17829,7 +17829,7 @@
    "ok": true
   },
   "A14": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "A15": {
@@ -17841,7 +17841,7 @@
    "ok": true
   },
   "A17": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "A18": {
@@ -17873,21 +17873,21 @@
    "ok": true
   },
   "A25": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 0/2, tree SET 0/1, windows SET 0/1, traps SET 0/2, twins SET 0/2"
   },
   "A26": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 0/1, twins SET 0/2"
   },
   "A27": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "A28": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "A29": {
@@ -17915,7 +17915,7 @@
    "ok": true
   },
   "A35": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "B01": {
@@ -17935,7 +17935,7 @@
    "ok": true
   },
   "B05": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "B06": {
@@ -17951,7 +17951,7 @@
    "ok": true
   },
   "B09": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "B10": {
@@ -17959,7 +17959,7 @@
    "ok": true
   },
   "B11": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "B12": {
@@ -18019,11 +18019,11 @@
    "ok": true
   },
   "C08": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "C09": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "C10": {
@@ -18035,7 +18035,7 @@
    "ok": true
   },
   "C12": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "C13": {
@@ -18055,7 +18055,7 @@
    "ok": true
   },
   "C17": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "C18": {
@@ -18107,7 +18107,7 @@
    "ok": true
   },
   "D12": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "D13": {
@@ -18131,7 +18131,7 @@
    "ok": true
   },
   "E05": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "E06": {
@@ -18159,7 +18159,7 @@
    "ok": true
   },
   "E12": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "nested SET 1/1, tree14 SET 1/1, tree133 SET 1/1, kin SET 1/1, order SET 1/1"
   },
@@ -18206,22 +18206,22 @@
    "differs": "attrs SET 3/1, tree SET 3/1, deep SET 3/1, windows SET 3/1, nest SET 3/1, traps SET 3/1, forms SET 3/1, nested SET 9/1, tree14 SET 9/1, tree133 SET 8/1, twins SET 3/1, kin SET 26/1, cover SET 7/1, order SET 17/1, bare SET 4/1"
   },
   "E22": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 2/1, tree SET 2/1, deep SET 2/1, windows SET 2/1, nest SET 2/1, traps SET 2/1, forms SET 2/1, nested SET 6/1, tree14 SET 7/1, tree133 SET 6/1, twins SET 2/1, kin SET 9/1, cover SET 3/1, order SET 13/1"
   },
   "E23": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "nested SET 3/0, tree14 SET 2/0, tree133 SET 5/0, kin SET 6/0, order SET 2/0"
   },
   "E24": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 1/0, deep SET 1/0, twins SET 0/1"
   },
   "E25": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "forms SET 1/0"
   },
@@ -18294,15 +18294,15 @@
    "differs": "nested ORDER 3/3"
   },
   "F15": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "F16": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "F17": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "F18": {
@@ -18407,16 +18407,16 @@
    "ok": true
   },
   "N19": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "nested SET 1/3, tree14 SET 1/4, tree133 SET 1/6, kin SET 1/9, order SET 1/4"
   },
   "N20": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "N21": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "G01": {
@@ -18464,7 +18464,7 @@
    "ok": true
   },
   "G12": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 0/1"
   },
@@ -18501,7 +18501,7 @@
    "ok": true
   },
   "H09": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "H10": {
@@ -18509,7 +18509,7 @@
    "ok": true
   },
   "H11": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "attrs SET 0/5, tree SET 0/1, windows SET 0/1, traps SET 0/3, twins SET 0/2"
   },
@@ -18522,7 +18522,7 @@
    "ok": true
   },
   "H14": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "forms SET 4/2"
   },
@@ -18555,7 +18555,7 @@
    "ok": true
   },
   "X06": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "P01": {
@@ -18576,11 +18576,11 @@
    "ok": true
   },
   "P05": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "P06": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "windows SET 1/0"
   },
@@ -18601,7 +18601,7 @@
    "ok": true
   },
   "P11": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true
   },
   "P12": {
@@ -18609,7 +18609,7 @@
    "ok": true
   },
   "P13": {
-   "expect": "skip",
+   "expect": "unsupported",
    "ok": true,
    "differs": "tree SET 2/1, nest SET 1/0, traps SET 1/0, nested SET 1/0, kin SET 1/0, order SET 1/0, bare SET 1/0"
   },

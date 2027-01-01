@@ -36,7 +36,8 @@ October (and by hand, a dry run by default). [audit/upstream/check.js](../audit/
 latest of `appium` and `appium-uiautomator2-driver` with the versions pinned in `package.json`. A newer one opens one
 issue (label `upstream`, the title names the versions, an open issue with the same title is not repeated). The issue
 carries the checklist: the compare link of the server tags the two drivers pin, the driver releases and the .NET
-page. That client is not tracked by state; the driver releases often enough that the checklist
+page. Every run prints the pinned and the latest versions and the decision, in the log and on the run's Summary page.
+That client is not tracked by state; the driver releases often enough that the checklist
 shows up every quarter. The Sauce Labs image is not watched while it is behind. Locally:
 `DRY_RUN=1 node audit/upstream/check.js` (real registry) or with `LATEST_JSON` and `OPEN_ISSUES_JSON` fixtures, as in
 [test/upstream.test.js](../test/upstream.test.js).
